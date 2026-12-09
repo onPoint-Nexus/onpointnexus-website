@@ -1,583 +1,200 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0c1324">
-
+  <meta name="theme-color" content="#071C24">
   <title>Services | OnPoint Nexus — AI, Software, Mobile, Staff Augmentation</title>
-  <meta name="description" content="Custom software, AI engineering, mobile apps, staff augmentation, and ScaleOS — a 90-day AI transformation. What we build for you.">
-  <meta name="robots" content="index, follow">
+  <meta name="description" content="AI engineering, custom software, mobile apps, staff augmentation and ScaleOS, a 90-day AI operating system. One accountable engineering team.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://www.onpointnexus.com/services">
-
-  <meta property="og:type"        content="website">
-  <meta property="og:site_name"   content="OnPoint Nexus">
-  <meta property="og:url"         content="https://www.onpointnexus.com/services">
-  <meta property="og:title"       content="Services | OnPoint Nexus">
-  <meta property="og:description" content="Five service lines. One accountable engineering team.">
-  <meta property="og:image"       content="https://www.onpointnexus.com/og-image.png">
-
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OnPoint Nexus">
+  <meta property="og:url" content="https://www.onpointnexus.com/services">
+  <meta property="og:title" content="Services | OnPoint Nexus — AI, Software, Mobile, Staff Augmentation">
+  <meta property="og:description" content="AI engineering, custom software, mobile apps, staff augmentation and ScaleOS, a 90-day AI operating system. One accountable engineering team.">
+  <meta property="og:image" content="https://www.onpointnexus.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Services | OnPoint Nexus — AI, Software, Mobile, Staff Augmentation">
+  <meta name="twitter:description" content="AI engineering, custom software, mobile apps, staff augmentation and ScaleOS, a 90-day AI operating system. One accountable engineering team.">
+  <meta name="twitter:image" content="https://www.onpointnexus.com/og-image.png">
   <link rel="icon" type="image/png" href="/favicon.png">
-
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = { darkMode:'class', theme:{ extend:{
-      colors:{
-        primary:'#1ABADC','primary-dim':'#0E8FA8',
-        surface:'#0c1324','surface-card':'#141c2e','surface-high':'#1a2440','surface-low':'#080e1c',
-        'on-surface':'#E8EDF5','on-surface-dim':'#8A9BB5','on-surface-muted':'#9FB1C7'
-      },
-      fontFamily:{ headline:['"Plus Jakarta Sans"','sans-serif'], body:['"Plus Jakarta Sans"','sans-serif'], mono:['"Roboto Mono"','monospace'] }
-    }}}
-  </script>
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2WCZPCE46"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N2WCZPCE46');</script>
-
-  <style>
-    body { background:#0c1324; color:#E8EDF5; font-family:'Plus Jakarta Sans',sans-serif; }
-    .grad-text { background:linear-gradient(135deg,#1ABADC 0%,#8de4f0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
-    .reveal { opacity:0; transform:translateY(20px); transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
-    .reveal.in-view { opacity:1; transform:none; }
-    .svc {
-      display:flex; flex-direction:column; gap:14px;
-      padding:32px 28px;
-      background:#0f1729;
-      border:1px solid rgba(255,255,255,0.06);
-      border-radius:18px;
-      text-decoration:none; color:inherit;
-      transition: background .3s ease, border-color .3s ease, transform .3s ease;
-      position:relative; min-height:200px;
-    }
-    .svc:hover { background:rgba(26,186,220,0.04); border-color:rgba(26,186,220,0.28); transform:translateY(-3px); }
-    .svc .svc-icon {
-      width:44px; height:44px; border-radius:12px;
-      background:rgba(26,186,220,0.1); border:1px solid rgba(26,186,220,0.22);
-      display:flex; align-items:center; justify-content:center;
-      color:#1ABADC;
-    }
-    .svc .svc-icon .material-symbols-outlined { font-size:22px; }
-    .svc h3 { font-size:20px; font-weight:600; color:#E8EDF5; letter-spacing:-.02em; }
-    .svc p { font-size:14px; color:#8A9BB5; line-height:1.55; }
-    .svc.featured { background:linear-gradient(135deg, rgba(26,186,220,0.08) 0%, #0f1729 60%); border-color:rgba(26,186,220,0.28); }
-
-    /* ScaleOS featured pipeline (mirrors homepage) */
-    .grad-text-strong { background:linear-gradient(135deg,#8de4f0 0%,#1ABADC 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
-    .pipeline { display:grid; grid-template-columns:1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr; align-items:stretch; gap:0; }
-    .p-module {
-      position:relative; background:rgba(255,255,255,0.02);
-      border:1px solid rgba(255,255,255,0.06); border-radius:14px;
-      padding:22px 10px 18px; text-align:center;
-      cursor:pointer; text-decoration:none; color:inherit;
-      transition:background .4s cubic-bezier(.16,1,.3,1), border-color .4s cubic-bezier(.16,1,.3,1), transform .4s cubic-bezier(.16,1,.3,1);
-    }
-    .p-module:hover { border-color:rgba(26,186,220,0.25); background:rgba(26,186,220,0.04); }
-    .p-module.active {
-      background:linear-gradient(180deg, rgba(26,186,220,0.14) 0%, rgba(26,186,220,0.04) 100%);
-      border-color:rgba(26,186,220,0.5); transform:translateY(-4px);
-      box-shadow: 0 12px 32px -12px rgba(26,186,220,0.35);
-    }
-    .p-module .p-num { font-family:'Roboto Mono',monospace; font-size:10px; letter-spacing:.2em; color:#9FB1C7; margin-bottom:8px; transition:color .4s ease; }
-    .p-module.active .p-num { color:#1ABADC; }
-    .p-module .p-icon { font-size:26px; color:#9FB1C7; margin-bottom:8px; transition:color .4s ease, transform .4s ease; }
-    .p-module.active .p-icon { color:#1ABADC; transform:scale(1.08); }
-    .p-module .p-name { font-size:13px; font-weight:600; color:#E8EDF5; letter-spacing:-.005em; white-space:nowrap; }
-    .p-module .p-name sup { font-size:8px; color:#9FB1C7; font-weight:400; margin-left:1px; vertical-align:super; }
-    .p-flow { display:flex; align-items:center; justify-content:center; position:relative; height:100%; }
-    .p-flow-line { width:100%; height:1.5px; background:linear-gradient(to right, transparent 0%, rgba(26,186,220,0.25) 50%, transparent 100%); position:relative; border-radius:2px; }
-    .p-flow-dot { position:absolute; top:50%; width:6px; height:6px; border-radius:50%; background:#1ABADC; box-shadow:0 0 12px #1ABADC; transform:translate(-50%,-50%); opacity:0; }
-    .p-flow.pulse .p-flow-dot { animation: flowDot 1.4s cubic-bezier(.4,0,.6,1) infinite; }
-    @keyframes flowDot { 0%{left:-10%;opacity:0} 20%{opacity:1} 80%{opacity:1} 100%{left:110%;opacity:0} }
-    .p-detail {
-      margin-top:36px; padding:28px 32px;
-      background:rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.05);
-      border-radius:16px; min-height:150px; transition:opacity .5s ease;
-    }
-    .p-detail-header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
-    .p-detail-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:24px; color:#E8EDF5; letter-spacing:-.02em; }
-    .p-detail-title sup { font-size:11px; color:#9FB1C7; font-weight:400; vertical-align:super; }
-    .p-detail-meta { font-family:'Roboto Mono',monospace; font-size:12px; color:#1ABADC; letter-spacing:.15em; text-transform:uppercase; }
-    .p-detail-tag { font-size:14px; color:#8A9BB5; margin-bottom:14px; }
-    .p-detail-outcome { font-size:15px; color:#E8EDF5; line-height:1.5; font-style:italic; padding-left:14px; border-left:2px solid #1ABADC; }
-    .p-progress { margin-top:20px; height:2px; background:rgba(255,255,255,0.05); border-radius:999px; overflow:hidden; }
-    .p-progress-fill { height:100%; width:0%; background:linear-gradient(to right,#1ABADC,#8de4f0); border-radius:999px; }
-    @media (max-width:900px) { .pipeline { grid-template-columns:1fr 1fr 1fr; gap:8px; } .p-flow { display:none; } .p-detail { padding:20px; } }
-    @media (max-width:640px) { .pipeline { grid-template-columns:1fr 1fr; } }
-    .svc-tag {
-      display:inline-flex; align-items:center; gap:6px;
-      font-family:'Roboto Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase;
-      color:#1ABADC; align-self:flex-start;
-    }
-    .svc-arrow {
-      display:inline-flex; align-items:center; gap:6px;
-      font-size:13px; font-weight:600; color:#1ABADC;
-      margin-top:auto; padding-top:8px;
-    }
-    .svc:hover .svc-arrow { gap:10px; }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
-
-    /* ────────── Hero split + Services pipeline visual ────────── */
-    .hero-split { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 60px; }
-    @media (max-width: 900px) { .hero-split { grid-template-columns: 1fr; gap: 40px; } }
-    .pipe-stage {
-      position: relative;
-      width: 100%;
-      max-width: 560px;
-      aspect-ratio: 5 / 4;
-      margin: 0 auto;
-    }
-    .pipe-stage svg { width: 100%; height: 100%; display: block; overflow: visible; }
-    .pipe-dot { animation: pipeTravel 6s cubic-bezier(.65,.05,.35,1) infinite; }
-    @keyframes pipeTravel {
-      0%   { transform: translateX(0);     opacity: 0; }
-      6%   {                                opacity: 1; }
-      94%  {                                opacity: 1; }
-      100% { transform: translateX(500px); opacity: 0; }
-    }
-    .pipe-node { animation: pipeNodePulse 6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-    .pipe-node[data-i="0"] { animation-delay: 0.20s; }
-    .pipe-node[data-i="1"] { animation-delay: 1.40s; }
-    .pipe-node[data-i="2"] { animation-delay: 2.60s; }
-    .pipe-node[data-i="3"] { animation-delay: 3.80s; }
-    .pipe-node[data-i="4"] { animation-delay: 5.00s; }
-    @keyframes pipeNodePulse {
-      0%, 100% { opacity: 0.55; }
-      5%       { opacity: 1; }
-      15%      { opacity: 1; }
-      25%      { opacity: 0.55; }
-    }
-    .pipe-ring { animation: pipeRingPulse 6s ease-out infinite; transform-origin: center; transform-box: fill-box; }
-    .pipe-ring[data-i="0"] { animation-delay: 0.20s; }
-    .pipe-ring[data-i="1"] { animation-delay: 1.40s; }
-    .pipe-ring[data-i="2"] { animation-delay: 2.60s; }
-    .pipe-ring[data-i="3"] { animation-delay: 3.80s; }
-    .pipe-ring[data-i="4"] { animation-delay: 5.00s; }
-    @keyframes pipeRingPulse {
-      0%       { transform: scale(1);   opacity: 0.7; }
-      20%      { transform: scale(1.9); opacity: 0;   }
-      100%     { transform: scale(1);   opacity: 0;   }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .pipe-dot, .pipe-node, .pipe-ring { animation: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/nexus.css?v=20261209">
+  <script src="/js/nexus.js?v=20261209" defer></script>
 </head>
 <body>
-
-<!-- ═══ NAV ══════════════════════════════════════════════════ -->
-<nav class="sticky top-0 z-50 border-b border-white/[0.05]" style="background:rgba(12,19,36,0.92);backdrop-filter:blur(20px);">
-  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-2 shrink-0">
-      <img src="/logo-wordmark.png" alt="OnPoint Nexus" class="h-5 w-auto" width="160" height="20">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="OnPoint Nexus home">
+      <img class="brand__mark" src="/images/brand/mark-96.png" alt="" width="40" height="37">
+      <span class="brand__words">
+        <img class="brand__wordmark" src="/images/brand/wordmark-light.png" alt="onpoint" width="112" height="29">
+        <span class="brand__nexus">NEXUS</span>
+      </span>
     </a>
-    <div class="hidden md:flex items-center gap-7 font-body text-sm">
-      <a href="/services"     class="text-primary transition-colors duration-200">Services</a>
-      <a href="/scaleos"     class="text-on-surface-dim hover:text-primary transition-colors duration-200">ScaleOS</a>
-      <a href="/work"     class="text-on-surface-dim hover:text-primary transition-colors duration-200">Work</a>
-      <a href="/products"     class="text-on-surface-dim hover:text-primary transition-colors duration-200">Products</a>
-      <div class="relative group" data-nav-about-dd>
-      <button type="button" data-nav-about-btn class="inline-flex items-center gap-1 text-on-surface-dim hover:text-primary transition-colors duration-200" aria-haspopup="true" aria-expanded="false">
-        About <span class="material-symbols-outlined text-[16px] leading-none">expand_more</span>
-      </button>
-      <div class="absolute right-0 top-full pt-3 min-w-[200px] opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition-opacity duration-200">
-        <div class="rounded-xl border border-white/[0.08] py-2 shadow-2xl" style="background:rgba(17,24,39,0.98);backdrop-filter:blur(20px);">
-          <a href="/about"   class="block px-5 py-2.5 text-sm text-on-surface-dim hover:text-primary hover:bg-white/[0.03] transition-colors">About OnPoint</a>
-          <a href="/careers" class="block px-5 py-2.5 text-sm text-on-surface-dim hover:text-primary hover:bg-white/[0.03] transition-colors">Careers</a>
-        </div>
-      </div>
-    </div>
-    </div>
-    <a href="/book/" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 bg-primary text-surface px-5 py-2 rounded-full font-semibold text-sm hover:bg-primary-dim transition-colors">
-      Book a Call <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-    </a>
+    <nav class="nav" aria-label="Primary">
+        <a href="/services" aria-current="page">Services</a>
+        <a href="/scaleos">ScaleOS</a>
+        <a href="/work">Work</a>
+        <a href="/products">Products</a>
+        <a href="/about">About</a>
+        <a class="btn btn--primary btn--sm" href="https://go.onpointnexus.com/schedule">Book a strategy session</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
+      <span data-icon="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span data-icon="close" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+    </button>
   </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <a href="/services">Services</a>
+  <a href="/scaleos">ScaleOS</a>
+  <a href="/work">Work</a>
+  <a href="/products">Products</a>
+  <a href="/about">About</a>
+  <a class="btn btn--primary" href="https://go.onpointnexus.com/schedule">Book a strategy session <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </nav>
 
-<!-- ═══ HERO ═════════════════════════════════════════════════ -->
-<section class="relative pt-24 pb-16 overflow-hidden border-b border-white/[0.05]" style="background:#0c1324;">
-  <div class="absolute inset-0 pointer-events-none" style="background-image:linear-gradient(rgba(26,186,220,0.055) 1px,transparent 1px),linear-gradient(90deg,rgba(26,186,220,0.055) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 75% 65% at 50% 45%,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 45%,#000 30%,transparent 85%);"></div>
-  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 55% 45% at 30% 40%,rgba(26,186,220,0.13) 0%,transparent 70%);"></div>
+<main id="main">
+<section class="page-hero">
+  <div class="page-hero__orbit" aria-hidden="true"></div>
+  <img class="page-hero__mark" src="/images/brand/mark-840.webp" alt="" width="560" height="517">
+  <div class="container">
+    <div class="page-hero__inner">
+      <span class="eyebrow hx-in" style="--d:.05s">Services</span>
+      <h1 class="h1 hx-in" style="--d:.15s">What we build for you.</h1>
+      <p class="lead hx-in" style="--d:.3s">Five service lines and one flagship program, delivered by one accountable engineering team. Pick the one that fits, or book a call and we'll help you decide.</p>
+      <div class="btn-row hx-in" style="--d:.45s"><a class="btn btn--primary" href="https://go.onpointnexus.com/schedule">Book a strategy session <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
 
-  <div class="relative max-w-7xl mx-auto px-6">
-    <div class="hero-split">
-      <!-- LEFT: copy -->
+<section class="section section--tight" aria-labelledby="flag-title">
+  <div class="container">
+    <div class="cta-band" style="grid-template-columns: minmax(0, 1fr)" data-reveal>
+      <img class="cta-band__mark" src="/images/brand/mark-840.webp" alt="" loading="lazy" width="380" height="351">
+      <div class="stack">
+        <span class="eyebrow">Flagship · ScaleOS™</span>
+        <h2 class="h2" id="flag-title">The 90-day AI operating system.</h2>
+        <p class="lead">Six phases with one goal: take the founder out of the bottleneck. First working system live in 45 days.</p>
+        <div class="chips"><a class="chip" style="text-decoration:none" href="/scaleos#p01">01 · ScaleScan™</a><a class="chip" style="text-decoration:none" href="/scaleos#p02">02 · ScaleSync™</a><a class="chip" style="text-decoration:none" href="/scaleos#p03">03 · ScaleFlow™</a><a class="chip" style="text-decoration:none" href="/scaleos#p04">04 · ScaleVision™</a><a class="chip" style="text-decoration:none" href="/scaleos#p05">05 · ScaleAI™</a><a class="chip" style="text-decoration:none" href="/scaleos#p06">06 · ScaleMax™</a></div>
+        <div><a class="btn btn--primary" href="/scaleos">Explore the method <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="lines-title" style="padding-top: 0">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Service lines</span>
+      <h2 class="h2" id="lines-title">Whatever else you're building.</h2>
+    </div>
+    <div class="grid-3">
+<div class="card" data-reveal style="--d:0ms"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div><h3>AI Engineering</h3><p>Production AI systems: RAG assistants, voice agents, business automation and ML models. Built to plug into what you already run.</p><a class="text-link" href="https://go.onpointnexus.com/schedule">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="card" data-reveal style="--d:90ms"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div><h3>Custom Software</h3><p>Web platforms, enterprise apps and SaaS products. From MVP to scale, with the cloud infrastructure to match.</p><a class="text-link" href="https://go.onpointnexus.com/schedule">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="card" data-reveal style="--d:180ms"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div><h3>Mobile Apps</h3><p>Native iOS, native Android, or cross-platform with React Native and Flutter. Shipped to the stores, not just demoed.</p><a class="text-link" href="https://go.onpointnexus.com/schedule">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="card" data-reveal style="--d:0ms"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.3c1.8.8 3 2.6 3 4.7"/></svg></div><h3>Staff Augmentation</h3><p>Extend your team with senior engineers who integrate from day one. A recognised Avaloq talent practice.</p><a class="text-link" href="https://go.onpointnexus.com/schedule">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="card" data-reveal style="--d:90ms"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div><h3>Government &amp; Public Sector</h3><p>e-Governance, public health and public-infrastructure systems. Ask us for the portfolio on a call.</p><a class="text-link" href="https://go.onpointnexus.com/schedule">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink2" aria-labelledby="sys-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Systems we work with</span>
+      <h2 class="h2" id="sys-title">Compliance and integrations, handled.</h2>
+      <p class="lead">Healthcare, real estate and education each bring their own rules and systems. We've shipped against all of these in production.</p>
+    </div>
+    <div class="chips" data-reveal><span class="chip chip--dark">HIPAA</span><span class="chip chip--dark">Health Gorilla</span><span class="chip chip--dark">EHR / EMR</span><span class="chip chip--dark">FHIR</span><span class="chip chip--dark">GoHighLevel</span><span class="chip chip--dark">Salesforce</span><span class="chip chip--dark">AR / VR</span><span class="chip chip--dark">ARKit</span><span class="chip chip--dark">React Native</span><span class="chip chip--dark">Flutter</span><span class="chip chip--dark">Python AI</span></div>
+  </div>
+</section>
+
+<section class="section--tight" aria-label="Clients">
+  <div class="container"><p class="trust-label">Trusted by teams at</p></div>
+  <div class="marquee"><div class="marquee__track"><span>Reliance Jio</span><span>Pininfarina</span><span>Mahindra</span><span>QuickHeal</span><span>Maharashtra Government</span><span>Vidanta</span><span>Semilynx</span><span>Clinical Trac</span><span>RPM One</span><span aria-hidden="true">Reliance Jio</span><span aria-hidden="true">Pininfarina</span><span aria-hidden="true">Mahindra</span><span aria-hidden="true">QuickHeal</span><span aria-hidden="true">Maharashtra Government</span><span aria-hidden="true">Vidanta</span><span aria-hidden="true">Semilynx</span><span aria-hidden="true">Clinical Trac</span><span aria-hidden="true">RPM One</span></div></div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <img class="cta-band__mark" src="/images/brand/mark-840.webp" alt="" loading="lazy" width="380" height="351">
+      <div class="stack">
+        <h2 class="h2">Not sure which service fits?</h2>
+        <p class="lead">Book a 30-minute call. We'll listen to what you're building and tell you exactly what we'd do.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="https://go.onpointnexus.com/schedule">Book a strategy session <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost" href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
       <div>
-        <p class="text-[11px] font-mono uppercase tracking-widest text-primary mb-6 reveal">Services</p>
-        <h1 class="font-bold reveal" style="font-size:clamp(2.5rem,4.5vw,4.2rem);letter-spacing:-.035em;line-height:1.02;transition-delay:.05s;">
-          What we build <span class="grad-text">for you.</span>
-        </h1>
-        <p class="mt-7 text-on-surface-dim text-lg md:text-xl leading-relaxed max-w-xl reveal" style="transition-delay:.15s;">
-          Five service lines. One accountable engineering team. Pick the one that fits &mdash; or book a call and we'll help you decide.
-        </p>
-      </div>
-
-      <!-- RIGHT: services pipeline -->
-      <div class="pipe-stage reveal" aria-hidden="true" style="transition-delay:.35s;">
-        <svg viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="pipeGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%"  stop-color="#1ABADC" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="#1ABADC" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="pipeLine" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%"   stop-color="#1ABADC" stop-opacity="0.1"/>
-              <stop offset="50%"  stop-color="#1ABADC" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#1ABADC" stop-opacity="0.1"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Backing line -->
-          <line x1="50" y1="240" x2="550" y2="240" stroke="url(#pipeLine)" stroke-width="1.5" stroke-dasharray="4 6"/>
-
-          <!-- Nodes -->
-          <g>
-            <circle class="pipe-node" data-i="0" cx="50"  cy="240" r="34" fill="url(#pipeGlow)"/>
-            <circle class="pipe-ring" data-i="0" cx="50"  cy="240" r="18" fill="none" stroke="#1ABADC" stroke-width="1"/>
-            <circle cx="50" cy="240" r="16" fill="#0f1729" stroke="#1ABADC" stroke-width="1.5"/>
-            <text x="50" y="243" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="9" fill="#1ABADC" letter-spacing="1.5">01</text>
-            <text x="50" y="285" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="12" font-weight="600" fill="#E8EDF5">Discovery</text>
-            <text x="50" y="303" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="8" fill="#9FB1C7" letter-spacing="1">SCOPE</text>
-          </g>
-          <g>
-            <circle class="pipe-node" data-i="1" cx="175" cy="240" r="34" fill="url(#pipeGlow)"/>
-            <circle class="pipe-ring" data-i="1" cx="175" cy="240" r="18" fill="none" stroke="#1ABADC" stroke-width="1"/>
-            <circle cx="175" cy="240" r="16" fill="#0f1729" stroke="#1ABADC" stroke-width="1.5"/>
-            <text x="175" y="243" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="9" fill="#1ABADC" letter-spacing="1.5">02</text>
-            <text x="175" y="285" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="12" font-weight="600" fill="#E8EDF5">Design</text>
-            <text x="175" y="303" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="8" fill="#9FB1C7" letter-spacing="1">UX &middot; SPEC</text>
-          </g>
-          <g>
-            <circle class="pipe-node" data-i="2" cx="300" cy="240" r="34" fill="url(#pipeGlow)"/>
-            <circle class="pipe-ring" data-i="2" cx="300" cy="240" r="18" fill="none" stroke="#1ABADC" stroke-width="1"/>
-            <circle cx="300" cy="240" r="16" fill="#0f1729" stroke="#1ABADC" stroke-width="1.5"/>
-            <text x="300" y="243" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="9" fill="#1ABADC" letter-spacing="1.5">03</text>
-            <text x="300" y="285" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="12" font-weight="600" fill="#E8EDF5">Engineering</text>
-            <text x="300" y="303" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="8" fill="#9FB1C7" letter-spacing="1">BUILD</text>
-          </g>
-          <g>
-            <circle class="pipe-node" data-i="3" cx="425" cy="240" r="34" fill="url(#pipeGlow)"/>
-            <circle class="pipe-ring" data-i="3" cx="425" cy="240" r="18" fill="none" stroke="#1ABADC" stroke-width="1"/>
-            <circle cx="425" cy="240" r="16" fill="#0f1729" stroke="#1ABADC" stroke-width="1.5"/>
-            <text x="425" y="243" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="9" fill="#1ABADC" letter-spacing="1.5">04</text>
-            <text x="425" y="285" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="12" font-weight="600" fill="#E8EDF5">Ship</text>
-            <text x="425" y="303" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="8" fill="#9FB1C7" letter-spacing="1">PRODUCTION</text>
-          </g>
-          <g>
-            <circle class="pipe-node" data-i="4" cx="550" cy="240" r="34" fill="url(#pipeGlow)"/>
-            <circle class="pipe-ring" data-i="4" cx="550" cy="240" r="18" fill="none" stroke="#1ABADC" stroke-width="1"/>
-            <circle cx="550" cy="240" r="16" fill="#0f1729" stroke="#1ABADC" stroke-width="1.5"/>
-            <text x="550" y="243" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="9" fill="#1ABADC" letter-spacing="1.5">05</text>
-            <text x="550" y="285" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="12" font-weight="600" fill="#E8EDF5">Optimise</text>
-            <text x="550" y="303" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="8" fill="#9FB1C7" letter-spacing="1">ITERATE</text>
-          </g>
-
-          <!-- Service labels above pipeline -->
-          <text x="300" y="100" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="10" fill="#9FB1C7" letter-spacing="3">FIVE SERVICE LINES</text>
-          <g font-family="'Plus Jakarta Sans',sans-serif" font-size="11" fill="#8A9BB5" text-anchor="middle">
-            <text x="80"  y="150">AI Engineering</text>
-            <text x="205" y="150">Cloud &amp; DevOps</text>
-            <text x="330" y="150">Custom Software</text>
-            <text x="450" y="150">Enterprise</text>
-            <text x="550" y="150">Staff Aug</text>
-          </g>
-
-          <!-- Traveling cyan pulse along the line -->
-          <circle class="pipe-dot" cx="50" cy="240" r="5" fill="#8de4f0"/>
-
-          <!-- Bottom eyebrow -->
-          <text x="300" y="380" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="9" fill="#9FB1C7" letter-spacing="2">DISCOVERY  →  SHIP  →  OPTIMISE</text>
-        </svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FLAGSHIP: SCALEOS FEATURED CARD ═════════════════════ -->
-<section class="py-16 border-b border-white/[0.05]">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="rounded-3xl border border-white/[0.06] bg-surface-card p-8 md:p-14 reveal" id="methodCard">
-      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-12">
-        <div>
-          <p class="text-[11px] font-mono uppercase tracking-widest text-primary mb-4">Flagship service &nbsp; · &nbsp; ScaleOS<sup class="text-[8px]">™</sup></p>
-          <h2 class="font-headline text-3xl md:text-5xl font-bold text-on-surface leading-tight tracking-[-0.02em] max-w-xl">
-            The 90-day <span class="grad-text-strong">operating system.</span>
-          </h2>
+        <a class="brand" href="/" aria-label="OnPoint Nexus home">
+          <img class="brand__mark" src="/images/brand/mark-96.png" alt="" width="40" height="37">
+          <span class="brand__words">
+            <img class="brand__wordmark" src="/images/brand/wordmark-light.png" alt="onpoint" width="112" height="29">
+            <span class="brand__nexus">NEXUS</span>
+          </span>
+        </a>
+        <p class="footer-tag">AI-first engineering studio. Let's grow together.</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/company/onpoint-nexus/" aria-label="OnPoint Nexus on LinkedIn" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
+          <a href="https://www.instagram.com/onpointnexus" aria-label="OnPoint Nexus on Instagram" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         </div>
-        <p class="text-on-surface-dim leading-relaxed max-w-sm">
-          Six phases. One goal, remove the founder as the bottleneck. First working system live in 45 days.
-        </p>
       </div>
-
-      <div class="pipeline" id="pipeline">
-        <a href="/scaleos#p01" class="p-module" data-phase="0">
-          <div class="p-num">01</div>
-          <span class="p-icon material-symbols-outlined">travel_explore</span>
-          <div class="p-name">ScaleScan<sup>™</sup></div>
-        </a>
-        <div class="p-flow"><div class="p-flow-line"><div class="p-flow-dot"></div></div></div>
-        <a href="/scaleos#p02" class="p-module" data-phase="1">
-          <div class="p-num">02</div>
-          <span class="p-icon material-symbols-outlined">hub</span>
-          <div class="p-name">ScaleSync<sup>™</sup></div>
-        </a>
-        <div class="p-flow"><div class="p-flow-line"><div class="p-flow-dot"></div></div></div>
-        <a href="/scaleos#p03" class="p-module" data-phase="2">
-          <div class="p-num">03</div>
-          <span class="p-icon material-symbols-outlined">bolt</span>
-          <div class="p-name">ScaleFlow<sup>™</sup></div>
-        </a>
-        <div class="p-flow"><div class="p-flow-line"><div class="p-flow-dot"></div></div></div>
-        <a href="/scaleos#p04" class="p-module" data-phase="3">
-          <div class="p-num">04</div>
-          <span class="p-icon material-symbols-outlined">dashboard</span>
-          <div class="p-name">ScaleVision<sup>™</sup></div>
-        </a>
-        <div class="p-flow"><div class="p-flow-line"><div class="p-flow-dot"></div></div></div>
-        <a href="/scaleos#p05" class="p-module" data-phase="4">
-          <div class="p-num">05</div>
-          <span class="p-icon material-symbols-outlined">smart_toy</span>
-          <div class="p-name">ScaleAI<sup>™</sup></div>
-        </a>
-        <div class="p-flow"><div class="p-flow-line"><div class="p-flow-dot"></div></div></div>
-        <a href="/scaleos#p06" class="p-module" data-phase="5">
-          <div class="p-num">06</div>
-          <span class="p-icon material-symbols-outlined">trending_up</span>
-          <div class="p-name">ScaleMax<sup>™</sup></div>
-        </a>
-      </div>
-
-      <div class="p-detail" id="pDetail">
-        <div class="p-detail-header">
-          <div>
-            <span class="p-detail-title" id="pTitle">ScaleScan<sup>™</sup></span>
-          </div>
-          <span class="p-detail-meta" id="pMeta">Days 1–15 · 2 weeks</span>
-        </div>
-        <p class="p-detail-tag" id="pTag">Business &amp; AI audit</p>
-        <p class="p-detail-outcome" id="pOutcome">Leadership knows exactly what's slowing growth and where automation creates the biggest impact.</p>
-        <div class="p-progress"><div class="p-progress-fill" id="pProgress"></div></div>
-      </div>
-
-      <a href="/scaleos" class="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">
-        Explore the full method <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<script>
-(function(){
-  const phases = [
-    { title:'ScaleScan<sup>™</sup>',   meta:'Days 1–15 · 2 weeks',  tag:'Business & AI audit',    outcome:"Leadership knows exactly what's slowing growth and where automation creates the biggest impact." },
-    { title:'ScaleSync<sup>™</sup>',   meta:'Days 16–30 · 2 weeks', tag:'System integration',     outcome:'The business operates from one unified data ecosystem. Every team sees the same numbers.' },
-    { title:'ScaleFlow<sup>™</sup>',   meta:'Days 31–50 · 3 weeks', tag:'AI automation',          outcome:'Hundreds of manual tasks happen automatically. Your people focus on the work only humans can do.' },
-    { title:'ScaleVision<sup>™</sup>', meta:'Days 51–65 · 2 weeks', tag:'Executive intelligence', outcome:'Leadership sees the business in real time. No one asks "can someone send me that report?" again.' },
-    { title:'ScaleAI<sup>™</sup>',     meta:'Days 66–80 · 2 weeks', tag:'AI workforce',           outcome:'A digital workforce that supports your employees instead of replacing them. Every team gets a force multiplier.' },
-    { title:'ScaleMax<sup>™</sup>',    meta:'Ongoing · Monthly',    tag:'Continuous optimization',outcome:'The system improves as the company grows instead of becoming outdated. It compounds with you.' }
-  ];
-  const CYCLE_MS = 4000;
-  const modules = document.querySelectorAll('.p-module');
-  const flows = document.querySelectorAll('.p-flow');
-  const detail = document.getElementById('pDetail');
-  const pTitle = document.getElementById('pTitle');
-  const pMeta = document.getElementById('pMeta');
-  const pTag = document.getElementById('pTag');
-  const pOutcome = document.getElementById('pOutcome');
-  const pProgress = document.getElementById('pProgress');
-  const card = document.getElementById('methodCard');
-  let current = 0, timer = null, paused = false, started = false;
-  function setPhase(idx) {
-    current = idx;
-    modules.forEach((m,i) => m.classList.toggle('active', i === idx));
-    flows.forEach((f,i) => f.classList.toggle('pulse', i === idx));
-    const p = phases[idx];
-    detail.style.opacity = '0';
-    setTimeout(() => {
-      pTitle.innerHTML = p.title;
-      pMeta.textContent = p.meta;
-      pTag.textContent = p.tag;
-      pOutcome.textContent = p.outcome;
-      detail.style.opacity = '1';
-    }, 180);
-    pProgress.style.transition = 'none';
-    pProgress.style.width = '0%';
-    requestAnimationFrame(() => {
-      pProgress.style.transition = 'width ' + CYCLE_MS + 'ms linear';
-      pProgress.style.width = '100%';
-    });
-  }
-  function next() { setPhase((current + 1) % phases.length); }
-  function play() { if (paused) return; stop(); timer = setInterval(next, CYCLE_MS); }
-  function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  const startObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting && !started) { started = true; setPhase(0); play(); startObs.unobserve(e.target); } });
-  }, { threshold: 0.35 });
-  if (card) startObs.observe(card);
-  card && card.addEventListener('mouseenter', () => { paused = true; stop(); });
-  card && card.addEventListener('mouseleave', () => { paused = false; play(); });
-  modules.forEach((m, i) => m.addEventListener('mouseenter', () => setPhase(i)));
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { stop(); setPhase(0); }
-})();
-</script>
-
-<!-- ═══ OTHER SERVICES GRID ═══════════════════════════════════ -->
-<section class="py-16">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="mb-10 reveal">
-      <p class="text-[11px] font-mono uppercase tracking-widest text-primary mb-3">And 5 more service lines</p>
-      <h2 class="font-headline text-3xl md:text-4xl font-bold text-on-surface leading-tight tracking-[-0.02em]">Whatever else you're building.</h2>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 reveal">
-
-      <a href="/book/" target="_blank" rel="noopener" class="svc">
-        <div class="svc-icon"><span class="material-symbols-outlined">smart_toy</span></div>
-        <h3>AI Engineering</h3>
-        <p>Production AI systems &mdash; RAG chatbots, voice agents, business automation, ML models. Built to plug into what you already run.</p>
-        <span class="svc-arrow">Talk to us <span class="material-symbols-outlined text-[16px]">arrow_forward</span></span>
-      </a>
-
-      <a href="/book/" target="_blank" rel="noopener" class="svc">
-        <div class="svc-icon"><span class="material-symbols-outlined">code</span></div>
-        <h3>Custom Software</h3>
-        <p>Web platforms, enterprise apps, SaaS products. From MVP to scale, with cloud infrastructure to match.</p>
-        <span class="svc-arrow">Talk to us <span class="material-symbols-outlined text-[16px]">arrow_forward</span></span>
-      </a>
-
-      <a href="/book/" target="_blank" rel="noopener" class="svc">
-        <div class="svc-icon"><span class="material-symbols-outlined">smartphone</span></div>
-        <h3>Mobile Apps</h3>
-        <p>Native iOS, native Android, or cross-platform with React Native and Flutter. Shipped to the stores, not just demoed.</p>
-        <span class="svc-arrow">Talk to us <span class="material-symbols-outlined text-[16px]">arrow_forward</span></span>
-      </a>
-
-      <a href="/book/" target="_blank" rel="noopener" class="svc">
-        <div class="svc-icon"><span class="material-symbols-outlined">groups</span></div>
-        <h3>Staff Augmentation</h3>
-        <p>Extend your team with senior engineers who integrate from day one. Recognised Avaloq talent practice.</p>
-        <span class="svc-arrow">Talk to us <span class="material-symbols-outlined text-[16px]">arrow_forward</span></span>
-      </a>
-
-      <a href="/book/" target="_blank" rel="noopener" class="svc">
-        <div class="svc-icon"><span class="material-symbols-outlined">account_balance</span></div>
-        <h3>Government &amp; Public Sector</h3>
-        <p>e-Governance, public health, and public-infrastructure systems. Ask for the portfolio in the call.</p>
-        <span class="svc-arrow">Talk to us <span class="material-symbols-outlined text-[16px]">arrow_forward</span></span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══ TRUST STRIP ═══════════════════════════════════════════ -->
-<section class="py-12 border-t border-b border-white/[0.05] bg-surface-low">
-  <div class="max-w-7xl mx-auto px-6 text-center reveal">
-    <p class="text-[10px] font-mono uppercase tracking-[0.25em] text-on-surface-muted mb-6">Trusted by</p>
-    <div class="flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-on-surface-dim">
-      <span class="text-base font-semibold">Reliance Jio</span>
-      <span class="text-on-surface-muted">·</span>
-      <span class="text-base font-semibold">Pininfarina</span>
-      <span class="text-on-surface-muted">·</span>
-      <span class="text-base font-semibold">Mahindra</span>
-      <span class="text-on-surface-muted">·</span>
-      <span class="text-base font-semibold">QuickHeal</span>
-      <span class="text-on-surface-muted">·</span>
-      <span class="text-base font-semibold">Maharashtra Gov.</span>
-      <span class="text-on-surface-muted">·</span>
-      <span class="text-base font-semibold">Vidanta</span>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ CTA ══════════════════════════════════════════════════ -->
-<section class="py-24">
-  <div class="max-w-7xl mx-auto px-6 text-center reveal">
-    <h2 class="font-headline text-4xl md:text-5xl font-bold text-on-surface leading-tight mb-6 tracking-[-0.02em]">
-      Not sure which service fits?
-    </h2>
-    <p class="text-on-surface-dim mb-10 max-w-xl mx-auto">Book a 30-minute call. We'll listen to what you're building and tell you exactly what we'd do.</p>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="/book/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-surface font-bold hover:bg-primary-dim transition-colors">
-        Book a Call <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-      </a>
-      <a href="mailto:hello@onpointnexus.com" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/10 text-on-surface-dim hover:text-on-surface hover:border-white/25 transition-colors font-semibold">
-        hello@onpointnexus.com
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ═══════════════════════════════════════════════ -->
-<footer class="bg-surface-low border-t border-white/5 pt-16 pb-10">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-14">
-
-      <!-- Brand -->
-      <div class="space-y-5">
-        <img src="/logo-icon.png" alt="OnPoint Nexus" class="h-14 w-auto" width="56" height="56" style="mix-blend-mode:screen;">
-        <p class="text-on-surface-dim text-sm leading-relaxed">We ship. You grow.<br>130+ projects in production worldwide.</p>
-        <address class="text-sm text-on-surface-muted not-italic leading-relaxed">
-          OnPoint Nexus Pvt. Ltd.<br>
-          Pune &amp; Kolhapur, India &middot; Dallas, TX
-        </address>
-      </div>
-
-      <!-- Sitemap -->
       <div>
-        <h4 class="text-[10px] font-mono uppercase tracking-widest text-primary mb-5">Sitemap</h4>
-        <ul class="space-y-3">
-          <li><a href="/services" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Services</a></li>
-          <li><a href="/scaleos"  class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">ScaleOS</a></li>
-          <li><a href="/work"     class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Work</a></li>
-          <li><a href="/products" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Products</a></li>
-          <li><a href="/about"    class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">About</a></li>
-          <li><a href="/careers" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Careers</a></li>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/scaleos">ScaleOS</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/products">Products</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/careers">Careers</a></li>
         </ul>
       </div>
-
-      <!-- Connect -->
       <div>
-        <h4 class="text-[10px] font-mono uppercase tracking-widest text-primary mb-5">Connect</h4>
-        <ul class="space-y-3">
-          <li><a href="mailto:hello@onpointnexus.com" class="text-on-surface-muted text-sm hover:text-primary transition-colors">hello@onpointnexus.com</a></li>
-          <li><a href="https://www.linkedin.com/company/onpointsoft-services/" target="_blank" rel="noopener" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">LinkedIn</a></li>
-          <li><a href="https://instagram.com/onpointsoft" target="_blank" rel="noopener" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Instagram</a></li>
-          <li><a href="/book/" class="text-primary text-sm font-semibold hover:text-white transition-colors">Book a Call &rarr;</a></li>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://go.onpointnexus.com/schedule">Book a strategy session</a></li>
+          <li><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Offices</h2>
+        <ul>
+          <li>Dallas, TX</li>
+          <li>Pointe-Claire, Quebec</li>
+          <li>Mumbai · Pune · Kolhapur</li>
+          <li>Frankfurt · Dubai</li>
         </ul>
       </div>
     </div>
-
-    <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p class="text-xs text-on-surface-muted font-mono">© 2026 OnPoint Nexus Pvt. Ltd. All rights reserved.</p>
-      <div class="flex flex-wrap gap-5 justify-center">
-        <a href="/privacy-policy" class="text-xs text-on-surface-muted hover:text-primary transition-colors font-mono">Privacy Policy</a>
-        <a href="/terms" class="text-xs text-on-surface-muted hover:text-primary transition-colors font-mono">Terms</a>
-      </div>
+    <div class="footer-base">
+      <span>© <span data-year>2026</span> OnPoint Nexus Pvt. Ltd. All rights reserved.</span>
+      <span><a href="/privacy-policy">Privacy policy</a> · <a href="/terms">Terms</a></span>
     </div>
   </div>
 </footer>
-
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N2WCZPCE46"></script>
 <script>
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
-
-<script>
-(function(){
-  var p = location.pathname.replace(/\/$/,'');
-  if (p === '/about' || p === '/careers' || p.startsWith('/careers/')) {
-    document.querySelectorAll('[data-nav-about-btn]').forEach(function(b){
-      b.classList.remove('text-on-surface-dim');
-      b.classList.add('text-primary');
-    });
-  }
-})();
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N2WCZPCE46');
 </script>
 </body>
 </html>
