@@ -1,314 +1,57 @@
-<!DOCTYPE html>
-<html class="dark" lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0a0a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a strategy session | OnPoint Nexus</title>
+<meta name="description" content="Book a 30-minute strategy session with OnPoint Nexus founder Vikas Sawant to find where AI can save your team the most time.">
+<link rel="canonical" href="https://www.onpointnexus.com/book">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OnPoint Nexus">
+<meta property="og:url" content="https://www.onpointnexus.com/book"><meta property="og:title" content="Book a strategy session | OnPoint Nexus"><meta property="og:description" content="Book a 30-minute strategy session with OnPoint Nexus founder Vikas Sawant to find where AI can save your team the most time.">
+<meta property="og:image" content="https://www.onpointnexus.com/images/og/onpoint-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/nx.css?v=6">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N2WCZPCE46"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N2WCZPCE46');</script>
 
-  <title>Book a Discovery Call | OnPoint Nexus</title>
-  <meta name="description" content="Pick a 30-minute slot with Vikas Sawant. We will walk through your business, flag the biggest bottleneck, and tell you what Phase 01 looks like for you.">
-  <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://www.onpointnexus.com/book/">
-
-  <meta property="og:type"        content="website">
-  <meta property="og:site_name"   content="OnPoint Nexus">
-  <meta property="og:url"         content="https://www.onpointnexus.com/book/">
-  <meta property="og:title"       content="Book a Discovery Call | OnPoint Nexus">
-  <meta property="og:description" content="Pick a 30-minute slot with Vikas Sawant.">
-  <meta property="og:image"       content="https://www.onpointnexus.com/og-image.png">
-
-  <link rel="icon" type="image/png" href="/favicon.png">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary:           '#1ABADC',
-            'primary-dim':     '#0E8FA8',
-            surface:           '#0c1324',
-            'surface-low':     '#080e1c',
-            'surface-mid':     '#111827',
-            'surface-high':    '#1a2235',
-            'surface-card':    '#141c2e',
-            'on-surface':      '#E8EDF5',
-            'on-surface-dim':  '#8A9BB5',
-            'on-surface-muted':'#9FB1C7',
-            outline:           '#2A3550',
-          },
-          fontFamily: {
-            headline: ["'Plus Jakarta Sans'", 'sans-serif'],
-            body:     ["'Plus Jakarta Sans'", 'sans-serif'],
-            mono:     ["'Roboto Mono'", 'monospace'],
-          },
-        }
-      }
-    }
-  </script>
-
-  <style>
-    .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle}
-
-    /* ── Hero background system (same language as the homepage) ── */
-    .hero-wrap{
-      position:relative;
-      background:
-        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(26,186,220,0.14) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 40% at 10% 80%, rgba(99,102,241,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 60% 40% at 90% 90%, rgba(26,186,220,0.09) 0%, transparent 70%),
-        linear-gradient(180deg, #0c1324 0%, #0a1020 50%, #0c1324 100%);
-      overflow:hidden;
-    }
-    .hero-grid{
-      position:absolute; inset:0; z-index:0; pointer-events:none;
-      background-image:
-        linear-gradient(rgba(26,186,220,0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(26,186,220,0.07) 1px, transparent 1px);
-      background-size:60px 60px;
-      mask-image: radial-gradient(ellipse 85% 70% at 50% 45%, #000 30%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 45%, #000 30%, transparent 85%);
-      animation: gridPulse 10s ease-in-out infinite;
-    }
-    .hero-spot{
-      position:absolute; inset:0; z-index:0; pointer-events:none;
-      background:
-        radial-gradient(ellipse 55% 45% at 50% 38%, rgba(26,186,220,0.22) 0%, transparent 70%),
-        radial-gradient(ellipse 35% 25% at 50% 60%, rgba(141,228,240,0.08) 0%, transparent 70%);
-      animation: heroSpotPulse 10s ease-in-out infinite;
-    }
-    .glow-blob{
-      position:absolute; border-radius:9999px; filter:blur(90px);
-      pointer-events:none; z-index:0;
-    }
-    .blob-a{
-      width:560px; height:560px; top:-10%; left:-8%;
-      background:radial-gradient(circle, rgba(26,186,220,0.22) 0%, transparent 70%);
-      animation: heroBlob1 14s ease-in-out infinite;
-    }
-    .blob-b{
-      width:460px; height:460px; top:30%; right:-6%;
-      background:radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);
-      animation: heroBlob2 18s ease-in-out infinite;
-    }
-    .blob-c{
-      width:380px; height:380px; bottom:-10%; left:30%;
-      background:radial-gradient(circle, rgba(141,228,240,0.15) 0%, transparent 70%);
-      animation: heroBlob3 16s ease-in-out infinite;
-    }
-    @keyframes gridPulse{
-      0%,100%{opacity:.75}
-      50%    {opacity:1}
-    }
-    @keyframes heroSpotPulse{
-      0%,100%{opacity:.85}
-      50%    {opacity:1}
-    }
-    @keyframes heroBlob1{
-      0%,100%{transform:translate(0,0) scale(1)}
-      33%    {transform:translate(30px,40px) scale(1.08)}
-      66%    {transform:translate(-20px,20px) scale(.94)}
-    }
-    @keyframes heroBlob2{
-      0%,100%{transform:translate(0,0) scale(1)}
-      50%    {transform:translate(-40px,60px) scale(1.12)}
-    }
-    @keyframes heroBlob3{
-      0%,100%{transform:translate(0,0) scale(1)}
-      50%    {transform:translate(40px,-40px) scale(1.1)}
-    }
-
-    /* ── Headline: gradient accent + blur-rise animation ── */
-    .grad-text-strong{
-      background: linear-gradient(135deg, #1ABADC 0%, #8de4f0 55%, #cef4fc 100%);
-      -webkit-background-clip:text; background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-    .h1-line{display:block; overflow:visible}
-    .h1-line > span{
-      display:inline-block;
-      transform:translateY(40px); opacity:0; filter:blur(10px);
-      animation: h1Rise .95s cubic-bezier(.16,1,.3,1) forwards;
-    }
-    .h1-line:nth-child(1) > span{animation-delay:.15s}
-    .h1-line:nth-child(2) > span{animation-delay:.35s}
-    @keyframes h1Rise{ to{transform:translateY(0); opacity:1; filter:blur(0)} }
-    .fade-in{opacity:0; animation: fadeIn .9s cubic-bezier(.16,1,.3,1) forwards}
-    .fade-in-1{animation-delay:.55s}
-    .fade-in-2{animation-delay:.75s}
-    .fade-in-3{animation-delay:.95s}
-    @keyframes fadeIn{ to{opacity:1} }
-
-    /* ── Hero chip (same as homepage) ── */
-    .hero-chip{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:7px 14px; border-radius:999px;
-      background:rgba(20,28,46,0.65);
-      border:1px solid rgba(26,186,220,0.28);
-      color:#C8D4E8;
-      font-family:'Roboto Mono',monospace; font-size:.68rem;
-      font-weight:600; letter-spacing:.14em; text-transform:uppercase;
-      backdrop-filter: blur(6px);
-    }
-    .hero-chip .dot{
-      width:6px; height:6px; border-radius:50%;
-      background:#1ABADC;
-      box-shadow:0 0 10px rgba(26,186,220,0.9);
-      animation: dotPulse 2s ease-in-out infinite;
-    }
-    @keyframes dotPulse{
-      0%,100%{opacity:1; transform:scale(1)}
-      50%    {opacity:.5; transform:scale(.85)}
-    }
-
-    /* ── Proof stat ── */
-    .stat-val{
-      font-family:'Plus Jakarta Sans',sans-serif;
-      font-weight:800; letter-spacing:-.025em;
-      background: linear-gradient(135deg,#1ABADC 0%,#8de4f0 100%);
-      -webkit-background-clip:text; background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-
-    /* ── Scheduler card — glowing edge against the dark hero ── */
-    .cal-wrap{
-      position:relative;
-      background:#fff;
-      border-radius:22px;
-      padding:0; overflow:hidden;
-      box-shadow:
-        0 30px 80px rgba(0,0,0,0.45),
-        0 0 0 1px rgba(26,186,220,0.22),
-        0 0 80px rgba(26,186,220,0.12);
-    }
-    .cal-wrap::before{
-      content:""; position:absolute; inset:-1px;
-      border-radius:22px; padding:1px;
-      background:linear-gradient(135deg,rgba(26,186,220,0.6) 0%,rgba(141,228,240,0.15) 40%,rgba(99,102,241,0.4) 100%);
-      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude;
-      pointer-events:none;
-    }
-    .cal-wrap iframe{display:block; width:100%; border:0; background:#fff; min-height:720px}
-    @media (max-width:640px){ .cal-wrap iframe{min-height:640px} }
-
-    /* ── Fade the hero into the body ── */
-    .hero-bottom-fade{
-      position:absolute; left:0; right:0; bottom:0; height:140px;
-      z-index:1; pointer-events:none;
-      background: linear-gradient(180deg, transparent 0%, #0c1324 100%);
-    }
-
-    @media (prefers-reduced-motion: reduce){
-      .hero-grid,.hero-spot,.blob-a,.blob-b,.blob-c,.hero-chip .dot,
-      .h1-line > span,.fade-in { animation:none !important }
-      .h1-line > span{transform:none; opacity:1; filter:none}
-      .fade-in{opacity:1}
-    }
-  </style>
 </head>
-
-<body class="bg-surface text-on-surface font-body selection:bg-primary/20 overflow-x-hidden">
-
-<!-- STICKY NAV -->
-<nav class="sticky top-0 z-50 border-b border-white/[0.05]" style="background:rgba(12,19,36,0.92);backdrop-filter:blur(20px);">
-  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-2 shrink-0">
-      <img src="/logo-wordmark.png" alt="OnPoint Nexus" class="h-5 w-auto" width="160" height="20">
-    </a>
-    <div class="hidden md:flex items-center gap-7 font-body text-sm">
-      <a href="/services" class="text-on-surface-dim hover:text-primary transition-colors">Services</a>
-      <a href="/scaleos"  class="text-on-surface-dim hover:text-primary transition-colors">ScaleOS</a>
-      <a href="/work"     class="text-on-surface-dim hover:text-primary transition-colors">Work</a>
-      <a href="/products" class="text-on-surface-dim hover:text-primary transition-colors">Products</a>
-      <a href="/about"    class="text-on-surface-dim hover:text-primary transition-colors">About</a>
-    </div>
-    <a href="#schedule" class="hidden md:inline-flex items-center gap-1.5 bg-primary text-surface px-5 py-2 rounded-full font-semibold text-sm hover:bg-primary-dim transition-colors shrink-0">
-      Pick a time <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
-    </a>
-  </div>
-</nav>
-
-<!-- HERO + SCHEDULER -->
-<section class="hero-wrap relative pt-20 pb-28 md:pt-24 md:pb-32">
-  <div class="hero-spot"></div>
-  <div class="hero-grid"></div>
-  <div class="glow-blob blob-a"></div>
-  <div class="glow-blob blob-b"></div>
-  <div class="glow-blob blob-c"></div>
-
-  <div class="max-w-5xl mx-auto px-6 relative z-10">
-
-    <div class="text-center mb-10 md:mb-14">
-      <div class="fade-in mb-6 flex justify-center">
-        <span class="hero-chip"><span class="dot"></span> Available this week</span>
-      </div>
-
-      <h1 class="font-headline font-bold leading-[1.05] tracking-[-0.02em] text-[clamp(2.1rem,6vw,4rem)] mb-6">
-        <span class="h1-line"><span>Pick a time for a</span></span>
-        <span class="h1-line"><span class="grad-text-strong">30-minute call.</span></span>
-      </h1>
-
-      <p class="fade-in fade-in-2 text-base md:text-lg text-on-surface-dim max-w-xl mx-auto leading-relaxed">
-        We will walk through your business, flag the biggest bottleneck,
-        and tell you what Phase 01 would look like for you.
-      </p>
-    </div>
-
-    <!-- Proof row -->
-    <div class="fade-in fade-in-3 grid grid-cols-3 gap-4 md:gap-8 max-w-3xl mx-auto mb-12 md:mb-16">
-      <div class="text-center">
-        <div class="stat-val text-3xl md:text-4xl">130+</div>
-        <div class="text-[11px] md:text-xs font-mono uppercase tracking-widest text-on-surface-muted mt-2">Production systems</div>
-      </div>
-      <div class="text-center">
-        <div class="stat-val text-3xl md:text-4xl">98%</div>
-        <div class="text-[11px] md:text-xs font-mono uppercase tracking-widest text-on-surface-muted mt-2">Client retention</div>
-      </div>
-      <div class="text-center">
-        <div class="stat-val text-3xl md:text-4xl">45 <span class="text-xl md:text-2xl">days</span></div>
-        <div class="text-[11px] md:text-xs font-mono uppercase tracking-widest text-on-surface-muted mt-2">Brief to live</div>
-      </div>
-    </div>
-
-    <!-- Scheduler -->
-    <div id="schedule" class="cal-wrap fade-in fade-in-3">
-      <!-- Google Calendar Appointment Scheduling begin -->
-      <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3fkKQTviRf09A_6vZHRRFWDAAaJHftfBcwU_RxvxXy9cULflDBauhi642QUMhjLhORm0DTEhZQ?gv=true"
-              width="100%" height="720" frameborder="0" title="Book a call with Vikas Sawant"></iframe>
-      <!-- end Google Calendar Appointment Scheduling -->
-    </div>
-
-    <p class="text-center text-sm text-on-surface-muted mt-6">
-      Having trouble with the booking form?
-      <a href="https://calendar.app.google/shqED6J6FEe1rb9Z9" target="_blank" rel="noopener" class="text-primary hover:underline">Open it in a new tab</a>
-      or email
-      <a href="mailto:hello@onpointnexus.com" class="text-primary hover:underline">hello@onpointnexus.com</a>.
-    </p>
-  </div>
-
-  <div class="hero-bottom-fade"></div>
-</section>
-
-<!-- MINIMAL FOOTER -->
-<footer class="border-t border-white/5 py-8 bg-surface">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-on-surface-muted">
-    <div>© 2026 OnPoint Nexus Pvt. Ltd.</div>
-    <div class="flex items-center gap-5">
-      <a href="/privacy-policy" class="hover:text-on-surface-dim">Privacy</a>
-      <a href="/terms" class="hover:text-on-surface-dim">Terms</a>
-      <a href="mailto:hello@onpointnexus.com" class="hover:text-on-surface-dim">hello@onpointnexus.com</a>
-    </div>
-  </div>
-</footer>
-
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap">
+ <a class="logo" href="/" aria-label="OnPoint Nexus home"><img src="/images/brand/logo-horizontal.png" alt="OnPoint Nexus" width="150" height="38"></a>
+ <nav class="nav" aria-label="Main">
+  <button id="svc-btn" aria-expanded="false" aria-controls="mega">Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a>
+  <a class="btn sm" href="/book" data-ev="cta_book" style="color:#fff">Book a call</a>
+ </nav>
+ <button class="mtoggle" id="m-btn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#071C24" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
+ <div class="mega" id="mega"><div><div class="grp">Run your business on AI</div><a href="/services/ai-automation"><b>AI Automation & Workflows</b><span>Routine work that runs itself.</span></a><a href="/services/ai-agents"><b>AI Assistants & Agents</b><span>Helpers that answer, book and prepare.</span></a><a href="/services/ai-integration"><b>AI Integration</b><span>AI inside the tools you already use.</span></a><a href="/services/data-dashboards"><b>Data & Dashboards</b><span>Live numbers, every day.</span></a></div><div><div class="grp">Build your software with AI</div><a href="/services/agentic-development"><b>Agentic Development</b><span>Software built faster with AI agents.</span></a><a href="/services/custom-software"><b>Custom Software & Mobile Apps</b><span>Web, mobile and SaaS products.</span></a><a href="/services/dedicated-engineers"><b>Dedicated Engineers</b><span>Senior engineers on your team.</span></a><a href="/services/agent-bootcamp"><b>Agent Team Bootcamp</b><span>Set up your own AI agent team.</span></a></div><a class="feat" href="/scaleos"><span class="label" style="color:#9FDDEB">The system behind it</span><b>ScaleOS</b><span>How every service connects: your tools, your data and AI, in one system that grows with you.</span><span style="color:#fff;display:inline-flex;gap:8px;align-items:center">Explore ScaleOS <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+ <div class="progress" aria-hidden="true"></div>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Mobile"><div class="grp">Run your business on AI</div><a href="/services/ai-automation">AI Automation & Workflows</a><a href="/services/ai-agents">AI Assistants & Agents</a><a href="/services/ai-integration">AI Integration</a><a href="/services/data-dashboards">Data & Dashboards</a><div class="grp">Build your software with AI</div><a href="/services/agentic-development">Agentic Development</a><a href="/services/custom-software">Custom Software & Mobile Apps</a><a href="/services/dedicated-engineers">Dedicated Engineers</a><a href="/services/agent-bootcamp">Agent Team Bootcamp</a><div class="grp">Company</div><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/ai-readiness">AI readiness check</a><a class="btn" href="/book" data-ev="cta_book">Book a strategy session <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+<main id="main">
+<section class="t" data-rail="Book"><div class="t-line" aria-hidden="true"><i></i></div><div class="t-node" aria-hidden="true"></div><div class="t-branch" aria-hidden="true"><i></i></div>
+<div class="wrap"><div class="stack"><span class="label">Book a strategy session</span>
+<div class="t-head" style="margin-top:-28px"><h1 class="h1" style="font-size:clamp(40px,5vw,68px)">Let's find your first point.</h1><p class="lead">Pick a time that suits you. We'll look at where AI can save your team the most time, and what it would take.</p></div>
+<div class="g3"><div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--line)"><b style="font-weight:500;color:var(--ink)">30 minutes with our founder</b><span class="small" style="font-size:15px">A real conversation, not a sales script.</span></div><div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--line)"><b style="font-weight:500;color:var(--ink)">One process or one project</b><span class="small" style="font-size:15px">We focus on the task that costs you the most time.</span></div><div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--line)"><b style="font-weight:500;color:var(--ink)">A clear next step</b><span class="small" style="font-size:15px">If it's a fit, we send a written proposal with scope and cost.</span></div></div>
+<div class="cal"><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3fkKQTviRf09A_6vZHRRFWDAAaJHftfBcwU_RxvxXy9cULflDBauhi642QUMhjLhORm0DTEhZQ?gv=true" title="Book a call with Vikas Sawant" loading="lazy"></iframe></div>
+<p class="note">Trouble with the calendar? <a href="https://calendar.app.google/shqED6J6FEe1rb9Z9" target="_blank" rel="noopener">Open it in a new tab</a> or email <a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a>.</p>
+</div></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="cols">
+  <div><img src="/images/brand/logo-horizontal.png" alt="OnPoint Nexus" width="150" height="38" style="height:38px;width:auto;margin-bottom:18px"><p>AI automation, AI integration and agentic development for businesses that want to save time, spend less and empower their teams.</p><p style="margin-top:14px">Dallas · Pointe-Claire · Mumbai · Pune · Kolhapur</p></div>
+  <div><b>Run your business</b><a href="/services/ai-automation">AI Automation & Workflows</a><a href="/services/ai-agents">AI Assistants & Agents</a><a href="/services/ai-integration">AI Integration</a><a href="/services/data-dashboards">Data & Dashboards</a></div>
+  <div><b>Build your software</b><a href="/services/agentic-development">Agentic Development</a><a href="/services/custom-software">Custom Software & Mobile Apps</a><a href="/services/dedicated-engineers">Dedicated Engineers</a><a href="/services/agent-bootcamp">Agent Team Bootcamp</a></div>
+  <div><b>Company</b><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/products">Products</a><a href="/careers">Careers</a><a href="/ai-readiness">AI readiness check</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a></div>
+ </div>
+ <div class="base"><span>© 2026 OnPoint Nexus Pvt. Ltd. · Let's grow together.</span><span><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div>
+</div></footer>
+<script src="/js/nx.js?v=6" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
-
 </body>
 </html>
