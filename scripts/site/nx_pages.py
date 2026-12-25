@@ -20,8 +20,8 @@ def hero(copy, vis, sub=False):
 
 PH = "/images/placeholders/"
 CASES = [  # slug, img, metric, metric label, meta, title, cats
-    ("people-os", PH + "case-people-os.svg", "13", "AI agents on the build", "HR and payroll · Our own product", "People OS: an HR and payroll product, built with a team of AI agents", "ai software"),
-    ("bid-process-automation", PH + "case-bid-process-automation.svg", "10", "AI agents, 3 human decisions", "Workflow automation · Working prototype", "Bid process automation: from a tender to a bid that's ready to approve", "ai"),
+    ("people-os", "/images/home/people-os.webp", "13", "AI agents on the build", "HR and payroll · Our own product", "People OS: an HR and payroll product, built with a team of AI agents", "ai software"),
+    ("bid-process-automation", "/images/home/bid.webp", "10", "AI agents, 3 human decisions", "Workflow automation · Working prototype", "Bid process automation: from a tender to a bid that's ready to approve", "ai"),
     ("semilynx", "/images/semilynx/worker-960.webp", "AR", "smart glasses", "Manufacturing · USA", "Live expert help for factory technicians, through Google Glass", "ai software"),
     ("clinical-trac", PH + "case-clinical-trac.svg", "52", "schools", "Clinical education · USA", "The training platform used by 52 US respiratory therapy schools", "software"),
     ("ontrack-agent", PH + "case-ontrack-agent.svg", "2×", "monthly revenue", "Real estate · USA", "From WordPress to an AI-powered SaaS, with monthly revenue doubled", "ai software"),
@@ -69,7 +69,7 @@ def home():
             ("ai-automation", "Automation workflows", "Enquiries, follow-ups and reports that move between your tools on their own."),
             ("voice-agents", "Voice agents", "Calls answered when your front desk can't, and passed to a person when they should be.")]
     services = tsec("What we do", head("Four ways we put AI to work.") + '<div class="g2">' +
-                    "".join(f'<a class="card rv svc" href="/services/{sl}"><h3 class="h3">{n}</h3><p>{d}</p><span class="tlink">Learn more {ARROW}</span></a>' for sl, n, d in four) +
+                    "".join(f'<a class="card rv svc pics" href="/services/{sl}"><div class="pic"><img src="/images/home/{pic}.webp" alt="" width="1200" height="675" loading="lazy"></div><div class="tx"><h3 class="h3">{n}</h3><p>{d}</p><span class="tlink">Learn more {ARROW}</span></div></a>' for (sl, n, d), pic in zip(four, ("build", "team", "flow", "voice"))) +
                     f'</div><div class="rv"><a class="tlink" href="/services">All our services {ARROW}</a></div>', rail="What we do", sid="what-we-do")
     counters = '<div class="counters three">' + "".join(f'<div class="counter rv"><b data-count="{n}" data-suffix="{x}">{n}{x}</b><span>{d}</span></div>' for n, x, d in ((130, "+", "systems shipped since 2021"), (35, "+", "people on the team"), (5, "", "offices in the USA, Canada and India"))) + "</div>"
     # Only projects whose card can be backed up today.
@@ -78,14 +78,14 @@ def home():
     proof = tsec("Our work", head("From idea to working system.") + '<div class="grid-cases">' + "".join(case_card(byslug[k]) for k in ("people-os", "bid-process-automation", "semilynx")) + "</div>" +
                  f'<div class="rv"><a class="tlink" href="/work">All case studies {ARROW}</a></div>' + counters + mq, rail="Our work", dark=True, sid="our-work")
     steps = [("Audit", "Find the first thing to fix.", "You approve the plan"), ("Build", "Run one real piece of work through AI.", "You approve the result"), ("Evolve", "Add the next one.", "You sign off each step")]
-    how = tsec("How we work", head("Three steps, and you approve each one.") + '<div class="how rv">' + "".join(f'<div><span class="small muted">Step {i+1}</span><b>{t}</b><p>{d}</p><span class="gate">{g}</span></div>' for i, (t, d, g) in enumerate(steps)) + "</div>", rail="How we work")
+    how = tsec("How we work", head("Three steps, and you approve each one.") + '<div class="duo rv"><img src="/images/home/team-photo.webp" alt="OnPoint team members working together at a laptop" width="1200" height="800" loading="lazy"><div class="how">' + "".join(f'<div><b>{t}</b><p>{d}</p><span class="gate">{g}</span></div>' for t, d, g in steps) + "</div></div>", rail="How we work")
     before = [("Staff type each enquiry into three systems", 0), ("Reminders chased by phone", 0), ("Reports built on Friday night", 0)]
     after = [("Enquiries land in every system", 0), ("Reminders go out on their own", 0), ("Reports are ready for your team to approve", 1)]
     ba = lambda rows, on: "".join(f'<div class="ba{" on" if on else ""}"><i class="{"p" if p else ""}"></i>{t}</div>' for t, p in rows)
     day = tsec("A day with AI", head("The same morning, two ways.") +
-               f'<div class="g2 rv" style="gap:48px"><div><span class="small muted">Before</span><div style="margin-top:12px">{ba(before, False)}</div></div><div><span class="small" style="color:#9FDDEB">After</span><div style="margin-top:12px">{ba(after, True)}</div></div></div>', rail="A day with AI", dark=True, sid="a-day")
+               f'<div class="g2 rv" style="gap:48px"><div><img class="daypic" src="/images/home/before.webp" alt="" width="1200" height="675" loading="lazy"><span class="small muted">Before</span><div style="margin-top:12px">{ba(before, False)}</div></div><div><img class="daypic" src="/images/home/after.webp" alt="" width="1200" height="675" loading="lazy"><span class="small" style="color:#9FDDEB">After</span><div style="margin-top:12px">{ba(after, True)}</div></div></div>', rail="A day with AI", dark=True, sid="a-day")
     faq = tsec("Questions", head("Good questions, straight answers.") + faqs(HOME_FAQ), rail="Questions", alt=True)
-    body = hero(copy, build_visual()) + services + proof + how + day + faq + finale(sub="Tell us your idea, or the one task that takes your team the most time.")
+    body = hero(copy, build_visual()) + services + proof + how + day + faq + finale(who='<div class="who rv"><img src="/images/home/vikas.webp" alt="Vikas Sawant" width="160" height="160" loading="lazy"><span><b>Vikas Sawant</b>Founder, OnPoint Nexus</span></div>')
     write("index.html", page("/", "OnPoint Nexus | AI agents, agentic development and automation", "We turn ideas into working systems with AI agents: agentic development, agent teams set up for you, automation workflows and voice agents. Agents do the work, your team decides.", body))
 
 
@@ -545,7 +545,7 @@ def readiness():
 
 def notfound():
     reset()
-    body = f'''<section class="fin" style="padding-top:200px"><svg class="sweep" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 150" stroke="#8FD6E6" stroke-width="1.5" fill="none" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/></svg>
+    body = f'''<section class="fin" style="padding-top:200px"><svg class="sweep" style="height:200px" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 150" stroke="#8FD6E6" stroke-width="1.5" fill="none" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/></svg>
 <div aria-hidden="true" style="position:absolute;left:50%;top:136px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:1.5px dashed #9FB9C2"></div>
 <div class="wrap"><h1 class="big">This point isn't connected.</h1><p class="lead">The page you're looking for has moved or doesn't exist.</p><div class="row" style="justify-content:center"><a class="btn" href="/">Back to home {ARROW}</a><a class="btn ghost" href="/services">Our services</a></div></div></section>'''
     write("404.html", page("/404", "Page not found | OnPoint Nexus", "This page has moved or doesn't exist.", body))

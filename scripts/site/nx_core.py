@@ -9,6 +9,8 @@ ARROW = '<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" 
 CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 e = html.escape
 
+from nx_point import CSS as PT_CSS, js as pt_js, ask_block, body_img, head_img, widget
+
 CSS = r"""
 :root{--ink:#071C24;--body:#3E4E56;--muted:#5B6B73;--line:#E3EAED;--alt:#F4F8F9;--accent:#0B7590;--node:#1ABADC;--thread:#8FD6E6;--amber:#F5A524;--amtxt:#8A5300;--dark:#071C24;
 --h:'Plus Jakarta Sans',system-ui,sans-serif;--b:Inter,system-ui,sans-serif;--gx:64px;--max:1280px}
@@ -141,6 +143,20 @@ p{margin:0}.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6}
 .match .bar{height:5px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}.match .bar i{display:block;height:100%;background:var(--node);border-radius:5px}
 .match p{padding:14px 16px;border-radius:14px;background:var(--alt);font-size:15px;color:var(--ink)}
 @media (max-width:760px){.src{grid-template-columns:minmax(0,1fr);gap:32px}.orc .ph{padding:18px 16px;border-radius:20px}.orc .ag{grid-template-columns:minmax(0,1fr);gap:10px}.orc .you{padding:14px 16px}.match{padding:20px 18px}}
+/* home pictures */
+.hv.hp{padding:0;position:relative}.hp img{display:block;width:100%;height:auto;border-radius:32px;background:#E6F0F3}
+.hp .core{position:absolute;left:49%;bottom:0;width:1px;height:1px}
+.hp-chip{position:absolute;display:flex;align-items:center;gap:12px;padding:13px 20px 13px 16px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 14px 40px rgba(7,28,36,.12)}.hp-chip b{font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}.hp-chip .mk{margin:0;flex:none}
+.hp-chip.c0{left:-22px;top:9%}.hp-chip.c1{right:-18px;top:50%}
+.hp .call-ok{position:absolute;left:24px;right:24px;bottom:24px;box-shadow:0 14px 40px rgba(7,28,36,.12)}
+.svc.pics{padding:0;overflow:hidden;gap:0}.svc.pics .pic{aspect-ratio:16/9;overflow:hidden;background:#E6F0F3}.svc.pics .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s}.svc.pics:hover .pic img{transform:scale(1.03)}
+.svc.pics .tx{padding:26px 30px 30px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto}.svc.pics .tlink{margin-top:4px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}.duo>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:28px}
+.duo .how{grid-template-columns:minmax(0,1fr);gap:0}.duo .how::before{display:none}.duo .how>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 20px;padding:22px 0;border-top:1px solid var(--line)}.duo .how>div::before{display:none}.duo .how b{font-size:26px;grid-column:1;grid-row:1/3}.duo .how p,.duo .how .gate{grid-column:2;margin:0}
+.daypic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin-bottom:20px}
+.fin .who{display:flex;align-items:center;gap:14px;text-align:left}.fin .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 12%}.fin .who b{display:block;font-weight:500;color:var(--ink)}.fin .who span{font-size:15px;line-height:1.45}
+@media (max-width:1100px){.hp-chip.c0{left:14px}.hp-chip.c1{right:14px}}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:28px}.hp img{border-radius:24px;aspect-ratio:1/1.06;object-fit:cover}.hp-chip.c0{top:7%}.hp-chip.c1{top:42%}.hp-chip{padding:10px 15px 10px 12px}.hp-chip b{font-size:14px}.hp .call-ok{left:12px;right:12px;bottom:12px;padding:12px 14px}.hp .call-ok .state{margin-left:36px}.svc.pics .tx{padding:20px 22px 24px}}
 .counters.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 @media (max-width:760px){.counters.three{grid-template-columns:minmax(0,1fr);gap:20px}.counters.three .counter{display:flex;align-items:baseline;gap:16px}.counters.three .counter span{margin:0}.counters.three .counter b{min-width:120px}}
 @media (max-width:760px){.more.wide{grid-template-columns:minmax(0,1fr)}.call-box{padding:16px;border-radius:22px}.say{font-size:14px;max-width:92%}.wave{display:none}.call-ok{flex-wrap:wrap}.call-ok .state{margin-left:36px;text-align:left}}
@@ -509,6 +525,9 @@ if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.q
 })();
 """.replace("HSP", HS_PORTAL).replace("HSF", HS_FORM)
 
+CSS += PT_CSS
+JS += pt_js()
+
 # ------------------------------------------------------------------ data shared by menu, footer, pages
 RUN, BUILD = "Run your business on AI", "Build your software with AI"
 SVC_MENU = [  # slug, name, short, group
@@ -548,15 +567,16 @@ def header(cur):
 
 def footer():
     col = lambda g: "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, gg in SVC_MENU if gg == g)
-    return f'''<footer class="ft"><div class="wrap">
+    return f'''<div class="ftwrap"><footer class="ft"><div class="wrap">
  <div class="cols">
-  <div><img src="/images/brand/logo-horizontal.png" alt="OnPoint Nexus" width="150" height="38" style="height:38px;width:auto;margin-bottom:18px"><p>AI automation, AI integration and agentic development for businesses that want to save time, spend less and empower their teams.</p><p style="margin-top:14px">Dallas · Pointe-Claire · Mumbai · Pune · Kolhapur</p></div>
-  <div><b>Run your business</b>{col(RUN)}</div>
-  <div><b>Build your software</b>{col(BUILD)}</div>
-  <div><b>Company</b><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/security">Data &amp; security</a><a href="/about">About</a><a href="/products">Products</a><a href="/careers">Careers</a><a href="/ai-readiness">AI readiness check</a><a href="https://www.linkedin.com/company/onpoint-nexus/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/onpointnexus" target="_blank" rel="noopener">Instagram</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a></div>
+  <div><img class="mk2" src="/images/brand/wordmark-light.png" alt="OnPoint Nexus" width="168" height="43"><p>We build AI agents and automations that give your team its time back.</p><p style="margin-top:14px">Dallas · Pointe-Claire · Mumbai · Pune · Kolhapur</p><button class="ftbot" type="button" data-point data-js hidden data-ev="point_open">{head_img("sm")}<span><b>Ask Point</b>Quick answers about our work</span></button></div>
+  <div><b>Build your software</b>{col(BUILD)}<b style="margin-top:22px">Run your business</b>{col(RUN)}</div>
+  <div><b>Company</b><a href="/work">Work</a><a href="/scaleos">ScaleOS</a><a href="/how-we-work">How we work</a><a href="/security">Data &amp; security</a><a href="/products">Products</a><a href="/about">About</a><a href="/careers">Careers</a></div>
+  <div><b>Talk to us</b><a href="{BOOK}" data-ev="cta_book">Book a call</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a><a href="/ai-readiness">AI readiness check</a><a href="https://www.linkedin.com/company/onpoint-nexus/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/onpointnexus" target="_blank" rel="noopener">Instagram</a></div>
  </div>
  <div class="base"><span>© <span data-year>2026</span> OnPoint Nexus Pvt. Ltd. · Let's grow together.</span><span><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div>
-</div></footer>'''
+</div></footer></div>
+{widget()}'''
 
 
 def page(path, title, desc, body, cur=None, extra_head=""):
@@ -577,7 +597,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=12">
+<link rel="stylesheet" href="/css/nx.css?v=14">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -588,7 +608,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=12" defer></script>
+<script src="/js/nx.js?v=14" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -621,11 +641,11 @@ def ticks(items):
     return '<ul class="ticks">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
 
-def finale(h="Every connection starts<br>with one point.", sub="Tell us the one task that takes your team the most time. We'll show you how AI can take it off their hands.", rail="Begin"):
+def finale(h="Got a question?<br>Let's get to the point.", sub="Ask Point, our AI assistant, or book a call with our founder.", rail="Ask us", who=""):
     return f'''<section class="fin" data-rail="{rail}">
-<svg class="sweep" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 150" stroke="#8FD6E6" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
-<div class="fin-dot" aria-hidden="true" style="position:absolute;left:50%;top:136px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--node);box-shadow:0 0 0 14px rgba(26,186,220,.12)"></div>
-<div class="wrap"><h2 class="big rv">{h}</h2><p class="lead rv" style="max-width:580px">{sub}</p>
+<svg class="sweep" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 196" stroke="#8FD6E6" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<div class="wrap"><button class="bot" type="button" data-point data-ev="point_open" aria-label="Ask Point, the OnPoint assistant"><span class="bd">{body_img()}</span><span class="hi">Tap me and ask</span></button>
+<h2 class="big rv">{h}</h2><p class="lead rv" style="max-width:580px">{sub}</p>{ask_block()}{who}
 <div class="row rv" style="justify-content:center"><a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a><a class="btn ghost" href="/ai-readiness" data-ev="cta_readiness">Take the 2-minute AI readiness check</a></div></div>
 </section>'''
 
@@ -666,15 +686,12 @@ def call_visual():
 
 
 def build_visual():
-    rows = [("sys", "Your idea", "One place for HR and payroll"), ("ai", "A planning agent writes the spec", "You answer its open questions"),
-            ("ai", "Builder agents write the code", "Screens, data and rules"), ("ai", "Testing agents check every change", "Before anyone uses it")]
-    log = "".join(f'<div class="step" data-s="{i}"><span class="mk {k}"></span><span><b>{e(t)}</b><small>{e(d)}</small></span></div>' for i, (k, t, d) in enumerate(rows))
-    return f'''<div class="hv call" role="img" aria-label="Example: an idea becomes a spec, AI agents build and test it, and your team approves the release.">
-<div class="glow"></div><div class="call-box">
-<div class="call-top"><span class="core"></span><div><b>From idea to working system</b><small>Example</small></div></div>
-<div class="call-log">{log}</div>
-<div class="call-ok" data-s="4"><span class="mk p"></span><div><b>First release</b><small>Leave and attendance</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved by your team</em></span></div>
-</div></div>'''
+    rows = [("sys", "Your idea"), ("ai", "Agents plan, build and test")]
+    chips = "".join(f'<div class="hp-chip c{i}" data-s="{i}"><span class="mk {k}"></span><b>{e(t)}</b></div>' for i, (k, t) in enumerate(rows))
+    return f'''<div class="hv call hp" role="img" aria-label="Example: your idea goes in, AI agents plan, build and test it, and your team approves the release.">
+<img src="/images/home/hero.webp" alt="" width="1240" height="1040" fetchpriority="high"><span class="core"></span>{chips}
+<div class="call-ok" data-s="2"><span class="mk p"></span><div><b>First release</b><small>Example</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved by your team</em></span></div>
+</div>'''
 
 
 def ill_flow(a="New enquiry", b="Your CRM", c="Reply sent"):
