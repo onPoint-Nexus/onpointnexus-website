@@ -31,7 +31,7 @@ CSS = r"""
 .sw{display:grid;margin-left:auto;text-align:right;font-size:14px;white-space:nowrap}.sw>*{grid-area:1/1}.sw .w{color:#F2CF93}.sw .d{color:#8FE3BE}
 .run .sw [data-to]{transform:none}
 .bb{max-width:82%;padding:11px 16px;border-radius:18px 18px 4px 18px;background:#1C4C5C;align-self:flex-end}.bb.ai{align-self:flex-start;background:#E9F7FB;color:var(--ink);border-radius:18px 18px 18px 4px}
-.cx{display:flex;flex-wrap:wrap;gap:8px}.cx>span{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:#143B49;border:1px solid rgba(255,255,255,.12);font-size:14px}.cx .sel{background:var(--node);color:var(--ink);border-color:var(--node)}
+.cx{display:flex;flex-wrap:wrap;gap:8px}.cx .mk{flex:none;margin:0}.cx>span{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:#143B49;border:1px solid rgba(255,255,255,.12);font-size:14px}.cx .sel{background:var(--node);color:var(--ink);border-color:var(--node)}
 .wv{display:flex;align-items:center;gap:4px;height:34px;margin-left:auto}.wv i{width:4px;border-radius:3px;background:var(--node);animation:wv 1.1s ease-in-out infinite alternate}.hold .wv i{animation-play-state:paused}
 /* snake of cards */
 .wr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px}
