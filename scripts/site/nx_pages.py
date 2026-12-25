@@ -20,10 +20,10 @@ def hero(copy, vis, sub=False):
 
 PH = "/images/placeholders/"
 CASES = [  # slug, img, metric, metric label, meta, title, cats
-    ("semilynx", "/images/semilynx/worker-960.webp", "60%", "less downtime", "Manufacturing · Fortune 500", "AR guidance for factory teams that cut downtime by 60%", "ai software"),
+    ("semilynx", "/images/semilynx/worker-960.webp", "AR", "smart glasses", "Manufacturing · USA", "Live expert help for factory technicians, through Google Glass", "ai software"),
     ("clinical-trac", PH + "case-clinical-trac.svg", "52", "schools", "Clinical education · USA", "The training platform used by 52 US respiratory therapy schools", "software"),
     ("ontrack-agent", PH + "case-ontrack-agent.svg", "2×", "monthly revenue", "Real estate · USA", "From WordPress to an AI-powered SaaS, with monthly revenue doubled", "ai software"),
-    ("vidanta", PH + "case-vidanta.svg", "1M+", "members", "Hospitality · USA and Mexico", "One membership and booking platform for Vidanta's resort club", "software"),
+    ("vidanta", PH + "case-vidanta.svg", "1", "member platform", "Hospitality · USA and Mexico", "One membership and booking platform for Vidanta's resort club", "software"),
     ("pininfarina", "/images/hero/pininfarina.png", "AR", "companion app", "Automotive · Germany", "The AR companion app for the Pininfarina Battista", "software"),
     ("quickheal", "/images/quickheal/qh-960.webp", "UX", "full redesign", "Cybersecurity · India", "A complete redesign for QuickHeal, India's leading antivirus brand", "software"),
     ("ifound-agent", "/images/hero/ifound.jpg", "SaaS", "modernised", "Real estate · USA", "Modernising iFound Agent's real estate platform", "software"),
