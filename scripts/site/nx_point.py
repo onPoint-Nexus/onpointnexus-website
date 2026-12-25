@@ -101,7 +101,7 @@ KB = [
          a="Take the AI readiness check. It's eight quick questions, about two minutes, and you'll get a score and a suggested first step.",
          l=[("Start the check", "/ai-readiness")], n=["Which task should we start with?", "How does a project start?"]),
     dict(id="bot", k=[(6, r"\bare you (a |an )?(real|human|person|robot|bot|ai|machine)|who (is|are) (point|you)\b|what are you\b|chatgpt|your name")],
-         a="I'm Point, OnPoint's AI assistant. I'm not a person. For now I answer from prepared text taken from this site, and I can point you to a real person.",
+         a="I'm Point, OnPoint's AI assistant. I'm not a person. I answer from prepared text taken from this site, and I can point you to a real person.",
          l=[("Book a call", BOOK)], n=["What can you automate?", "Who runs OnPoint?"]),
     dict(id="hi", k=[(1, r"^\s*(hi|hello|hey|namaste|good (morning|afternoon|evening))\b")],
          a="Hello! What would you like to know?", l=[], n=["What can you automate?", "How does a project start?", "What does it cost?"]),
