@@ -1,0 +1,6 @@
+# Source and working files that must not be served from the public site.
+# data/ holds the Diwali recipient list; the finished pages in d/ don't need it.
+/data
+/scripts
+/src
+/SITE_CONTENT.md

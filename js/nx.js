@@ -82,13 +82,14 @@ document.querySelectorAll('[data-live]').forEach(function(lb){
  var T=['Attendance sync API','Leave rules engine','Payslip PDF export','Holiday calendar','Role permissions','Shift roster screen','Bank file export','Audit log','Onboarding checklist','Tax declaration form','Manager approvals','Mobile check-in'];
  var A=['Backend agent','Backend agent','Backend agent','Frontend agent','Backend agent','Frontend agent','Backend agent','Backend agent','Frontend agent','Frontend agent','Frontend agent','Mobile agent'];
  var cols=[[0,1,2],[3],[4,5]],nx=6,L=lb.querySelectorAll('.lb-list');
- function card(i,c){return '<div class="lb-card">'+(c===2?'✓ ':'')+T[i%T.length]+'<em>'+(c===1?'Waiting for an engineer':c===2?'Approved · merged':A[i%A.length])+'</em></div>'}
+ function card(i,c){return '<div class="lb-card">'+(c===2?'✓ ':'')+T[i%T.length]+'<em>'+(c===1?'Waiting for review':c===2?'Approved · merged':A[i%A.length])+'</em></div>'}
  function draw(){L.forEach(function(el,c){el.innerHTML=cols[c].map(function(i){return card(i,c)}).join('')})}
  draw();if(reduce)return;
  var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(lb);
  setInterval(function(){if(!vis||document.hidden)return;cols[2].unshift(cols[1].pop());if(cols[2].length>3)cols[2].pop();cols[1].unshift(cols[0].pop());cols[0].unshift(nx++);draw()},2200)});
 /* case rails */
 document.querySelectorAll('[data-rail-prev],[data-rail-next]').forEach(function(b){b.addEventListener('click',function(){var r=document.getElementById(b.getAttribute('aria-controls'));r.scrollBy({left:(b.hasAttribute('data-rail-next')?1:-1)*r.clientWidth*.8,behavior:reduce?'auto':'smooth'})})});
+document.querySelectorAll('[data-year]').forEach(function(y){y.textContent=new Date().getFullYear()});
 /* analytics on CTAs */
 document.addEventListener('click',function(ev){var a=ev.target.closest('[data-ev]');if(a&&window.gtag)gtag('event',a.getAttribute('data-ev'),{location:location.pathname})});
 /* readiness check */
@@ -105,7 +106,7 @@ var lf=document.getElementById('lead');
 if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.querySelector('[name=email]').value.trim(),nm=lf.querySelector('[name=firstname]').value.trim(),st=lf.querySelector('.status');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){st.textContent='Please enter a valid email address.';return}
  st.textContent='Sending…';
- fetch('https://api.hsforms.com/submissions/v3/integration/submit/245765410/a0ee8aab-9c6a-454e-a87d-b0284d2a958d',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:[{name:'email',value:em},{name:'firstname',value:nm}],context:{pageUri:location.href,pageName:document.title}})})
- .then(function(r){if(!r.ok)throw 0;st.textContent='Thank you. Your plan is on its way to your inbox.';lf.reset();window.gtag&&gtag('event','generate_lead',{form:'readiness'})})
+ fetch('https://api.hsforms.com/submissions/v3/integration/submit/245765410/a0ee8aab-9c6a-454e-a87d-b0284d2a958d',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:[{name:'email',value:em},{name:'firstname',value:nm},{name:'message',value:'AI readiness check: '+(qf.getAttribute('data-score')||'?')+'/100. '+[].map.call(qf.querySelectorAll('.qrow'),function(r){var c=r.querySelector('input:checked');return r.querySelector('legend').textContent.trim()+' '+(c?c.nextElementSibling.textContent:'-')}).join(' | ')}],context:{pageUri:location.href,pageName:document.title}})})
+ .then(function(r){if(!r.ok)throw 0;st.textContent='Thank you. We’ll email you a short plan with your first step.';lf.reset();window.gtag&&gtag('event','generate_lead',{form:'readiness'})})
  .catch(function(){st.innerHTML='That didn’t go through. Please email <a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a>.'})})}
 })();

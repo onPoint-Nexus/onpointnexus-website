@@ -419,13 +419,14 @@ document.querySelectorAll('[data-live]').forEach(function(lb){
  var T=['Attendance sync API','Leave rules engine','Payslip PDF export','Holiday calendar','Role permissions','Shift roster screen','Bank file export','Audit log','Onboarding checklist','Tax declaration form','Manager approvals','Mobile check-in'];
  var A=['Backend agent','Backend agent','Backend agent','Frontend agent','Backend agent','Frontend agent','Backend agent','Backend agent','Frontend agent','Frontend agent','Frontend agent','Mobile agent'];
  var cols=[[0,1,2],[3],[4,5]],nx=6,L=lb.querySelectorAll('.lb-list');
- function card(i,c){return '<div class="lb-card">'+(c===2?'✓ ':'')+T[i%T.length]+'<em>'+(c===1?'Waiting for an engineer':c===2?'Approved · merged':A[i%A.length])+'</em></div>'}
+ function card(i,c){return '<div class="lb-card">'+(c===2?'✓ ':'')+T[i%T.length]+'<em>'+(c===1?'Waiting for review':c===2?'Approved · merged':A[i%A.length])+'</em></div>'}
  function draw(){L.forEach(function(el,c){el.innerHTML=cols[c].map(function(i){return card(i,c)}).join('')})}
  draw();if(reduce)return;
  var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(lb);
  setInterval(function(){if(!vis||document.hidden)return;cols[2].unshift(cols[1].pop());if(cols[2].length>3)cols[2].pop();cols[1].unshift(cols[0].pop());cols[0].unshift(nx++);draw()},2200)});
 /* case rails */
 document.querySelectorAll('[data-rail-prev],[data-rail-next]').forEach(function(b){b.addEventListener('click',function(){var r=document.getElementById(b.getAttribute('aria-controls'));r.scrollBy({left:(b.hasAttribute('data-rail-next')?1:-1)*r.clientWidth*.8,behavior:reduce?'auto':'smooth'})})});
+document.querySelectorAll('[data-year]').forEach(function(y){y.textContent=new Date().getFullYear()});
 /* analytics on CTAs */
 document.addEventListener('click',function(ev){var a=ev.target.closest('[data-ev]');if(a&&window.gtag)gtag('event',a.getAttribute('data-ev'),{location:location.pathname})});
 /* readiness check */
@@ -442,8 +443,8 @@ var lf=document.getElementById('lead');
 if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.querySelector('[name=email]').value.trim(),nm=lf.querySelector('[name=firstname]').value.trim(),st=lf.querySelector('.status');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){st.textContent='Please enter a valid email address.';return}
  st.textContent='Sending…';
- fetch('https://api.hsforms.com/submissions/v3/integration/submit/HSP/HSF',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:[{name:'email',value:em},{name:'firstname',value:nm}],context:{pageUri:location.href,pageName:document.title}})})
- .then(function(r){if(!r.ok)throw 0;st.textContent='Thank you. Your plan is on its way to your inbox.';lf.reset();window.gtag&&gtag('event','generate_lead',{form:'readiness'})})
+ fetch('https://api.hsforms.com/submissions/v3/integration/submit/HSP/HSF',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:[{name:'email',value:em},{name:'firstname',value:nm},{name:'message',value:'AI readiness check: '+(qf.getAttribute('data-score')||'?')+'/100. '+[].map.call(qf.querySelectorAll('.qrow'),function(r){var c=r.querySelector('input:checked');return r.querySelector('legend').textContent.trim()+' '+(c?c.nextElementSibling.textContent:'-')}).join(' | ')}],context:{pageUri:location.href,pageName:document.title}})})
+ .then(function(r){if(!r.ok)throw 0;st.textContent='Thank you. We’ll email you a short plan with your first step.';lf.reset();window.gtag&&gtag('event','generate_lead',{form:'readiness'})})
  .catch(function(){st.innerHTML='That didn’t go through. Please email <a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a>.'})})}
 })();
 """.replace("HSP", HS_PORTAL).replace("HSF", HS_FORM)
@@ -493,7 +494,7 @@ def footer():
   <div><b>Build your software</b>{col(BUILD)}</div>
   <div><b>Company</b><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/products">Products</a><a href="/careers">Careers</a><a href="/ai-readiness">AI readiness check</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a></div>
  </div>
- <div class="base"><span>© 2026 OnPoint Nexus Pvt. Ltd. · Let's grow together.</span><span><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div>
+ <div class="base"><span>© <span data-year>2026</span> OnPoint Nexus Pvt. Ltd. · Let's grow together.</span><span><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div>
 </div></footer>'''
 
 
@@ -515,7 +516,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=6">
+<link rel="stylesheet" href="/css/nx.css?v=7">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -526,7 +527,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=6" defer></script>
+<script src="/js/nx.js?v=7" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

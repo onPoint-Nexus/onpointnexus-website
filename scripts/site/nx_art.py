@@ -167,6 +167,22 @@ def case(key):
             s += f'<g transform="translate({x} {y})"><path d="M0 0 C -14 -14 -14 -34 0 -34 C 14 -34 14 -14 0 0 Z" fill="{NODE if i != 2 else AMBER}"><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2.4s" begin="{i*.4}s" repeatCount="indefinite"/></path><circle cx="0" cy="-22" r="5" fill="#fff"/></g>'
         s += rect(540, 300, 200, 150, 18, "#fff", LINE, 1, 'filter="url(#sh)"') + t(560, 334, "Open house today", 14, INK, 500) + t(560, 356, "2:00 – 4:00 pm", 12, MUTED) + rect(560, 380, 160, 40, 20, DARK, "none") + t(640, 405, "Get directions", 13, "#fff", 500, "middle")
         label = "Illustration: open houses on a map with directions"
+    elif key == "vidanta":
+        s = SHADOW + f'<rect width="{W}" height="{H}" fill="#E3F1F0"/>'
+        s += f'<circle cx="650" cy="120" r="46" fill="{AMBER}" opacity=".85"/><path d="M0 400 C 160 360, 300 430, 460 390 S 700 360, 800 392 V500 H0 Z" fill="#BFE0E4"/><path d="M0 440 C 180 410, 340 470, 520 436 S 720 420, 800 440 V500 H0 Z" fill="#8FD6E6"/>'
+        s += rect(90, 80, 420, 290, 18, "#fff", LINE, 1, 'filter="url(#sh)"') + t(120, 122, "Your membership", 15, INK, 500)
+        for i, (n, v) in enumerate((("Next stay", "Booked"), ("Rewards", "Updated"), ("Member record", "In sync"))):
+            y = 146 + i * 68
+            s += rect(120, y, 360, 54, 12, ALT, "none") + dot(144, y + 27) + t(162, y + 32, n, 13, INK) + f'<g opacity="0">{blink(i * .8, 5, "0;1;1;0", "0;.15;.9;1")}{t(460, y + 32, v, 13, MUTED, 400, "end")}</g>'
+        label = "Illustration: a resort membership app with bookings and rewards"
+    elif key == "vitalwatch-ai":
+        s = SHADOW + f'<rect width="{W}" height="{H}" fill="{DARK}"/>' + network_bg(W, H, 13, 12, "#1B4555", op=.7)
+        s += rect(90, 90, 400, 320, 18, "#0D2C37", "rgba(255,255,255,.1)") + t(120, 132, "Patient monitoring", 15, "#fff", 500) + t(120, 154, "Sample data", 12, "#A9BEC6")
+        s += f'<path d="M120 260 H200 L216 226 L236 300 L254 244 L268 260 H350 L366 226 L386 300 L404 244 L418 260 H460" stroke="{NODE}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="640" stroke-dashoffset="640"><animate attributeName="stroke-dashoffset" values="640;0;0" keyTimes="0;.6;1" dur="5s" repeatCount="indefinite"/></path>'
+        s += t(120, 370, "Heart rate", 13, "#A9BEC6") + t(460, 370, "Trend steady", 13, "#9FDDEB", 400, "end")
+        for i, lbl in enumerate(("Readings received", "Risk checked", "Care team notified")):
+            s += chip(520, 150 + i * 70, lbl, "ai", begin=i * 1.1, dur=4.4, dark=True)
+        label = "Illustration: a concept screen for remote patient monitoring"
     else:  # building-pulse
         s = SHADOW + f'<rect width="{W}" height="{H}" fill="#E1E9F1"/>'
         s += rect(70, 60, 660, 380, 18, "#fff", LINE, 1, 'filter="url(#sh)"') + rect(70, 60, 170, 380, 18, ALT, "none")
@@ -286,7 +302,7 @@ def build(root):
         files[f"industry-{key}.svg"] = industry(key, title, bg, icon, rows, chips_, seed)
     for k in ("copy", "followups", "late"):
         files[f"problem-{k}.svg"] = problem(k)
-    for k in ("clinical-trac", "ontrack-agent", "open-houses-direct", "building-pulse"):
+    for k in ("clinical-trac", "ontrack-agent", "open-houses-direct", "vidanta", "vitalwatch-ai", "building-pulse"):
         files[f"case-{k}.svg"] = case(k)
     files["video-poster.svg"] = video_poster()
     for slug in ("ai-automation", "ai-agents", "ai-integration", "data-dashboards", "agentic-development", "custom-software", "dedicated-engineers", "agent-bootcamp"):
