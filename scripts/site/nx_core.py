@@ -34,7 +34,7 @@ p{margin:0}.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6}
 .nav a.btn{background:var(--dark);color:#fff;padding:0 18px}.nav a.btn:hover{background:#12313d;color:#fff}
 .nav a:not(.btn):hover,.nav button:hover,.nav a[aria-current=page]{color:var(--ink)}
 .nav button[aria-expanded=true] svg{transform:rotate(180deg)}
-.mega{position:absolute;left:48px;right:48px;top:72px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px rgba(7,28,36,.12);padding:20px;display:grid;grid-template-columns:1fr 1fr 300px;gap:12px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+.mega{position:absolute;left:48px;right:48px;top:72px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px rgba(7,28,36,.12);padding:20px;display:grid;grid-template-columns:300px 1fr 1fr;gap:12px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
 .mega.open{opacity:1;visibility:visible;transform:none}
 .mega .grp{font-size:13px;color:var(--muted);padding:6px 16px}
 .mega a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:14px;text-decoration:none}
@@ -101,6 +101,25 @@ p{margin:0}.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6}
 .ringc{animation:ring 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 @keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.2);opacity:0}}
+.hv.call{aspect-ratio:auto;padding:12px 0}
+.call-box{position:relative;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 80px rgba(7,28,36,.10);padding:22px;display:flex;flex-direction:column;gap:18px}
+.call-top{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.call-top .core{flex:none;display:block;width:14px;height:14px;border-radius:50%;background:var(--node)}
+.call-top b,.call-ok b{display:block;font-weight:500;font-size:16px;line-height:1.35;color:var(--ink)}.call-top small,.call-ok small{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+.wave{margin-left:auto;display:flex;align-items:center;gap:3px;height:30px}.wave i{width:3px;border-radius:2px;background:var(--node);animation:wv 1.1s ease-in-out infinite alternate}
+@keyframes wv{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.call-log{display:flex;flex-direction:column;gap:10px}
+.say{max-width:86%;padding:12px 16px;font-size:15px;line-height:1.45;align-self:flex-end;color:var(--ink);background:var(--alt);border-radius:18px 18px 4px 18px}
+.say.ai{align-self:flex-start;background:var(--dark);color:#fff;border-radius:18px 18px 18px 4px}
+.call-ok{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;border:1px solid #F3D9A8;background:#FFFAF0}
+.call-ok .mk{flex:none;margin:0 4px}.call-ok .state{margin-left:auto;display:grid;font-size:13px;text-align:right}
+.state em{grid-area:1/1;font-style:normal;transition:opacity .4s}.state .wait{color:var(--amtxt)}.state .done{color:#146B4A;font-weight:500;opacity:0}
+.call.approved .wait{opacity:0}.call.approved .done{opacity:1}.call.approved .call-ok{border-color:#BFE3D2;background:#F3FBF7}.call-ok{transition:border-color .4s,background .4s}
+.call [data-s]{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s,border-color .4s,background .4s}.call [data-s].in{opacity:1;transform:none}
+.more{display:flex;flex-direction:column;margin-top:14px}.more a{display:flex;flex-direction:column;gap:2px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
+.more b{font-weight:500;font-size:19px;color:var(--ink)}.more a:hover b{color:var(--accent)}
+.more.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:0}
+@media (max-width:760px){.more.wide{grid-template-columns:minmax(0,1fr)}.call-box{padding:16px;border-radius:22px}.say{font-size:14px;max-width:92%}.wave{display:none}.call-ok{flex-wrap:wrap}.call-ok .state{margin-left:36px;text-align:left}}
 /* rail */
 .rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:4px}
 .rail::before{content:"";position:absolute;right:13px;top:12px;bottom:12px;width:1px;background:#DCE5E8}
@@ -304,7 +323,7 @@ details.q p{padding:0 0 24px;max-width:760px}
 @media (max-width:760px){.lb-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lb{padding:14px}.lb-col{padding:8px}.lb-card{font-size:11.5px;padding:8px}.counter b{font-size:44px}}
 
 /* responsive */
-@media (max-width:1100px){.rail{display:none}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.mega{grid-template-columns:1fr 1fr}.mega .feat{display:none}}
+@media (max-width:1100px){.rail{display:none}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.mega{grid-template-columns:1fr 1fr}.mega .feat{grid-column:1/-1}}
 @media (max-width:960px){
  .nav{display:none}.mtoggle{display:inline-flex}
  .mnav{display:block;position:fixed;inset:76px 0 0;background:#fff;padding:12px 20px 40px;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s;z-index:49}
@@ -382,7 +401,10 @@ addEventListener('resize',function(){connector();tick()});
 var fp=document.querySelector('.fin .sweep path');if(fp){var L=fp.getTotalLength();fp.style.strokeDasharray=L;fp.style.strokeDashoffset=L}
 /* hero visual: connect, flow, toasts */
 var hv=document.querySelector('.hv');
-if(hv){var go=function(){hv.classList.add('on');setTimeout(function(){hv.classList.add('flowing')},reduce?0:1300);
+if(hv&&hv.classList.contains('call')){var pts=[].slice.call(hv.querySelectorAll('[data-s]'));
+ if(reduce){pts.forEach(function(p){p.classList.add('in')});hv.classList.add('approved')}
+ else{pts.forEach(function(p,i){setTimeout(function(){p.classList.add('in')},500+i*1300)});setTimeout(function(){hv.classList.add('approved')},500+pts.length*1300+900)}}
+else if(hv){var go=function(){hv.classList.add('on');setTimeout(function(){hv.classList.add('flowing')},reduce?0:1300);
  var ts=hv.querySelectorAll('.toast');if(reduce){ts.forEach(function(t){t.classList.add('show')});return}
  var k=0;function cyc(){ts.forEach(function(t,i){t.classList.toggle('show',i===k%ts.length||i===(k+1)%ts.length&&k>0)});k++}
  setTimeout(function(){cyc();setInterval(cyc,2600)},1900)};
@@ -481,10 +503,10 @@ SVC_MENU = [  # slug, name, short, group
 def header(cur):
     groups = ""
     for g in (RUN, BUILD):
-        groups += f'<div><div class="grp">{g}</div>' + "".join(f'<a href="/services/{s}"><b>{n}</b><span>{d}</span></a>' for s, n, d, gg in SVC_MENU if gg == g) + "</div>"
-    feat = f'<a class="feat" href="/scaleos"><span class="label" style="color:#9FDDEB">The system behind it</span><b>ScaleOS</b><span>How every service connects: your tools, your data and AI, in one system that grows with you.</span><span style="color:#fff;display:inline-flex;gap:8px;align-items:center">Explore ScaleOS {ARROW}</span></a>'
+        groups += f'<div><div class="grp">{g}</div>' + "".join(f'<a href="/services/{s}"><b>{n}</b><span>{d}</span></a>' for s, n, d, gg in SVC_MENU if gg == g and s != "voice-agents") + "</div>"
+    feat = f'''<a class="feat" href="/services/voice-agents"><span class="label" style="color:#9FDDEB">Our main offer</span><b>Healthcare Voice Agents</b><span>Answers patient calls when your front desk can't, and passes anything clinical to your staff.</span><span style="color:#fff;display:inline-flex;gap:8px;align-items:center">See how it works {ARROW}</span></a>'''
     cur_attr = lambda p: ' aria-current="page"' if cur == p else ""
-    mob = f'<div class="grp">{RUN}</div>' + "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, g in SVC_MENU if g == RUN) + f'<div class="grp">{BUILD}</div>' + "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, g in SVC_MENU if g == BUILD) + '<div class="grp">Company</div><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/ai-readiness">AI readiness check</a>' + f'<a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a>'
+    mob = f'<div class="grp">Our main offer</div><a href="/services/voice-agents">Healthcare Voice Agents</a><div class="grp">{RUN}</div>' + "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, g in SVC_MENU if g == RUN and s != "voice-agents") + f'<div class="grp">{BUILD}</div>' + "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, g in SVC_MENU if g == BUILD) + '<div class="grp">Company</div><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/ai-readiness">AI readiness check</a>' + f'<a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a>'
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
  <a class="logo" href="/" aria-label="OnPoint Nexus home"><img src="/images/brand/logo-horizontal.png" alt="OnPoint Nexus" width="150" height="38"></a>
@@ -494,7 +516,7 @@ def header(cur):
   <a class="btn sm" href="{BOOK}" data-ev="cta_book" style="color:#fff">Book a call</a>
  </nav>
  <button class="mtoggle" id="m-btn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#071C24" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
- <div class="mega" id="mega">{groups}{feat}</div>
+ <div class="mega" id="mega">{feat}{groups}</div>
  <div class="progress" aria-hidden="true"></div>
 </div></header>
 <nav class="mnav" id="mnav" aria-label="Mobile">{mob}</nav>'''
@@ -531,7 +553,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=8">
+<link rel="stylesheet" href="/css/nx.css?v=9">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -542,7 +564,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=8" defer></script>
+<script src="/js/nx.js?v=9" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -604,6 +626,19 @@ def hero_visual(tools=TOOLS, toasts=None, cap="The point: AI connecting it all")
 <div class="glow"></div>
 <svg viewBox="0 0 {S} {S}" aria-hidden="true">{"".join(lines)}<circle class="ringc" cx="{C}" cy="{C}" r="12" fill="none" stroke="#1ABADC" stroke-width="1.5"/><circle class="core" cx="{C}" cy="{C}" r="12" fill="#1ABADC"/></svg>
 <span class="cap">{e(cap)}</span>{chips}{ts}</div>'''
+
+
+def call_visual():
+    says = [("ai", "Hello, this is the clinic's AI assistant. How can I help?"), ("", "I'd like to see a doctor about my knee. I'm a new patient."),
+            ("ai", "I can offer Thursday at 9:30 or Friday at 2:00."), ("", "Thursday, please.")]
+    wave = "".join(f'<i style="height:{h}px;animation-delay:{k * .09:.2f}s"></i>' for k, h in enumerate((8, 14, 22, 12, 26, 18, 10, 20, 28, 16, 9, 18, 24, 12)))
+    log = "".join(f'<div class="say {k}" data-s="{i}">{e(t)}</div>' for i, (k, t) in enumerate(says))
+    return f'''<div class="hv call" role="img" aria-label="Example: a voice agent answers a clinic call after hours, says it is an AI assistant and offers two times. The front desk approves the new patient visit.">
+<div class="glow"></div><div class="call-box">
+<div class="call-top"><span class="core"></span><div><b>Voice agent on a call</b><small>Example · 7:40 pm, front desk closed</small></div><span class="wave">{wave}</span></div>
+<div class="call-log">{log}</div>
+<div class="call-ok" data-s="4"><span class="mk p"></span><div><b>New patient visit</b><small>Thursday, 9:30 am</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved at 8:05 am</em></span></div>
+</div></div>'''
 
 
 def ill_flow(a="New enquiry", b="Your CRM", c="Reply sent"):

@@ -58,24 +58,20 @@ LOGOS = ("Reliance Jio", "Pininfarina", "Mahindra", "QuickHeal", "Vidanta", "Sem
 # ======================================================================= HOME
 def home():
     reset()
-    copy = f'''<span class="label rv">Healthcare voice agents · AI automation · agentic development</span>
-<h1 class="h1 rv">Put AI to work<br>in your business.</h1>
-<p class="lead rv">We connect AI to the tools and people you already have. Routine work runs itself, assistants handle the busywork, and software gets built faster, so you save time, spend less and your team achieves more.</p>
-<div class="chips rv"><span class="chip dot">Save time</span><span class="chip dot">Save money</span><span class="chip dot">Empower your team</span></div>
-<div class="row rv"><a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a><a class="tlink" href="#a-day" data-ev="cta_day">See a day with AI {ARROW}</a></div>'''
+    copy = f'''<span class="label rv">AI agents for healthcare and growing businesses</span>
+<h1 class="h1 rv" style="font-size:clamp(40px,4.7vw,64px)">AI agents answer.<br>Your team decides.</h1>
+<p class="lead rv">Our voice agent picks up patient calls when your front desk can't, offers a visit and passes anything clinical to your staff. Your team approves what matters.</p>
+<div class="row rv"><a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a><a class="tlink" href="/services/voice-agents" data-ev="cta_voice">Healthcare Voice Agents {ARROW}</a></div>
+<p class="small muted rv">130+ systems shipped since 2021, for clients in the USA, Europe and India.</p>'''
     vs = SV["voice-agents"]
-    voice = tsec("Healthcare voice agents", head("Every patient call, answered.", vs["short"]) + '<div class="g2" style="gap:48px;align-items:center">' +
-                 f'<div class="rv" style="padding:20px;border-radius:28px;background:var(--alt)"><div class="row small muted" style="justify-content:space-between;padding:2px 4px 12px"><span>One call, start to finish</span><span>Example</span></div><div class="steps">' + "".join(f'<div class="step{" p" if k == "p" else ""}"><span class="mk {k}"></span><span><b>{t}</b><small>{d}</small></span></div>' for k, t, d in vs["flow"][:5]) + "</div></div>" +
-                 f'<div class="rv" style="display:flex;flex-direction:column;gap:24px">{ticks(vs["bullets"])}<p>Built for clinics and practices that lose calls when the front desk is busy or closed.</p><div class="row"><a class="btn" href="/services/voice-agents" data-ev="cta_voice">See how it works {ARROW}</a><a class="tlink" href="{BOOK}" data-ev="cta_book">Book a call {ARROW}</a></div></div></div>', rail="Voice agents")
+    voice = tsec("Healthcare voice agents", head("When your front desk can't pick up.", "Callers get an answer, and your team stays in charge of the schedule.") +
+                 '<div class="g3">' + "".join(f'<div class="rv" style="display:flex;flex-direction:column;gap:10px"><span class="small muted">{k}</span><h3 class="h3">{t}</h3><p>{d}</p></div>' for k, t, d in vs["cols"]) + "</div>" +
+                 f'<div class="row rv"><a class="btn ghost" href="/services/voice-agents" data-ev="cta_voice">See a call, step by step {ARROW}</a><a class="tlink" href="/security">How patient information is handled {ARROW}</a></div>', rail="Voice agents")
     problem = tsec("The problem", head("Your team is busy with work a machine could do.", "Most businesses already have good people and good tools. What's missing is the connection between them.") +
                    '<div class="g3">' + "".join(f'<div class="rv" style="display:flex;flex-direction:column;gap:14px"><img class="pimg" src="{PH}problem-{k}.svg" alt="" loading="lazy" width="720" height="320"><b class="h3" style="font-size:24px">{t}</b><p>{d}</p></div>' for k, t, d in (
                        ("copy", "Hours of copy-paste", "The same details typed into email, spreadsheets and your CRM, again and again."),
                        ("followups", "Follow-ups that slip", "Calls, reminders and replies chased by hand, and some never happen."),
                        ("late", "Decisions made late", "Reports built at the end of the week, after the moment has passed."))) + "</div>", rail="The problem")
-    four = [s for s in SERVICES if s["slug"] in ("ai-automation", "ai-agents", "ai-integration", "agentic-development")]
-    cards = "".join(f'''<a class="card{" tint" if i in (0, 3) else ""} rv" href="/services/{s["slug"]}"><div class="ill">{ILL[s["ill"]]()}</div><span class="kick">{s["name"]}</span><h3 class="h3" style="margin-top:-8px">{s["promise"]}</h3><p>{s["short"]}</p>{ticks(s["bullets"])}<span class="tlink" style="align-self:flex-start">Learn more {ARROW}</span></a>''' for i, s in enumerate(four))
-    services = tsec("What we do", head("Four ways we put AI to work for you.", "Start with one. Each connects to the next, so what you build keeps adding up.") + f'<div class="g2">{cards}</div>' +
-                    '<div class="row rv" style="justify-content:space-between"><span>Also: ' + " · ".join(f'<a href="/services/{s}" style="text-decoration:none;color:var(--ink)">{n}</a>' for s, n, d, g in SVC_MENU if s in ("data-dashboards", "custom-software", "dedicated-engineers", "agent-bootcamp")) + f'</span><a class="tlink" href="/services">All services {ARROW}</a></div>', rail="Services")
     before = [("Staff type each enquiry into three systems", 0), ("Reminders and follow-ups chased by phone", 0), ("Invoices prepared one by one", 0), ("Weekly report built on Friday night", 0)]
     after = [("Enquiries land in every system automatically", 0), ("An assistant answers and reminds, around the clock", 0), ("Invoices prepared by AI, approved by your team", 1), ("Dashboard updates itself every day", 0)]
     ba = lambda rows, on: "".join(f'<div class="ba{" on" if on else ""}"><i class="{"p" if p else ""}"></i>{t}</div>' for t, p in rows)
@@ -89,14 +85,17 @@ def home():
         ("time", "Save time", "Routine tasks run on their own, so hours spent on admin go back to customers and growth."),
         ("money", "Save money", "Do more with the team you have, cut errors and rework, and pay only for software you actually use."),
         ("team", "Empower your team", "AI does the busywork, your people make the decisions. Nobody is replaced; everyone gets more done."))) + "</div>", rail="Outcomes")
+    proof = proof_block_()
+    how = tsec("How we work", head("Three steps. You're in control at every one.") + how_block() + f'<div class="rv"><a class="tlink" href="/how-we-work">How we work, in detail {ARROW}</a></div>', rail="How we work")
+    col = lambda g: f'<div class="rv"><span class="small muted">{g}</span><div class="more">' + "".join(f'<a href="/services/{sl}"><b>{n}</b><span>{d}</span></a>' for sl, n, d, gg in SVC_MENU if gg == g and sl != "voice-agents") + "</div></div>"
+    services = tsec("More we build", head("The same approach, for the rest of your work.", "Start with voice agents, or with whatever takes your team the most time. Agents do the work, and people approve what matters.") + '<div class="g2" style="gap:48px">' + col(RUN) + col(BUILD) + "</div>" +
+                    f'<div class="rv"><a class="tlink" href="/services">All services {ARROW}</a></div>', rail="More we build")
     inds = [("Healthcare", "Patient intake, reminders, records", "#DDEFF4"), ("Real estate", "Lead follow-ups, viewings, listings", "#E8EEF0"), ("Education", "Enrolment, student support, training", "#E3F1F0"),
             ("Professional services", "Quotes, scheduling, invoicing", "#EEF1EA"), ("Software teams", "Ship more with AI agents", "#E1E9F1")]
     industries = tsec("Who it's for", head("Made for businesses like yours.", "If your team repeats the same tasks every day, there's a point where AI fits.") + '<div class="g5">' + "".join(f'<div class="tile rv"><div class="pic"><img src="{PH}industry-{k}.svg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><b>{t}</b><span>{d}</span></div>' for (t, d, c), k in zip(inds, ("healthcare", "real-estate", "education", "professional-services", "software-teams"))) + "</div>", rail="Industries", alt=True)
-    how = tsec("How we work", head("Three steps. You're in control at every one.") + how_block() + f'<div class="rv"><a class="tlink" href="/how-we-work">How we work, in detail {ARROW}</a></div>', rail="How we work")
-    proof = proof_block_()
     faq = tsec("Questions", head("Good questions, straight answers.") + faqs(HOME_FAQ), rail="Questions")
-    body = hero(copy, hero_visual()) + voice + problem + services + day + outcomes + industries + how + proof + faq + finale()
-    write("index.html", page("/", "OnPoint Nexus | Put AI to work in your business", "AI automation, AI integration and agentic development that save your team time, cut costs and help your people achieve more. 130+ systems shipped since 2021.", body))
+    body = hero(copy, call_visual()) + voice + problem + day + outcomes + proof + how + services + industries + faq + finale()
+    write("index.html", page("/", "OnPoint Nexus | AI agents for healthcare and growing businesses", "AI voice agents that answer patient calls, and AI agents for the rest of your work. Agents do the work, your team approves what matters. 130+ systems shipped since 2021.", body))
 
 
 def how_block():
@@ -286,21 +285,21 @@ def service_page(s):
     write(f"services/{s['slug']}/index.html", page(f"/services/{s['slug']}", f"{s['name']} | OnPoint Nexus", s["intro"], body, cur="/services"))
 
 
-LEAD = ' style="grid-column:1/-1"'
-
-
 def services_hub():
     reset()
-    copy = f'''<span class="label rv">Services</span><h1 class="h1 rv">Nine ways to put AI to work.</h1>
-<p class="lead rv">Whether you want to run your business on AI or build software faster with it, every service connects to the next, through ScaleOS, the system behind them all.</p>
+    copy = f'''<span class="label rv">Services</span><h1 class="h1 rv">Start with voice agents.</h1>
+<p class="lead rv">Healthcare Voice Agents are our main offer. When you're ready for more, every other service connects to it through ScaleOS, the system behind them all.</p>
 <div class="row rv"><a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a><a class="tlink" href="/ai-readiness">Not sure where to start? {ARROW}</a></div>'''
     vis = hero_visual(tools=[("Automation", -150), ("Assistants", -95), ("Integration", -35), ("Dashboards", 35), ("Software", 95), ("Engineers", 150)],
                       toasts=[("Run your business", 2, 59, False), ("Build your software", 58, 37, False), ("You approve what matters", 22, 93, True)], cap="ScaleOS connects them")
-    grp = lambda g: '<div class="g2">' + "".join(f'<a class="card{" tint" if i % 3 == 0 else ""} rv" href="/services/{s["slug"]}"{LEAD if s["slug"] == "voice-agents" else ""}><div class="ill">{ILL[s["ill"]]()}</div><span class="kick">{s["name"]}</span><h3 class="h3" style="margin-top:-8px">{s["promise"]}</h3><p>{s["short"]}</p><span class="tlink" style="align-self:flex-start">Learn more {ARROW}</span></a>' for i, s in enumerate(x for x in SERVICES if x["group"] == g)) + "</div>"
+    v = SV["voice-agents"]
+    lead = f'<a class="card tint rv" href="/services/voice-agents"><div class="g2" style="gap:40px;align-items:center"><div style="display:flex;flex-direction:column;gap:16px"><span class="kick">Our main offer</span><h3 class="h3">{v["promise"]}</h3><p>{v["short"]}</p>{ticks(v["bullets"])}<span class="tlink" style="align-self:flex-start">See how it works {ARROW}</span></div><div class="ill" style="height:auto;padding:28px">{ILL["call"]()}</div></div></a>'
+    grp = lambda g: '<div class="more wide">' + "".join(f'<a class="rv" href="/services/{x["slug"]}"><b>{x["name"]}</b><span>{x["short"]}</span></a>' for x in SERVICES if x["group"] == g and x["slug"] != "voice-agents") + "</div>"
     body = (hero(copy, vis) +
-            tsec("Run your business on AI", head("For owners and operations teams.", "Save time on routine work, answer customers faster and see your numbers live, without changing the tools you use.") + grp(RUN), rail="Run your business") +
-            tsec("Build your software with AI", head("For founders, CTOs and agencies.", "Ship more with AI agents led by experienced engineers, or set up an agent team of your own.") + grp(BUILD), rail="Build your software", alt=True) +
-            tsec("The system behind it", head("Every service runs on ScaleOS.", "The same connections, guardrails and dashboards, growing with you as you add more.") + f'<div class="rv"><a class="btn ghost" href="/scaleos">Explore ScaleOS {ARROW}</a></div>', rail="ScaleOS") +
+            tsec("Healthcare Voice Agents", head("Every patient call, answered.") + lead, rail="Voice agents") +
+            tsec("Run your business on AI", head("For owners and operations teams.", "Save time on routine work and see your numbers live, without changing the tools you use.") + grp(RUN), rail="Run your business", alt=True) +
+            tsec("Build your software with AI", head("For founders, CTOs and agencies.", "Ship more with AI agents led by experienced engineers, or set up an agent team of your own.") + grp(BUILD), rail="Build your software") +
+            tsec("The system behind it", head("Every service runs on ScaleOS.", "The same connections, guardrails and dashboards, growing with you as you add more.") + f'<div class="rv"><a class="btn ghost" href="/scaleos">Explore ScaleOS {ARROW}</a></div>', rail="ScaleOS", alt=True) +
             finale())
     write("services/index.html", page("/services", "Services | AI automation, AI integration & agentic development | OnPoint Nexus", "Healthcare voice agents, AI automation, assistants, integration, dashboards, agentic development, custom software, dedicated engineers and an agent team bootcamp.", body, cur="/services"))
 
