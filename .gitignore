@@ -11,3 +11,5 @@ out/
 d/_preview.html
 node_modules/
 homepage-hybrid.html
+
+__pycache__/
