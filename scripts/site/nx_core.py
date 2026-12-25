@@ -119,6 +119,11 @@ p{margin:0}.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6}
 .more{display:flex;flex-direction:column;margin-top:14px}.more a{display:flex;flex-direction:column;gap:2px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
 .more b{font-weight:500;font-size:19px;color:var(--ink)}.more a:hover b{color:var(--accent)}
 .more.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:0}
+.calls .cl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.calls .call-top{padding-bottom:0;border:0}.calls{gap:10px}
+.calls .cl small{font-size:13px;color:var(--muted)}.calls .cl b{display:block;font-weight:500;font-size:16px;line-height:1.35;color:var(--ink)}.calls .cl div span{font-size:14px;color:var(--muted)}
+.calls .cl em{font-style:normal;font-size:13px;padding:6px 12px;border-radius:999px;background:#F3FBF7;color:#1C6B4A;white-space:nowrap}.calls .cl em.p{background:#FFFAF0;color:#8A5A00}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.counters.three{gap:32px}
+@media (max-width:760px){.calls .cl{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.calls .cl small{grid-column:1/-1}.counters.three{grid-template-columns:minmax(0,1fr);gap:20px}.counters.three .counter{display:flex;align-items:baseline;gap:16px}.counters.three .counter span{margin:0}.counters.three .counter b{min-width:120px}}
 @media (max-width:760px){.more.wide{grid-template-columns:minmax(0,1fr)}.call-box{padding:16px;border-radius:22px}.say{font-size:14px;max-width:92%}.wave{display:none}.call-ok{flex-wrap:wrap}.call-ok .state{margin-left:36px;text-align:left}}
 /* rail */
 .rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:4px}
@@ -305,7 +310,7 @@ details.q p{padding:0 0 24px;max-width:760px}
 .rail-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .arrows{display:flex;gap:8px}.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .arrows button:hover{border-color:#fff}
-.cases{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,31%);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#2C5563 transparent}
+.cases{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,31%);gap:24px;overflow-x:auto;overflow-y:hidden;padding-top:4px;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#2C5563 transparent}
 .cases>a{scroll-snap-align:start}
 .pc{display:flex;flex-direction:column;gap:14px;text-decoration:none;border-radius:24px;padding:14px 14px 22px;background:#0D2C37;border:1px solid rgba(255,255,255,.08);transition:border-color .25s,transform .3s}
 .pc:hover{border-color:rgba(159,221,235,.4);transform:translateY(-3px)}
@@ -553,7 +558,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=9">
+<link rel="stylesheet" href="/css/nx.css?v=10">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -564,7 +569,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=9" defer></script>
+<script src="/js/nx.js?v=10" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -639,6 +644,12 @@ def call_visual():
 <div class="call-log">{log}</div>
 <div class="call-ok" data-s="4"><span class="mk p"></span><div><b>New patient visit</b><small>Thursday, 9:30 am</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved at 8:05 am</em></span></div>
 </div></div>'''
+
+
+def calls_visual():
+    rows = [("7:40 pm", "New patient visit", "Thursday, 9:30 am", "Needs your OK", "p"), ("9:15 pm", "Visit moved", "Now Friday, 2:00 pm", "Done", ""), ("6:50 am", "Question about a medicine", "Passed to your nurse", "Call back", "p")]
+    body = "".join(f'<div class="cl"><small>{t}</small><div><b>{a}</b><span>{b}</span></div><em class="{k}">{st}</em></div>' for t, a, b, st, k in rows)
+    return f'<div class="call-box calls rv" role="img" aria-label="Example: a list of three calls the voice agent took while the clinic was closed. One visit needs approval, one was moved, and one question was passed to a nurse."><div class="call-top"><div><b>Calls while you were closed</b><small>Example · Friday, 8:00 am</small></div></div>{body}</div>'
 
 
 def ill_flow(a="New enquiry", b="Your CRM", c="Reply sent"):

@@ -60,41 +60,29 @@ def home():
     reset()
     copy = f'''<span class="label rv">AI agents for healthcare and growing businesses</span>
 <h1 class="h1 rv" style="font-size:clamp(40px,4.7vw,64px)">AI agents answer.<br>Your team decides.</h1>
-<p class="lead rv">Our voice agent picks up patient calls when your front desk can't, offers a visit and passes anything clinical to your staff. Your team approves what matters.</p>
-<div class="row rv"><a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a><a class="tlink" href="/services/voice-agents" data-ev="cta_voice">Healthcare Voice Agents {ARROW}</a></div>
-<p class="small muted rv">130+ systems shipped since 2021, for clients in the USA, Europe and India.</p>'''
-    vs = SV["voice-agents"]
-    voice = tsec("Healthcare voice agents", head("When your front desk can't pick up.", "Callers get an answer, and your team stays in charge of the schedule.") +
-                 '<div class="g3">' + "".join(f'<div class="rv" style="display:flex;flex-direction:column;gap:10px"><span class="small muted">{k}</span><h3 class="h3">{t}</h3><p>{d}</p></div>' for k, t, d in vs["cols"]) + "</div>" +
-                 f'<div class="row rv"><a class="btn ghost" href="/services/voice-agents" data-ev="cta_voice">See a call, step by step {ARROW}</a><a class="tlink" href="/security">How patient information is handled {ARROW}</a></div>', rail="Voice agents")
-    problem = tsec("The problem", head("Your team is busy with work a machine could do.", "Most businesses already have good people and good tools. What's missing is the connection between them.") +
-                   '<div class="g3">' + "".join(f'<div class="rv" style="display:flex;flex-direction:column;gap:14px"><img class="pimg" src="{PH}problem-{k}.svg" alt="" loading="lazy" width="720" height="320"><b class="h3" style="font-size:24px">{t}</b><p>{d}</p></div>' for k, t, d in (
-                       ("copy", "Hours of copy-paste", "The same details typed into email, spreadsheets and your CRM, again and again."),
-                       ("followups", "Follow-ups that slip", "Calls, reminders and replies chased by hand, and some never happen."),
-                       ("late", "Decisions made late", "Reports built at the end of the week, after the moment has passed."))) + "</div>", rail="The problem")
-    before = [("Staff type each enquiry into three systems", 0), ("Reminders and follow-ups chased by phone", 0), ("Invoices prepared one by one", 0), ("Weekly report built on Friday night", 0)]
-    after = [("Enquiries land in every system automatically", 0), ("An assistant answers and reminds, around the clock", 0), ("Invoices prepared by AI, approved by your team", 1), ("Dashboard updates itself every day", 0)]
+<p class="lead rv">Our voice agent picks up patient calls when your front desk can't. Your team approves what matters.</p>
+<div class="row rv"><a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a><a class="tlink" href="/services/voice-agents" data-ev="cta_voice">Healthcare Voice Agents {ARROW}</a></div>'''
+    voice = tsec("Healthcare voice agents", '<div class="g2" style="gap:64px;align-items:center"><div style="display:flex;flex-direction:column;gap:32px">' +
+                 head("When your front desk can't pick up.", "Bookings are ready for your OK, and anything clinical goes to your staff.").replace("margin-top:-28px", "margin-top:0") +
+                 f'<div class="row rv"><a class="btn ghost" href="/services/voice-agents" data-ev="cta_voice">See how it works {ARROW}</a><a class="tlink" href="/security">Data and security {ARROW}</a></div></div>{calls_visual()}</div>', rail="Voice agents")
+    before = [("Staff type each enquiry into three systems", 0), ("Reminders chased by phone", 0), ("Reports built on Friday night", 0)]
+    after = [("Enquiries land in every system", 0), ("Reminders go out on their own", 0), ("Reports are ready for your team to approve", 1)]
     ba = lambda rows, on: "".join(f'<div class="ba{" on" if on else ""}"><i class="{"p" if p else ""}"></i>{t}</div>' for t, p in rows)
-    video = f'''<div class="vid rv"><img src="{PH}video-poster.svg" alt="Illustration: a clinic morning, before and after AI" width="1600" height="900"><div class="ov"><b>A morning at a clinic, before and after AI</b><small>The same enquiries, reminders and invoices, done two ways</small></div></div>'''
-    day = tsec("A day with AI", head("See the difference in one ordinary morning.", "No jargon. Just the same work, done two ways.") + video +
+    day = tsec("A day with AI", head("The same morning, two ways.") +
                f'<div class="g2 rv" style="gap:48px"><div><span class="small muted">Before</span><div style="margin-top:12px">{ba(before, False)}</div></div><div><span class="small" style="color:#9FDDEB">After</span><div style="margin-top:12px">{ba(after, True)}</div></div></div>', rail="A day with AI", dark=True, sid="a-day")
-    vis = {"time": '<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#E3EAED" stroke-width="8"/><circle cx="60" cy="60" r="46" fill="none" stroke="#1ABADC" stroke-width="8" stroke-dasharray="190 289" transform="rotate(-90 60 60)" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#071C24"/></svg>',
-           "money": '<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">' + "".join(f'<rect x="{14+k*20}" y="{30+k*14}" width="12" height="{80-k*14}" rx="3" fill="{"#1ABADC" if k == 4 else "#E3EAED"}"/>' for k in range(5)) + "</svg>",
-           "team": ill_people().replace('width="100%" height="140" viewBox="0 0 300 140"', 'width="160" height="120" viewBox="40 0 220 140"')}
-    outcomes = tsec("What you get", head("Less busywork. More business.") + '<div class="g3">' + "".join(f'<div class="rv" style="display:flex;flex-direction:column;gap:16px"><div>{vis[k]}</div><h3 class="h3" style="font-size:34px">{t}</h3><p>{d}</p></div>' for k, t, d in (
-        ("time", "Save time", "Routine tasks run on their own, so hours spent on admin go back to customers and growth."),
-        ("money", "Save money", "Do more with the team you have, cut errors and rework, and pay only for software you actually use."),
-        ("team", "Empower your team", "AI does the busywork, your people make the decisions. Nobody is replaced; everyone gets more done."))) + "</div>", rail="Outcomes")
-    proof = proof_block_()
-    how = tsec("How we work", head("Three steps. You're in control at every one.") + how_block() + f'<div class="rv"><a class="tlink" href="/how-we-work">How we work, in detail {ARROW}</a></div>', rail="How we work")
-    col = lambda g: f'<div class="rv"><span class="small muted">{g}</span><div class="more">' + "".join(f'<a href="/services/{sl}"><b>{n}</b><span>{d}</span></a>' for sl, n, d, gg in SVC_MENU if gg == g and sl != "voice-agents") + "</div></div>"
-    services = tsec("More we build", head("The same approach, for the rest of your work.", "Start with voice agents, or with whatever takes your team the most time. Agents do the work, and people approve what matters.") + '<div class="g2" style="gap:48px">' + col(RUN) + col(BUILD) + "</div>" +
-                    f'<div class="rv"><a class="tlink" href="/services">All services {ARROW}</a></div>', rail="More we build")
-    inds = [("Healthcare", "Patient intake, reminders, records", "#DDEFF4"), ("Real estate", "Lead follow-ups, viewings, listings", "#E8EEF0"), ("Education", "Enrolment, student support, training", "#E3F1F0"),
-            ("Professional services", "Quotes, scheduling, invoicing", "#EEF1EA"), ("Software teams", "Ship more with AI agents", "#E1E9F1")]
-    industries = tsec("Who it's for", head("Made for businesses like yours.", "If your team repeats the same tasks every day, there's a point where AI fits.") + '<div class="g5">' + "".join(f'<div class="tile rv"><div class="pic"><img src="{PH}industry-{k}.svg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><b>{t}</b><span>{d}</span></div>' for (t, d, c), k in zip(inds, ("healthcare", "real-estate", "education", "professional-services", "software-teams"))) + "</div>", rail="Industries", alt=True)
-    faq = tsec("Questions", head("Good questions, straight answers.") + faqs(HOME_FAQ), rail="Questions")
-    body = hero(copy, call_visual()) + voice + problem + day + outcomes + proof + how + services + industries + faq + finale()
+    steps = [("Audit", "Find the first thing to fix.", "You approve the plan"), ("Build", "Run one real piece of work through AI.", "You approve the result"), ("Evolve", "Add the next one.", "You sign off each step")]
+    how = tsec("How we work", head("Three steps, and you approve each one.") + '<div class="how rv">' + "".join(f'<div><span class="small muted">Step {i+1}</span><b>{t}</b><p>{d}</p><span class="gate">{g}</span></div>' for i, (t, d, g) in enumerate(steps)) + "</div>", rail="How we work")
+    counters = '<div class="counters three">' + "".join(f'<div class="counter rv"><b data-count="{n}" data-suffix="{x}">{n}{x}</b><span>{d}</span></div>' for n, x, d in ((130, "+", "systems shipped since 2021"), (35, "+", "people on the team"), (5, "", "offices in the USA, Canada and India"))) + "</div>"
+    # Only projects whose card can be backed up today. Android was not launched for Open Houses Direct, so the home card names iPhone and web.
+    byslug = {c[0]: c for c in CASES}
+    picks = [byslug["semilynx"], ("open-houses-direct", PH + "case-open-houses-direct.svg", "iOS", "and web", "Real estate · USA", "Finding open houses, on iPhone and web", ""), byslug["building-pulse"]]
+    mq = '<div class="marquee rv" aria-label="Selected clients"><div class="mq">' + "".join(f"<span>{l}</span>" for l in LOGOS * 2) + "</div></div>"
+    proof = tsec("Proof", head("Proof, not promises.") + counters + '<div class="grid-cases">' + "".join(case_card(c) for c in picks) + "</div>" +
+                 f'<div class="rv"><a class="tlink" href="/work">All case studies {ARROW}</a></div>' + mq, rail="Proof", dark=True)
+    col = lambda g: f'<div class="rv"><span class="small muted">{g}</span><div class="more">' + "".join(f'<a href="/services/{sl}"><b>{n}</b></a>' for sl, n, d, gg in SVC_MENU if gg == g and sl != "voice-agents") + "</div></div>"
+    services = tsec("More we build", head("AI for the rest of your work.") + '<div class="g2" style="gap:48px">' + col(RUN) + col(BUILD) + "</div>", rail="More we build")
+    faq = tsec("Questions", head("Good questions, straight answers.") + faqs(HOME_FAQ), rail="Questions", alt=True)
+    body = hero(copy, call_visual()) + voice + day + how + proof + services + faq + finale(sub="Tell us the one task that takes your team the most time.")
     write("index.html", page("/", "OnPoint Nexus | AI agents for healthcare and growing businesses", "AI voice agents that answer patient calls, and AI agents for the rest of your work. Agents do the work, your team approves what matters. 130+ systems shipped since 2021.", body))
 
 
@@ -114,11 +102,14 @@ def faqs(qs):
     return '<div class="rv">' + "".join(f'<details class="q"><summary>{q}</summary><p>{a}</p></details>' for q, a in qs) + '<div class="rule"></div></div>'
 
 
-HOME_FAQ = [("Do I need technical staff to use this?", "No. We set everything up inside the tools you already use, and train your team in plain language."),
+HOW_FAQ = [("Do I need technical staff to use this?", "No. We set everything up inside the tools you already use, and train your team in plain language."),
             ("Will AI replace my people?", "No. AI takes the repetitive work so your people can focus on customers and decisions. A person approves anything important."),
             ("Is my data safe?", "Before we build, we agree with you in writing what data the AI may use, where it runs, what is logged and which rules apply, such as HIPAA, GDPR or India's DPDP Act."),
             ("What does it cost?", "It depends on what we build. After a strategy session we send a written proposal with a fixed scope, so you know the cost before anything starts."),
             ("How do we start?", "Book a 30-minute strategy session. We'll find the one task where AI would help you most, and show you how.")]
+HOME_FAQ = [("Will AI replace my people?", "No. AI takes the repetitive work, and a person approves anything important."),
+            ("Is my data safe?", "Before we build, we agree with you in writing what data the AI may use, where it runs, what is logged and which rules apply, such as HIPAA, GDPR or India's DPDP Act."),
+            ("What does it cost?", "After a strategy session we send a written proposal with a fixed scope, so you know the cost before anything starts.")]
 
 
 # ======================================================================= SERVICES DATA
@@ -353,7 +344,7 @@ def how_we_work():
                  '<div class="g4">' + "".join(f'<div class="rv" style="display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid var(--ink)"><b style="font-size:17px;font-weight:500;color:var(--ink)">{t}</b><span style="font-size:15px">{d}</span></div>' for t, d in (("People approve", "Clear approval steps wherever it matters."), ("Actions you can review", "We set up logs, so you can see what happened and when."), ("Least access", "Each automation sees only what it needs."), ("Your rules, agreed first", "We settle which rules apply, such as HIPAA, GDPR or the DPDP Act, before we build."))) + "</div>", rail="Guardrails", alt=True) +
             tsec("Where it runs", head("Your data stays where you want it.") + '<div class="g3">' + "".join(f'<div class="card rv"><h3 class="h3">{t}</h3><p>{d}</p></div>' for t, d in where) + "</div>", rail="Where it runs") +
             tsec("Ways to work together", head("Start small or go big.", "We send a written proposal after the strategy session, so you know the scope and cost before anything starts.") + '<div class="g3">' + "".join(f'<div class="card tint rv"><h3 class="h3">{t}</h3><p>{d}</p></div>' for t, d in models) + "</div>", rail="Working together", alt=True) +
-            tsec("Questions", head("Questions we hear often.") + faqs(HOME_FAQ), rail="Questions") +
+            tsec("Questions", head("Questions we hear often.") + faqs(HOW_FAQ), rail="Questions") +
             finale())
     write("how-we-work/index.html", page("/how-we-work", "How we work | Audit, Build, Evolve | OnPoint Nexus", "Audit, Build, Evolve: how OnPoint Nexus puts AI to work in your business, with guardrails and people in charge at every step.", body, cur="/how-we-work"))
 
