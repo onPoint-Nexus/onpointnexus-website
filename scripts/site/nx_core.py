@@ -223,6 +223,12 @@ details.q p{padding:0 0 24px;max-width:760px}
 .result h3{color:#fff}.result p{color:#C3D3D9}
 .meter{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.meter i{display:block;height:100%;background:var(--node);width:0;transition:width 1s}
 .note{font-size:14px;color:var(--muted)}
+.field select{height:52px;width:100%;border-radius:14px;border:1px solid #CBD7DB;padding:0 14px;font:400 16px var(--b);color:var(--ink);background:#fff}
+.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.prep{display:flex;flex-direction:column;gap:22px;padding:28px;border-radius:24px;background:var(--alt)}
+.prep>div:first-child{display:flex;flex-direction:column;gap:4px}.prep>div:first-child b{font-weight:500;color:var(--ink);font-size:18px}
+.prep-send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+@media (max-width:760px){.prep{padding:20px}.prep-send{grid-template-columns:minmax(0,1fr)}.prep-send .btn{justify-content:center}}
 .cal{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
 .cal iframe{display:block;width:100%;height:760px;border:0}
 /* filters */
@@ -439,6 +445,14 @@ if(qf){qf.addEventListener('submit',function(ev){ev.preventDefault();var qs=qf.q
  out.querySelector('[data-score]').textContent=pct;out.querySelector('[data-band]').textContent=band[0];out.querySelector('[data-text]').textContent=band[1];
  out.classList.add('show');setTimeout(function(){out.querySelector('.meter i').style.width=pct+'%'},60);out.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
  window.gtag&&gtag('event','readiness_complete',{score:pct});qf.setAttribute('data-score',pct)})}
+var pf=document.getElementById('prep');
+if(pf){pf.addEventListener('submit',function(ev){ev.preventDefault();var g=function(n){return pf.querySelector('[name='+n+']').value.trim()},em=g('email'),st=pf.querySelector('.status');
+ if(!g('need')&&!g('size')&&!g('when')){st.textContent='Please answer at least one question, or go straight to the calendar below.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){st.textContent='Please enter a valid email address.';return}
+ st.textContent='Sending…';
+ fetch('https://api.hsforms.com/submissions/v3/integration/submit/HSP/HSF',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:[{name:'email',value:em},{name:'message',value:'Before the call. Need: '+(g('need')||'-')+' | Team size: '+(g('size')||'-')+' | Start: '+(g('when')||'-')}],context:{pageUri:location.href,pageName:document.title}})})
+ .then(function(r){if(!r.ok)throw 0;st.textContent='Thank you, we have your answers. Now pick a time below.';pf.reset();window.gtag&&gtag('event','generate_lead',{form:'book_questions'})})
+ .catch(function(){st.textContent='That didn’t go through. You can still pick a time below.'})})}
 var lf=document.getElementById('lead');
 if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.querySelector('[name=email]').value.trim(),nm=lf.querySelector('[name=firstname]').value.trim(),st=lf.querySelector('.status');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){st.textContent='Please enter a valid email address.';return}
@@ -452,6 +466,7 @@ if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.q
 # ------------------------------------------------------------------ data shared by menu, footer, pages
 RUN, BUILD = "Run your business on AI", "Build your software with AI"
 SVC_MENU = [  # slug, name, short, group
+    ("voice-agents", "Healthcare Voice Agents", "Patient calls answered, day and night.", RUN),
     ("ai-automation", "AI Automation & Workflows", "Routine work that runs itself.", RUN),
     ("ai-agents", "AI Assistants & Agents", "Helpers that answer, book and prepare.", RUN),
     ("ai-integration", "AI Integration", "AI inside the tools you already use.", RUN),
@@ -492,7 +507,7 @@ def footer():
   <div><img src="/images/brand/logo-horizontal.png" alt="OnPoint Nexus" width="150" height="38" style="height:38px;width:auto;margin-bottom:18px"><p>AI automation, AI integration and agentic development for businesses that want to save time, spend less and empower their teams.</p><p style="margin-top:14px">Dallas · Pointe-Claire · Mumbai · Pune · Kolhapur</p></div>
   <div><b>Run your business</b>{col(RUN)}</div>
   <div><b>Build your software</b>{col(BUILD)}</div>
-  <div><b>Company</b><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/products">Products</a><a href="/careers">Careers</a><a href="/ai-readiness">AI readiness check</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a></div>
+  <div><b>Company</b><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/security">Data &amp; security</a><a href="/about">About</a><a href="/products">Products</a><a href="/careers">Careers</a><a href="/ai-readiness">AI readiness check</a><a href="https://www.linkedin.com/company/onpoint-nexus/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/onpointnexus" target="_blank" rel="noopener">Instagram</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a></div>
  </div>
  <div class="base"><span>© <span data-year>2026</span> OnPoint Nexus Pvt. Ltd. · Let's grow together.</span><span><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div>
 </div></footer>'''
@@ -516,7 +531,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=7">
+<link rel="stylesheet" href="/css/nx.css?v=8">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -527,7 +542,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=7" defer></script>
+<script src="/js/nx.js?v=8" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -632,7 +647,12 @@ def ill_people():
     return f'<svg width="100%" height="140" viewBox="0 0 300 140" aria-hidden="true">{s}</svg>'
 
 
-ILL = {"flow": ill_flow, "chat": ill_chat, "hub": ill_hub, "board": ill_board, "bars": ill_bars, "code": ill_code, "people": ill_people}
+def ill_call():
+    bars = "".join(f'<rect x="{k*9}" y="{22-h/2:.0f}" width="4" height="{h}" rx="2" fill="#1ABADC"/>' for k, h in enumerate((10, 18, 30, 22, 38, 26, 14, 32, 40, 24, 16, 28, 36, 20, 12)))
+    return f'<div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px"><div style="display:flex;align-items:center;gap:14px"><svg width="136" height="44" viewBox="0 0 136 44" aria-hidden="true">{bars}</svg><span class="small muted">7:40 pm · front desk closed</span></div><span class="bub ai">I can book that for you. Is Thursday at 9:30 good?</span></div>'
+
+
+ILL = {"call": ill_call, "flow": ill_flow, "chat": ill_chat, "hub": ill_hub, "board": ill_board, "bars": ill_bars, "code": ill_code, "people": ill_people}
 
 
 def industry_art(seed, color):

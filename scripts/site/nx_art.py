@@ -175,14 +175,6 @@ def case(key):
             y = 146 + i * 68
             s += rect(120, y, 360, 54, 12, ALT, "none") + dot(144, y + 27) + t(162, y + 32, n, 13, INK) + f'<g opacity="0">{blink(i * .8, 5, "0;1;1;0", "0;.15;.9;1")}{t(460, y + 32, v, 13, MUTED, 400, "end")}</g>'
         label = "Illustration: a resort membership app with bookings and rewards"
-    elif key == "vitalwatch-ai":
-        s = SHADOW + f'<rect width="{W}" height="{H}" fill="{DARK}"/>' + network_bg(W, H, 13, 12, "#1B4555", op=.7)
-        s += rect(90, 90, 400, 320, 18, "#0D2C37", "rgba(255,255,255,.1)") + t(120, 132, "Patient monitoring", 15, "#fff", 500) + t(120, 154, "Sample data", 12, "#A9BEC6")
-        s += f'<path d="M120 260 H200 L216 226 L236 300 L254 244 L268 260 H350 L366 226 L386 300 L404 244 L418 260 H460" stroke="{NODE}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="640" stroke-dashoffset="640"><animate attributeName="stroke-dashoffset" values="640;0;0" keyTimes="0;.6;1" dur="5s" repeatCount="indefinite"/></path>'
-        s += t(120, 370, "Heart rate", 13, "#A9BEC6") + t(460, 370, "Trend steady", 13, "#9FDDEB", 400, "end")
-        for i, lbl in enumerate(("Readings received", "Risk checked", "Care team notified")):
-            s += chip(520, 150 + i * 70, lbl, "ai", begin=i * 1.1, dur=4.4, dark=True)
-        label = "Illustration: a concept screen for remote patient monitoring"
     else:  # building-pulse
         s = SHADOW + f'<rect width="{W}" height="{H}" fill="#E1E9F1"/>'
         s += rect(70, 60, 660, 380, 18, "#fff", LINE, 1, 'filter="url(#sh)"') + rect(70, 60, 170, 380, 18, ALT, "none")
@@ -238,6 +230,13 @@ def scene(slug):
             x = 730 - w if not ai else 470
             s += f'<g opacity="0">{blink(i * 1.1, 6, "0;1;1;0", "0;.06;.94;1")}<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="56" rx="16" fill="{"#1ABADC" if ai else "#16404D"}"/>{t(x + 15, y + 34, txt, 13, DARK if ai else "#fff")}</g>'
         s += chip(140, 200, "Answers 24/7", "ai", .5, 5, dark=True) + chip(840, 330, "Unusual request → your team", "p", 2.4, 5, dark=True)
+    elif slug == "voice-agents":
+        s += card(110, 90, 420, 380) + lbl(140, 132, "Incoming call", 15, "#9FDDEB") + lbl(140, 166, "Front desk closed · 7:40 pm", 20, "#fff", 500)
+        for k, hh in enumerate((40, 74, 120, 88, 150, 104, 56, 128, 160, 96, 64, 112, 144, 80, 48)):
+            s += f'<rect x="{144 + k*24}" y="{310-hh/2:.0f}" width="10" height="{hh}" rx="5" fill="{NODE}"><animate attributeName="height" values="{hh};{hh*.4:.0f};{hh}" dur="{1.2 + k%4*.25:.2f}s" repeatCount="indefinite"/><animate attributeName="y" values="{310-hh/2:.0f};{310-hh*.2:.0f};{310-hh/2:.0f}" dur="{1.2 + k%4*.25:.2f}s" repeatCount="indefinite"/></rect>'
+        s += lbl(140, 440, "The agent says that it's AI", 14, "#8FA6AF")
+        for i, (lb, kd) in enumerate((("Asks what the caller needs", "ai"), ("Books Thursday 9:30", "ai"), ("Sends a confirmation", "ai"), ("Clinical question to your staff", "p"))):
+            s += chip(620, 120 + i * 86, lb, kd, i * 1.0, 5.5, dark=True)
     elif slug == "ai-integration":
         hub = (600, 280)
         for i, n in enumerate(("Gmail", "Sheets", "Tally", "Zoho CRM", "Slack", "Calendar", "Drive", "QuickBooks")):
@@ -302,10 +301,10 @@ def build(root):
         files[f"industry-{key}.svg"] = industry(key, title, bg, icon, rows, chips_, seed)
     for k in ("copy", "followups", "late"):
         files[f"problem-{k}.svg"] = problem(k)
-    for k in ("clinical-trac", "ontrack-agent", "open-houses-direct", "vidanta", "vitalwatch-ai", "building-pulse"):
+    for k in ("clinical-trac", "ontrack-agent", "open-houses-direct", "vidanta", "building-pulse"):
         files[f"case-{k}.svg"] = case(k)
     files["video-poster.svg"] = video_poster()
-    for slug in ("ai-automation", "ai-agents", "ai-integration", "data-dashboards", "agentic-development", "custom-software", "dedicated-engineers", "agent-bootcamp"):
+    for slug in ("voice-agents", "ai-automation", "ai-agents", "ai-integration", "data-dashboards", "agentic-development", "custom-software", "dedicated-engineers", "agent-bootcamp"):
         files[f"service-{slug}.svg"] = scene(slug)
     for f, c in files.items():
         open(os.path.join(out, f), "w").write(c)

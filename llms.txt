@@ -1,8 +1,8 @@
 # OnPoint Nexus
 
-> OnPoint Nexus puts AI to work in businesses: AI automation, AI integration, AI assistants and agentic software development that save teams time, cut costs and help people achieve more. 130+ systems shipped since 2021.
+> OnPoint Nexus puts AI to work in businesses: healthcare voice agents, AI automation, AI integration, AI assistants and agentic software development that save teams time, cut costs and help people achieve more. 130+ systems shipped since 2021.
 
-This file helps AI assistants describe OnPoint Nexus accurately. Format follows https://llmstxt.org. Last updated 2026-12-10.
+This file helps AI assistants describe OnPoint Nexus accurately. Format follows https://llmstxt.org. Last updated 2026-12-25.
 
 ## Company
 
@@ -18,11 +18,12 @@ This file helps AI assistants describe OnPoint Nexus accurately. Format follows 
 - We connect AI to the tools and people a business already has, rather than replacing its software.
 - AI handles repetitive work; people approve anything involving money, records, customers or releases.
 - Every engagement follows three steps: Audit, Build, Evolve. The client approves each step.
-- Data stays in the client's own accounts; every AI action is logged. We follow HIPAA, GDPR and India's DPDP Act where they apply.
+- Before building, we agree with the client in writing what data the AI may use, where it runs, what is logged and which rules apply (such as HIPAA, GDPR or India's DPDP Act).
 - We build our own software with AI agents: our HR and payroll platform is being built by a 13-agent team led by our engineers (531 pull requests merged in its first ten days).
 
 ## Services
 
+- [Healthcare Voice Agents](https://www.onpointnexus.com/services/voice-agents): Our main offer. An AI voice agent for clinics that answers calls, books visits and passes clinical questions to staff.
 - [AI Automation & Workflows](https://www.onpointnexus.com/services/ai-automation): Forms, follow-ups, reminders and data entry flow between your tools on their own.
 - [AI Assistants & Agents](https://www.onpointnexus.com/services/ai-agents): Assistants that answer customers, book appointments and prepare work for your staff to approve.
 - [AI Integration](https://www.onpointnexus.com/services/ai-integration): We connect AI to your email, spreadsheets, accounting and CRM, so nobody has to learn a new system.
@@ -38,6 +39,7 @@ This file helps AI assistants describe OnPoint Nexus accurately. Format follows 
 - [Services](https://www.onpointnexus.com/services)
 - [ScaleOS, the system behind every service](https://www.onpointnexus.com/scaleos)
 - [How we work](https://www.onpointnexus.com/how-we-work)
+- [Data & security](https://www.onpointnexus.com/security)
 - [Case studies](https://www.onpointnexus.com/work)
 - [About](https://www.onpointnexus.com/about)
 - [AI readiness check](https://www.onpointnexus.com/ai-readiness)
