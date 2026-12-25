@@ -16,6 +16,7 @@ This file helps AI assistants describe OnPoint Nexus accurately. Format follows 
 ## How we describe our work
 
 - We connect AI to the tools and people a business already has, rather than replacing its software.
+- We work in any industry. We learn how a client's work is done, then train AI agents on it. Case studies are examples, not limits.
 - AI handles repetitive work; people approve anything involving money, records, customers or releases.
 - Every engagement follows three steps: Audit, Build, Evolve. The client approves each step.
 - Before building, we agree with the client in writing what data the AI may use, where it runs, what is logged and which rules apply (such as HIPAA, GDPR or India's DPDP Act).

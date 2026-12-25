@@ -18,6 +18,7 @@ SERVICES = [
          faq=[("Can I hear it first?", "We're getting a live demo line ready. Book a call and we'll walk you through how it would handle your own calls."),
               ("Will it give medical advice?", "No. Clinical questions go to your staff, and a caller who describes an emergency is told to call the emergency number."),
               ("Do callers know it's AI?", "Yes. It says so at the start, and callers can ask for a person."),
+              ("Is it only for clinics?", "No. Healthcare is our focus, and we can train a voice agent for any business that takes calls."),
               ("What about HIPAA?", "Before any patient information is used, we agree with you in writing which rules apply, which tools may handle it and what is recorded.")]),
     dict(slug="ai-automation", group=RUN, name="AI Automation & Workflows", img="flow", chips=("Reads the enquiry", "Fills in your CRM"), gate=("Reply to customer", "Approved by your team"),
          promise="Let routine work run itself.", short="Forms, follow-ups, reminders and data entry flow between your tools on their own.",
