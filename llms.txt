@@ -43,6 +43,8 @@ This file helps AI assistants describe OnPoint Nexus accurately. Format follows 
 - [Case studies](https://www.onpointnexus.com/work)
 - [People OS case study](https://www.onpointnexus.com/work/people-os): our own HR and payroll product, built with a team of AI agents.
 - [Bid process automation case study](https://www.onpointnexus.com/work/bid-process-automation): a working prototype with sample data, in which AI agents prepare a bid and people decide.
+- [Products](https://www.onpointnexus.com/products): People OS (HR and payroll), DinePoint (AI menu for restaurants), PulseWork OS (team workspace); AdPoint is coming soon.
+- [Careers](https://www.onpointnexus.com/careers)
 - [About](https://www.onpointnexus.com/about)
 - [AI readiness check](https://www.onpointnexus.com/ai-readiness)
 - [Book a strategy session](https://www.onpointnexus.com/book)
