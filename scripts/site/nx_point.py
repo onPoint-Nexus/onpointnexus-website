@@ -1,5 +1,5 @@
 """Point, the assistant on the site: markup, styles, script and the prepared answers.
-Every answer is taken from the site's own pages. Keep them in step when a page changes."""
+Every answer matches the site's own pages. OnPoint takes on any industry; the case studies are examples, never limits. Keep them in step when a page changes."""
 import json
 
 BOOK = "/book"
@@ -8,22 +8,22 @@ MAIL = "mailto:hello@onpointnexus.com"
 # k: patterns (weight, regex) · a: answer · l: links · n: follow-up questions
 KB = [
     dict(id="services", k=[(2, r"\bservices?\b"), (2, r"what (do|can) (you|onpoint|u)\b.*\b(do|offer|build|make|help|automate)"), (1, r"\boffer\b|\bhelp me\b")],
-         a="We put AI to work in four ways: building software with AI agents, setting up an AI agent team of your own, automating routine work, and voice agents that answer calls.",
+         a="We build software with AI agents, set up agent teams, automate workflows, and create AI assistants and voice agents. We do this for any industry, and we start by learning how your work is done.",
          l=[("All our services", "/services")], n=["What can you automate?", "What have you built?", "How does a project start?"]),
     dict(id="dev", k=[(3, r"agentic dev"), (2, r"\b(build|develop|make|create)\b.*\b(software|platform|saas|product|system|website)\b"), (2, r"\bsoftware\b|\bsaas\b|\bmvp\b"), (1, r"\bcoding\b|\bdevelopment\b")],
-         a="Our engineers lead a team of AI agents that plan, write, test and review code. An engineer approves every release. We build our own platforms this way.",
+         a="Our engineers lead a team of AI agents that plan, write, test and review code, for any field or idea. An engineer approves every release. We build our own platforms this way.",
          l=[("Agentic Development", "/services/agentic-development")], n=["Do we own the code?", "What does it cost?", "What have you built?"]),
     dict(id="setup", k=[(3, r"agentic setup|boot ?camp|cohort"), (3, r"\b(own|my|our)\b.*\bagent team\b"), (2, r"\b(train|teach|set ?up)\b.*\b(team|agents?|developers?)\b")],
          a="In the Agent Team Bootcamp you set up an AI agent team in your own repository, with the rules, tests and guardrails we use ourselves. Cohorts are small, so book a call and we'll tell you the next dates.",
          l=[("Agent Team Bootcamp", "/services/agent-bootcamp"), ("Book a call", BOOK)], n=["What is agentic development?", "What does it cost?"]),
     dict(id="auto", k=[(3, r"automat|workflow"), (2, r"\b(follow.?ups?|reminders?|data entry|paperwork|invoices?|enquir|inquir|leads?|repetitive|routine)\b")],
-         a="Good places to start are enquiries, appointment booking and reminders, quotes and invoices, onboarding paperwork, regular reports, and moving data between systems. Your team approves what matters.",
-         l=[("AI Automation & Workflows", "/services/ai-automation")], n=["Which task should we start with?", "Which tools do you work with?", "Is our data safe?"]),
+         a="Any workflow, in any industry. If your team can show us how the work is done, we can train AI agents on it and build the workflow around your tools. Many teams start with enquiries, quotes or reports, but yours can be something else entirely.",
+         l=[("AI Automation & Workflows", "/services/ai-automation")], n=["Do you work in my industry?", "Which task should we start with?", "Is our data safe?"]),
     dict(id="first", k=[(4, r"\b(which|what)\b.*\b(first|start with)\b"), (3, r"where (do|should) (we|i) (start|begin)")],
          a="Start with work that happens often, follows the same steps and takes real time. We list those tasks with you and pick the one with the biggest payoff.",
          l=[("Take the AI readiness check", "/ai-readiness"), ("Book a call", BOOK)], n=["How does a project start?", "What does it cost?"]),
     dict(id="voice", k=[(3, r"\bvoice\b|\bphone\b|\bcalls\b|receptionist|front desk"), (2, r"\b(clinic|patient|healthcare|doctor|dental|hospital)s?\b"), (1, r"answer.*\bcall")],
-         a="Our voice agents are for clinics and healthcare practices. They answer when the front desk is busy or closed, book and move visits, say that they're AI, and pass every clinical question to your staff.",
+         a="A voice agent answers when your front desk is busy or closed, books and moves visits, and says that it's AI. Healthcare is our focus, where clinical questions always go to your staff, and we can train one for any business that takes calls.",
          l=[("Healthcare Voice Agents", "/services/voice-agents")], n=["Can I hear a voice agent?", "What about HIPAA?", "What does it cost?"]),
     dict(id="hear", k=[(5, r"\b(hear|listen|demo|sample|try)\b.*\b(it|voice|agent|call|bot)\b"), (3, r"\bdemo\b")],
          a="We're getting a live demo line ready. Book a call and we'll walk you through how a voice agent would handle your own front desk calls.",
@@ -32,7 +32,7 @@ KB = [
          a="We build assistants that answer questions, book appointments, prepare documents and follow up. They use only your approved information and hand over to a person when unsure.",
          l=[("AI Assistants & Agents", "/services/ai-agents")], n=["Which tools do you work with?", "Is our data safe?"]),
     dict(id="tools", k=[(3, r"integrat|\bconnect\b"), (3, r"\btools?\b|\bcrm\b|\bzoho\b|\btally\b|quickbooks|gmail|google workspace|microsoft|office 365|\bslack\b|hubspot|salesforce"), (3, r"replace.*(software|tools?|systems?)")],
-         a="We work with the tools you already use, such as Google Workspace, Microsoft 365, WhatsApp, your CRM, Zoho, Tally and QuickBooks. You don't need to replace your software.",
+         a="We work with the tools you already use, such as Google Workspace, Microsoft 365, WhatsApp, your CRM, Zoho, Tally and QuickBooks. If yours isn't here, we'll look at how to connect it. You don't need to replace your software.",
          l=[("AI Integration", "/services/ai-integration")], n=["What can you automate?", "Is our data safe?"]),
     dict(id="dash", k=[(3, r"dash ?boards?|analytics|\breports?\b|\breporting\b|\bkpis?\b")],
          a="We bring the numbers from your tools into one dashboard that updates itself, with AI summaries of what changed and what needs attention.",
@@ -74,17 +74,24 @@ KB = [
          a="No. AI takes the repetitive work, and a person approves anything important.",
          l=[("How we work", "/how-we-work")], n=["Who approves what the AI does?", "What can you automate?"]),
     dict(id="work", k=[(3, r"case stud|portfolio|\bexamples?\b|\bprojects\b|\bclients?\b|\bcustomers\b.*\bhave you|references?"), (4, r"\bhave you (built|made|done)|you('ve| have) built|past work|your work"), (2, r"\bexperience\b")],
-         a="We've shipped more than 130 systems since 2021. Two recent ones: People OS, our own HR and payroll product built with AI agents, and a working prototype that takes a bid from tender to ready to approve.",
-         l=[("See our work", "/work")], n=["Tell me about People OS", "Tell me about bid automation", "How does a project start?"]),
+         a="We've shipped more than 130 systems since 2021. Two recent ones: People OS, our own HR and payroll product built with AI agents, and a working prototype that takes a bid from tender to ready to approve. They're examples, not limits.",
+         l=[("See our work", "/work")], n=["Do you work in my industry?", "Tell me about People OS", "Tell me about bid automation"]),
     dict(id="pos", k=[(6, r"people ?os"), (4, r"\bhr\b|\bhrms\b|payroll")],
          a="People OS is our own HR and payroll product for companies in India. A team of AI agents, led by our engineers, took it from a written requirement to a working system.",
          l=[("Read the case study", "/work/people-os")], n=["Tell me about bid automation", "What is agentic development?"]),
     dict(id="bid", k=[(6, r"\bbids?\b|\btenders?\b|\brfqs?\b|\brfps?\b")],
-         a="It's a working prototype. Ten AI agents do the reading, research and paperwork for a bid, and three decisions stay with your people.",
+         a="It's a working prototype. Ten AI agents do the reading, research and paperwork for a bid, and three decisions stay with your people. The same way of working can be shaped to other work.",
          l=[("Read the case study", "/work/bid-process-automation")], n=["Tell me about People OS", "What does it cost?"]),
     dict(id="products", k=[(5, r"\bproducts?\b"), (6, r"dine ?point|pulse ?work|\bpulse\b|ad ?point")],
          a="Our own products are People OS for HR and payroll, DinePoint, an AI menu for restaurants, and PulseWork OS, one workspace for a team's day. AdPoint, for advertising, is on its way.",
          l=[("See our products", "/products")], n=["Tell me about People OS", "What have you built?"]),
+    dict(id="exp", k=[(9, r"\b(have|had|did) you (ever )?(work\w*|built|done|made|help\w*)\b.*\b(in|for|with|a|an)\b|\b(experience|expertise|expert|experts|specialis\w*|specializ\w*)\b.*\b(in|with)\b")],
+         a="Our Work page shows what we've built so far. If your field isn't there, that's no limit: we learn how your work is done, train AI agents on it and build what you need.",
+         l=[("See our work", "/work"), ("Tell us about your work", BOOK)], n=["What can you automate?", "How does a project start?", "What does it cost?"]),
+    dict(id="industry", k=[(4, r"\b(industry|industries|domains?|sectors?|niche|vertical|line of (work|business))\b"), (4, r"\b(work|working) (in|for)\b"), (4, r"\b(i|we) (run|own|manage|make|sell|am a|are a)\b|\bi'm a\b|\bwe're a\b"), (1, r"\b(my|our|any|every|other) (kind of |type of )?(business|company|firm|field|shop|store|factory)\b"),
+                          (2, r"\b(logistics|transport|shipping|retail|e-?commerce|legal|law|lawyers?|accounting|accountants?|finance|banking|insurance|construction|builders?|architects?|education|schools?|colleges?|coaching|hospitality|hotels?|resorts?|restaurants?|farming|farms?|agriculture|travel|tourism|energy|solar|textiles?|garments?|fashion|pharma|pharmacy|ngo|non-?profits?|government|automotive|media|advertising|marketing|salons?|gyms?|fitness|shops?|stores?|factory|factories|manufacturing|warehouses?|real estate|property|telecom|mining|jewell?ery|bakery|food|events?|recruitment|sports|gaming|music)\b")],
+         a="Yes. We build AI agents and automated workflows for any industry. We start by learning how your work is done, then train the agents on it. Our case studies are examples, not limits, and if your field is new to us, we'll tell you.",
+         l=[("Tell us about your work", BOOK)], n=["What can you automate?", "How does a project start?", "What does it cost?"]),
     dict(id="scale", k=[(6, r"scale ?os")],
          a="ScaleOS is how we put AI to work across a business: your tools connected, routine work automated, live numbers for leaders and assistants for every team. You start with the part that matters most.",
          l=[("ScaleOS", "/scaleos")], n=["What can you automate?", "What does it cost?"]),
@@ -97,7 +104,7 @@ KB = [
     dict(id="contact", k=[(5, r"\b(contact|email|e-mail|reach|mail)\b"), (4, r"(human|person|someone|real)\b.*\b(talk|speak|chat)|(talk|speak|chat)\b.*\b(human|person|someone)")],
          a="You can email hello@onpointnexus.com, or pick a time for a call with our founder.",
          l=[("Pick a time", BOOK), ("Email us", MAIL)], n=["What happens on the call?", "Where are your offices?"]),
-    dict(id="jobs", k=[(5, r"\b(career|careers|vacanc\w*|internship|hiring|job openings?|apply)\b"), (3, r"\bjobs?\b")],
+    dict(id="jobs", k=[(6, r"\bwork (for|at) you\b"), (5, r"\b(career|careers|vacanc\w*|internship|hiring|job openings?|apply)\b"), (3, r"\bjobs?\b")],
          a="Our open roles are on the careers page.",
          l=[("Careers", "/careers")], n=["Who runs OnPoint?"]),
     dict(id="ready", k=[(5, r"\bready\b|readiness|\bquiz\b")],
@@ -111,11 +118,11 @@ KB = [
     dict(id="thanks", k=[(3, r"\b(thanks|thank you|thank u|great|perfect)\b")],
          a="You're welcome. If you'd like to go further, a call with our founder is the best next step.", l=[("Pick a time", BOOK)], n=[]),
 ]
-# asked often, but the site has no answer: go to MISS rather than to a near match
-KB.append(dict(id="unknown", k=[(9, r"how (long|soon|fast|quickly)|\btimeline\b|\bdeadline\b|\bdiscounts?\b|\brefunds?\b|\bguarantees?\b|\bemergency\b")], a="", l=[], n=[]))
-MISS = dict(a="I don't have an answer to that yet, and I'd rather not guess. Our team can answer it on a call or by email.",
-            l=[("Pick a time", BOOK), ("Email us", MAIL)], n=["What can you automate?", "What does it cost?", "Is our data safe?"])
-START = ["What can you automate?", "What have you built?", "Is our data safe?", "What does it cost?"]
+# asked often, but the site has no answer: say so rather than give a near match
+KB.append(dict(id="unknown", k=[(9, r"how (long|soon|fast|quickly)|\btimeline\b|\bdeadline\b|\bdiscounts?\b|\brefunds?\b|\bguarantees?\b|\bemergency\b|free trial")], a="I don't have an answer to that, and I'd rather not guess. Our team can answer it on a call or by email.", l=[("Pick a time", BOOK), ("Email us", MAIL)], n=["What does it cost?", "How does a project start?"]))
+MISS = dict(a="I don't have a prepared answer for that. If it's something you'd like built or automated, we'd like to hear about it: we take on work in any industry, and we start by learning how yours works.",
+            l=[("Pick a time", BOOK), ("Email us", MAIL)], n=["What can you automate?", "Do you work in my industry?", "What does it cost?"])
+START = ["What can you automate?", "Do you work in my industry?", "What have you built?", "Is our data safe?", "What does it cost?"]
 
 EYES = '<span class="eyes" aria-hidden="true"><i></i><i></i></span>'
 

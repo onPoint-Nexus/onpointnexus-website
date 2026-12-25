@@ -109,11 +109,13 @@ def faqs(qs):
 
 
 HOW_FAQ = [("Do I need technical staff to use this?", "No. We set everything up inside the tools you already use, and train your team in plain language."),
+            ("Do you work in my industry?", "Yes, whatever it is. We learn how your work is done, then train AI agents on it. Our case studies are examples, not limits."),
             ("Will AI replace my people?", "No. AI takes the repetitive work so your people can focus on customers and decisions. A person approves anything important."),
             ("Is my data safe?", "Before we build, we agree with you in writing what data the AI may use, where it runs, what is logged and which rules apply, such as HIPAA, GDPR or India's DPDP Act."),
             ("What does it cost?", "It depends on what we build. After a strategy session we send a written proposal with a fixed scope, so you know the cost before anything starts."),
             ("How do we start?", "Book a 30-minute strategy session. We'll find the one task where AI would help you most, and show you how.")]
-HOME_FAQ = [("Will AI replace my people?", "No. AI takes the repetitive work, and a person approves anything important."),
+HOME_FAQ = [("Do you work in my industry?", "Yes, whatever it is. We learn how your work is done, then train AI agents on it. Our case studies are examples, not limits."),
+            ("Will AI replace my people?", "No. AI takes the repetitive work, and a person approves anything important."),
             ("Is my data safe?", "Before we build, we agree with you in writing what data the AI may use, where it runs, what is logged and which rules apply, such as HIPAA, GDPR or India's DPDP Act."),
             ("What does it cost?", "After a strategy session we send a written proposal with a fixed scope, so you know the cost before anything starts.")]
 
@@ -162,7 +164,7 @@ def service_page(s):
     body = (hero(copy, pic_hero(f"{IMG}{s['img']}.webp", s["chips"], s["gate"]), sub=True) +
             tsec("See it work", head(s["see"]) + play(s["steps"], s["stage"], s["label"]), rail="See it work", sid="see", dark=True) +
             tsec("What you get", head("What changes for your team.") + tiles(s["gets"]), rail="What you get") + proof +
-            tsec("Where it helps", head("Good places to start.") + tools + works, rail="Where it helps", alt=not proof) +
+            tsec("Where it helps", head("Good places to start.", "These are examples. Whatever your industry, we learn how your work is done and build for it.") + tools + works, rail="Where it helps", alt=not proof) +
             tsec("Questions", head("Questions we hear often.") + faqs(s["faq"]), rail="Questions", alt=bool(proof)) +
             tsec("Related", head("Works well with.") + '<div class="pz">' + "".join(svc_card(o) for o in others) + "</div>", rail="Related", alt=not proof) +
             finale())
@@ -177,7 +179,7 @@ def services_hub():
     stage = hub("AI agents", [(0, "Call", 16, 18, "sys"), (0, "Message", 50, 9, "sys"), (0, "Idea", 84, 18, "sys"), (2, "CRM", 13, 55, "sys"), (2, "Calendar", 86, 55, "sys"), (3, "Your team", 28, 88, "p"), (4, "Done", 74, 88, "ai")])
     body = (hero(copy, pic_hero(IMG + "tray.webp", ("Build your software", "Run your business"), ("What matters", "Decided by your team"))) +
             tsec("Build your software with AI", head("For founders and product teams.") + grp(BUILD).replace('"pz"', '"pz two"'), rail="Build your software") +
-            tsec("The idea", head("One pattern behind every service.") + play(steps, stage, "Diagram: a call, a message or an idea reaches AI agents, which use your CRM and calendar, wait for your team's approval and finish the work.", ex="How it fits together"), rail="The idea", sid="see", dark=True) +
+            tsec("The idea", head("One pattern behind every service.", "It works in any industry, because we learn yours first.") + play(steps, stage, "Diagram: a call, a message or an idea reaches AI agents, which use your CRM and calendar, wait for your team's approval and finish the work.", ex="How it fits together"), rail="The idea", sid="see", dark=True) +
             tsec("Run your business on AI", head("For owners and operations teams.") + grp(RUN) + f'<div class="rv"><a class="tlink" href="/scaleos">See how they connect in ScaleOS {ARROW}</a></div>', rail="Run your business") +
             finale())
     write("services/index.html", page("/services", "Services | AI automation, AI integration & agentic development | OnPoint Nexus", "Agentic development, agent team setup, automation workflows, AI assistants, integration, dashboards, voice agents, custom software and dedicated engineers.", body, cur="/services"))
@@ -242,12 +244,12 @@ def security():
 # ======================================================================= WORK
 def work():
     reset()
-    copy = hcopy("Work", "130+ systems shipped since 2021.", "Healthcare, real estate, manufacturing, automotive, education and more.", f'<a class="tlink" href="#cases">See the projects {ARROW}</a>')
+    copy = hcopy("Work", "130+ systems shipped since 2021.", "Our projects are examples, not limits. We can build for any industry, once we've learned how yours works.", f'<a class="tlink" href="#cases">See the projects {ARROW}</a>')
     filt = '<div class="filters rv" role="group" aria-label="Filter projects"><button data-f="all" aria-pressed="true">All</button><button data-f="ai" aria-pressed="false">AI &amp; automation</button><button data-f="software" aria-pressed="false">Software &amp; apps</button></div>'
     mq = '<div class="marquee rv" aria-label="Selected clients"><div class="mq">' + "".join(f"<span>{l}</span>" for l in LOGOS * 2) + "</div></div>"
     counters = '<div class="counters three">' + "".join(f'<div class="counter rv"><b data-count="{n}" data-suffix="{x}">{n}{x}</b><span>{d}</span></div>' for n, x, d in ((130, "+", "systems shipped since 2021"), (35, "+", "people on the team"), (5, "", "offices in the USA, Canada and India"))) + "</div>"
     body = (hero(copy, pic_hero(IMG + "shelf.webp", ("AI and automation", "Software and apps")), sub=True) +
-            tsec("Case studies", head("Pick one that looks like your problem.") + filt + '<div class="grid-cases cases light" style="display:grid;grid-auto-flow:row;overflow:visible">' + "".join(case_card(c) for c in CASES) + "</div>", rail="Case studies", sid="cases") +
+            tsec("Case studies", head("What we've built so far.", "Don't see your industry? Tell us how your work is done, and we'll train AI agents on it.") + filt + '<div class="grid-cases cases light" style="display:grid;grid-auto-flow:row;overflow:visible">' + "".join(case_card(c) for c in CASES) + "</div>", rail="Case studies", sid="cases") +
             tsec("In numbers", head("Built by one team.") + counters + mq, rail="In numbers", dark=True) +
             finale(h="Your project could be next.", sub="Tell us what you want to build or automate. We'll show you how we'd approach it."))
     write("work/index.html", page("/work", "Work | Case studies | OnPoint Nexus", "Case studies from OnPoint Nexus: AI, automation, web and mobile platforms for healthcare, real estate, manufacturing, automotive and more.", body, cur="/work"))
@@ -409,7 +411,7 @@ def legal(slug, title):
 # ======================================================================= ABOUT
 def about():
     reset()
-    copy = hcopy("About", "We connect people, tools and AI.", "We help businesses put AI to work, so that their teams have more room to do their best work. We run our own company the same way.", f'<a class="tlink" href="/careers">Careers {ARROW}</a>', first=f'<a class="btn" href="{BOOK}" data-ev="cta_book">Talk to our founder {ARROW}</a>')
+    copy = hcopy("About", "We connect people, tools and AI.", "We help businesses in any industry put AI to work, so that their teams have more room to do their best work. We run our own company the same way.", f'<a class="tlink" href="/careers">Careers {ARROW}</a>', first=f'<a class="btn" href="{BOOK}" data-ev="cta_book">Talk to our founder {ARROW}</a>')
     vis = '<div class="rv" style="border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-width:440px;margin-left:auto;background:var(--alt)"><img src="/images/founder/vikas-portrait.webp" alt="Vikas Sawant, Founder and CEO of OnPoint Nexus" style="width:100%;height:100%;object-fit:cover"></div>'
     steps = [("sys", "Vikas learns the craft", "18+ years, from mobile apps to architecture."), ("sys", "2021: the company starts", "As OnPoint Software Services."), ("sys", "The team grows", "35+ people in the USA, Canada and India."), ("sys", "Clients on three continents", "130+ systems shipped."), ("ai", "Today: people and AI agents", "13 agents help build our own product.")]
     stage = hub("OnPoint", [(0, "18+ years of software", 26, 13, "sys"), (1, "Founded in 2021", 77, 25, "sys"), (2, "35+ people", 17, 54, "sys"), (3, "130+ systems", 84, 60, "sys"), (4, "13 AI agents", 45, 90, "ai")])
