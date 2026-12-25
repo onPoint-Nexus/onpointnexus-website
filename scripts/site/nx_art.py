@@ -175,6 +175,32 @@ def case(key):
             y = 146 + i * 68
             s += rect(120, y, 360, 54, 12, ALT, "none") + dot(144, y + 27) + t(162, y + 32, n, 13, INK) + f'<g opacity="0">{blink(i * .8, 5, "0;1;1;0", "0;.15;.9;1")}{t(460, y + 32, v, 13, MUTED, 400, "end")}</g>'
         label = "Illustration: a resort membership app with bookings and rewards"
+    elif key == "people-os":
+        s = SHADOW + f'<rect width="{W}" height="{H}" fill="#E1E9F1"/>'
+        s += rect(70, 60, 660, 380, 18, "#fff", LINE, 1, 'filter="url(#sh)"') + rect(70, 60, 170, 380, 18, ALT, "none")
+        for i, n in enumerate(("People", "Onboarding", "Leave", "Attendance", "Payroll", "Letters", "Exits")):
+            s += rect(88, 86 + i * 46, 134, 34, 8, "#fff" if i == 4 else ALT, LINE if i == 4 else "none") + t(104, 108 + i * 46, n, 14, INK if i == 4 else BODY)
+        s += t(268, 104, "Monthly payroll", 18, INK, 500) + t(700, 104, "Example", 12, MUTED, 400, "end")
+        for i, (n, v) in enumerate((("Attendance locked", "Done"), ("Salaries worked out", "Done"), ("Payslips prepared", "Done"))):
+            y = 128 + i * 64
+            s += rect(268, y, 432, 52, 12, ALT, "none") + dot(292, y + 26) + t(312, y + 31, n, 15, INK) + f'<g opacity="0">{blink(i * .8, 5, "0;1;1;0", "0;.12;.92;1")}{t(680, y + 31, v, 14, MUTED, 400, "end")}</g>'
+        s += rect(268, 336, 432, 74, 14, "#FFF8EC", "#F3D9A6") + diamond(292, 373, 6) + t(312, 368, "Release payslips", 15, INK, 500) + t(312, 390, "Waiting for a person to approve", 13, AMTXT)
+        label = "Illustration with made-up data: a monthly payroll run that waits for a person to approve"
+    elif key == "bid-process-automation":
+        s = SHADOW + f'<rect width="{W}" height="{H}" fill="#E3F1F0"/>'
+        s += rect(60, 90, 190, 320, 16, "#fff", LINE, 1, 'filter="url(#sh)"') + t(82, 126, "Tender", 16, INK, 500)
+        for k in range(9):
+            s += rect(82, 146 + k * 26, 146 if k % 3 else 110, 9, 4, "#DCE7EA", "none")
+        s += f'<rect x="76" y="140" width="158" height="20" rx="6" fill="{NODE}" opacity=".22"><animate attributeName="y" values="140;350;140" dur="6s" repeatCount="indefinite"/></rect>'
+        for i, n in enumerate(("Reads", "Checks", "Counts", "Prices", "Flags risks")):
+            y = 96 + i * 64
+            s += f'<path d="M250 250 C 290 250, 290 {y+24}, 322 {y+24}" stroke="{THREAD}" stroke-width="1.5" fill="none"/>' + rect(322, y, 160, 48, 24, "#fff", LINE) + dot(346, y + 24) + t(364, y + 29, n, 14, INK)
+            s += f'<path d="M482 {y+24} C 520 {y+24}, 520 250, 548 250" stroke="{THREAD}" stroke-width="1.5" fill="none"/>'
+        s += rect(548, 130, 192, 240, 16, "#fff", LINE, 1, 'filter="url(#sh)"') + t(570, 166, "Draft bid", 16, INK, 500)
+        for k, n in enumerate(("Answers", "Quantities", "Price", "Risks")):
+            s += dot(576, 194 + k * 28, 4) + t(590, 199 + k * 28, n, 14, BODY)
+        s += rect(562, 312, 164, 42, 12, "#FFF8EC", "#F3D9A6") + diamond(580, 333, 5) + t(594, 338, "People decide", 13, AMTXT)
+        label = "Illustration: agents read a tender and prepare a draft bid, and people decide"
     else:  # building-pulse
         s = SHADOW + f'<rect width="{W}" height="{H}" fill="#E1E9F1"/>'
         s += rect(70, 60, 660, 380, 18, "#fff", LINE, 1, 'filter="url(#sh)"') + rect(70, 60, 170, 380, 18, ALT, "none")
@@ -301,7 +327,7 @@ def build(root):
         files[f"industry-{key}.svg"] = industry(key, title, bg, icon, rows, chips_, seed)
     for k in ("copy", "followups", "late"):
         files[f"problem-{k}.svg"] = problem(k)
-    for k in ("clinical-trac", "ontrack-agent", "open-houses-direct", "vidanta", "building-pulse"):
+    for k in ("clinical-trac", "ontrack-agent", "open-houses-direct", "vidanta", "building-pulse", "people-os", "bid-process-automation"):
         files[f"case-{k}.svg"] = case(k)
     files["video-poster.svg"] = video_poster()
     for slug in ("voice-agents", "ai-automation", "ai-agents", "ai-integration", "data-dashboards", "agentic-development", "custom-software", "dedicated-engineers", "agent-bootcamp"):
