@@ -85,7 +85,7 @@ def home():
     day = tsec("A day with AI", head("The same morning, two ways.") +
                f'<div class="g2 rv" style="gap:48px"><div><img class="daypic" src="/images/home/before.webp" alt="" width="1200" height="675" loading="lazy"><span class="small muted">Before</span><div style="margin-top:12px">{ba(before, False)}</div></div><div><img class="daypic" src="/images/home/after.webp" alt="" width="1200" height="675" loading="lazy"><span class="small" style="color:#9FDDEB">After</span><div style="margin-top:12px">{ba(after, True)}</div></div></div>', rail="A day with AI", dark=True, sid="a-day")
     faq = tsec("Questions", head("Good questions, straight answers.") + faqs(HOME_FAQ), rail="Questions", alt=True)
-    body = hero(copy, build_visual()) + services + proof + how + day + faq + finale(sub="Tell us your idea, or the one task that takes your team the most time.", who='<div class="who rv"><img src="/images/home/vikas.webp" alt="Vikas Sawant" width="160" height="160" loading="lazy"><span><b>Vikas Sawant</b>Founder, OnPoint Nexus</span></div>')
+    body = hero(copy, build_visual()) + services + proof + how + day + faq + finale(who='<div class="who rv"><img src="/images/home/vikas.webp" alt="Vikas Sawant" width="160" height="160" loading="lazy"><span><b>Vikas Sawant</b>Founder, OnPoint Nexus</span></div>')
     write("index.html", page("/", "OnPoint Nexus | AI agents, agentic development and automation", "We turn ideas into working systems with AI agents: agentic development, agent teams set up for you, automation workflows and voice agents. Agents do the work, your team decides.", body))
 
 
@@ -545,7 +545,7 @@ def readiness():
 
 def notfound():
     reset()
-    body = f'''<section class="fin" style="padding-top:200px"><svg class="sweep" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 150" stroke="#8FD6E6" stroke-width="1.5" fill="none" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/></svg>
+    body = f'''<section class="fin" style="padding-top:200px"><svg class="sweep" style="height:200px" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 150" stroke="#8FD6E6" stroke-width="1.5" fill="none" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/></svg>
 <div aria-hidden="true" style="position:absolute;left:50%;top:136px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:1.5px dashed #9FB9C2"></div>
 <div class="wrap"><h1 class="big">This point isn't connected.</h1><p class="lead">The page you're looking for has moved or doesn't exist.</p><div class="row" style="justify-content:center"><a class="btn" href="/">Back to home {ARROW}</a><a class="btn ghost" href="/services">Our services</a></div></div></section>'''
     write("404.html", page("/404", "Page not found | OnPoint Nexus", "This page has moved or doesn't exist.", body))

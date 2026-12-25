@@ -9,6 +9,8 @@ ARROW = '<svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" 
 CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 e = html.escape
 
+from nx_point import CSS as PT_CSS, js as pt_js, ask_block, body_img, head_img, widget
+
 CSS = r"""
 :root{--ink:#071C24;--body:#3E4E56;--muted:#5B6B73;--line:#E3EAED;--alt:#F4F8F9;--accent:#0B7590;--node:#1ABADC;--thread:#8FD6E6;--amber:#F5A524;--amtxt:#8A5300;--dark:#071C24;
 --h:'Plus Jakarta Sans',system-ui,sans-serif;--b:Inter,system-ui,sans-serif;--gx:64px;--max:1280px}
@@ -523,6 +525,9 @@ if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.q
 })();
 """.replace("HSP", HS_PORTAL).replace("HSF", HS_FORM)
 
+CSS += PT_CSS
+JS += pt_js()
+
 # ------------------------------------------------------------------ data shared by menu, footer, pages
 RUN, BUILD = "Run your business on AI", "Build your software with AI"
 SVC_MENU = [  # slug, name, short, group
@@ -562,15 +567,16 @@ def header(cur):
 
 def footer():
     col = lambda g: "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, gg in SVC_MENU if gg == g)
-    return f'''<footer class="ft"><div class="wrap">
+    return f'''<div class="ftwrap"><footer class="ft"><div class="wrap">
  <div class="cols">
-  <div><img src="/images/brand/logo-horizontal.png" alt="OnPoint Nexus" width="150" height="38" style="height:38px;width:auto;margin-bottom:18px"><p>AI automation, AI integration and agentic development for businesses that want to save time, spend less and empower their teams.</p><p style="margin-top:14px">Dallas · Pointe-Claire · Mumbai · Pune · Kolhapur</p></div>
-  <div><b>Run your business</b>{col(RUN)}</div>
-  <div><b>Build your software</b>{col(BUILD)}</div>
-  <div><b>Company</b><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/security">Data &amp; security</a><a href="/about">About</a><a href="/products">Products</a><a href="/careers">Careers</a><a href="/ai-readiness">AI readiness check</a><a href="https://www.linkedin.com/company/onpoint-nexus/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/onpointnexus" target="_blank" rel="noopener">Instagram</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a></div>
+  <div><img class="mk2" src="/images/brand/wordmark-light.png" alt="OnPoint Nexus" width="168" height="43"><p>We build AI agents and automations that give your team its time back.</p><p style="margin-top:14px">Dallas · Pointe-Claire · Mumbai · Pune · Kolhapur</p><button class="ftbot" type="button" data-point data-js hidden data-ev="point_open">{head_img("sm")}<span><b>Ask Point</b>Quick answers about our work</span></button></div>
+  <div><b>Build your software</b>{col(BUILD)}<b style="margin-top:22px">Run your business</b>{col(RUN)}</div>
+  <div><b>Company</b><a href="/work">Work</a><a href="/scaleos">ScaleOS</a><a href="/how-we-work">How we work</a><a href="/security">Data &amp; security</a><a href="/products">Products</a><a href="/about">About</a><a href="/careers">Careers</a></div>
+  <div><b>Talk to us</b><a href="{BOOK}" data-ev="cta_book">Book a call</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a><a href="/ai-readiness">AI readiness check</a><a href="https://www.linkedin.com/company/onpoint-nexus/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/onpointnexus" target="_blank" rel="noopener">Instagram</a></div>
  </div>
  <div class="base"><span>© <span data-year>2026</span> OnPoint Nexus Pvt. Ltd. · Let's grow together.</span><span><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div>
-</div></footer>'''
+</div></footer></div>
+{widget()}'''
 
 
 def page(path, title, desc, body, cur=None, extra_head=""):
@@ -591,7 +597,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=13">
+<link rel="stylesheet" href="/css/nx.css?v=14">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -602,7 +608,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=13" defer></script>
+<script src="/js/nx.js?v=14" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -635,11 +641,11 @@ def ticks(items):
     return '<ul class="ticks">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
 
-def finale(h="Every connection starts<br>with one point.", sub="Tell us the one task that takes your team the most time. We'll show you how AI can take it off their hands.", rail="Begin", who=""):
+def finale(h="Got a question?<br>Let's get to the point.", sub="Ask Point, our AI assistant, or book a call with our founder.", rail="Ask us", who=""):
     return f'''<section class="fin" data-rail="{rail}">
-<svg class="sweep" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 150" stroke="#8FD6E6" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
-<div class="fin-dot" aria-hidden="true" style="position:absolute;left:50%;top:136px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--node);box-shadow:0 0 0 14px rgba(26,186,220,.12)"></div>
-<div class="wrap"><h2 class="big rv">{h}</h2><p class="lead rv" style="max-width:580px">{sub}</p>{who}
+<svg class="sweep" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 196" stroke="#8FD6E6" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<div class="wrap"><button class="bot" type="button" data-point data-ev="point_open" aria-label="Ask Point, the OnPoint assistant"><span class="bd">{body_img()}</span><span class="hi">Tap me and ask</span></button>
+<h2 class="big rv">{h}</h2><p class="lead rv" style="max-width:580px">{sub}</p>{ask_block()}{who}
 <div class="row rv" style="justify-content:center"><a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a><a class="btn ghost" href="/ai-readiness" data-ev="cta_readiness">Take the 2-minute AI readiness check</a></div></div>
 </section>'''
 
