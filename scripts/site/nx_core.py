@@ -119,11 +119,9 @@ p{margin:0}.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6}
 .more{display:flex;flex-direction:column;margin-top:14px}.more a{display:flex;flex-direction:column;gap:2px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
 .more b{font-weight:500;font-size:19px;color:var(--ink)}.more a:hover b{color:var(--accent)}
 .more.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:0}
-.calls .cl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.calls .call-top{padding-bottom:0;border:0}.calls{gap:10px}
-.calls .cl small{font-size:13px;color:var(--muted)}.calls .cl b{display:block;font-weight:500;font-size:16px;line-height:1.35;color:var(--ink)}.calls .cl div span{font-size:14px;color:var(--muted)}
-.calls .cl em{font-style:normal;font-size:13px;padding:6px 12px;border-radius:999px;background:#F3FBF7;color:#1C6B4A;white-space:nowrap}.calls .cl em.p{background:#FFFAF0;color:#8A5A00}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}.counters.three{gap:32px}
-@media (max-width:760px){.calls .cl{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.calls .cl small{grid-column:1/-1}.counters.three{grid-template-columns:minmax(0,1fr);gap:20px}.counters.three .counter{display:flex;align-items:baseline;gap:16px}.counters.three .counter span{margin:0}.counters.three .counter b{min-width:120px}}
+.svc{padding:28px 32px}.svc .tlink{align-self:flex-start;margin-top:auto}.call-log .step{padding:12px 16px}
+.counters.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+@media (max-width:760px){.counters.three{grid-template-columns:minmax(0,1fr);gap:20px}.counters.three .counter{display:flex;align-items:baseline;gap:16px}.counters.three .counter span{margin:0}.counters.three .counter b{min-width:120px}}
 @media (max-width:760px){.more.wide{grid-template-columns:minmax(0,1fr)}.call-box{padding:16px;border-radius:22px}.say{font-size:14px;max-width:92%}.wave{display:none}.call-ok{flex-wrap:wrap}.call-ok .state{margin-left:36px;text-align:left}}
 /* rail */
 .rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:4px}
@@ -493,25 +491,25 @@ if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.q
 # ------------------------------------------------------------------ data shared by menu, footer, pages
 RUN, BUILD = "Run your business on AI", "Build your software with AI"
 SVC_MENU = [  # slug, name, short, group
-    ("voice-agents", "Healthcare Voice Agents", "Patient calls answered, day and night.", RUN),
     ("ai-automation", "AI Automation & Workflows", "Routine work that runs itself.", RUN),
     ("ai-agents", "AI Assistants & Agents", "Helpers that answer, book and prepare.", RUN),
     ("ai-integration", "AI Integration", "AI inside the tools you already use.", RUN),
     ("data-dashboards", "Data & Dashboards", "Live numbers, every day.", RUN),
+    ("voice-agents", "Healthcare Voice Agents", "Patient calls answered, day and night.", RUN),
     ("agentic-development", "Agentic Development", "Software built faster with AI agents.", BUILD),
+    ("agent-bootcamp", "Agent Team Bootcamp", "Set up your own AI agent team.", BUILD),
     ("custom-software", "Custom Software & Mobile Apps", "Web, mobile and SaaS products.", BUILD),
     ("dedicated-engineers", "Dedicated Engineers", "Senior engineers on your team.", BUILD),
-    ("agent-bootcamp", "Agent Team Bootcamp", "Set up your own AI agent team.", BUILD),
 ]
 
 
 def header(cur):
     groups = ""
-    for g in (RUN, BUILD):
-        groups += f'<div><div class="grp">{g}</div>' + "".join(f'<a href="/services/{s}"><b>{n}</b><span>{d}</span></a>' for s, n, d, gg in SVC_MENU if gg == g and s != "voice-agents") + "</div>"
-    feat = f'''<a class="feat" href="/services/voice-agents"><span class="label" style="color:#9FDDEB">Our main offer</span><b>Healthcare Voice Agents</b><span>Answers patient calls when your front desk can't, and passes anything clinical to your staff.</span><span style="color:#fff;display:inline-flex;gap:8px;align-items:center">See how it works {ARROW}</span></a>'''
+    for g in (BUILD, RUN):
+        groups += f'<div><div class="grp">{g}</div>' + "".join(f'<a href="/services/{s}"><b>{n}</b><span>{d}</span></a>' for s, n, d, gg in SVC_MENU if gg == g) + "</div>"
+    feat = f'''<a class="feat" href="/work/people-os"><span class="label" style="color:#9FDDEB">See it in practice</span><b>How AI agents built People OS</b><span>Our own HR and payroll product, from requirement to working system.</span><span style="color:#fff;display:inline-flex;gap:8px;align-items:center">Read the case study {ARROW}</span></a>'''
     cur_attr = lambda p: ' aria-current="page"' if cur == p else ""
-    mob = f'<div class="grp">Our main offer</div><a href="/services/voice-agents">Healthcare Voice Agents</a><div class="grp">{RUN}</div>' + "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, g in SVC_MENU if g == RUN and s != "voice-agents") + f'<div class="grp">{BUILD}</div>' + "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, g in SVC_MENU if g == BUILD) + '<div class="grp">Company</div><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/ai-readiness">AI readiness check</a>' + f'<a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a>'
+    mob = f'<div class="grp">{BUILD}</div>' + "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, g in SVC_MENU if g == BUILD) + f'<div class="grp">{RUN}</div>' + "".join(f'<a href="/services/{s}">{n}</a>' for s, n, d, g in SVC_MENU if g == RUN) + '<div class="grp">Company</div><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/ai-readiness">AI readiness check</a>' + f'<a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a>'
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
  <a class="logo" href="/" aria-label="OnPoint Nexus home"><img src="/images/brand/logo-horizontal.png" alt="OnPoint Nexus" width="150" height="38"></a>
@@ -558,7 +556,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=10">
+<link rel="stylesheet" href="/css/nx.css?v=11">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -569,7 +567,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=10" defer></script>
+<script src="/js/nx.js?v=11" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -646,10 +644,16 @@ def call_visual():
 </div></div>'''
 
 
-def calls_visual():
-    rows = [("7:40 pm", "New patient visit", "Thursday, 9:30 am", "Needs your OK", "p"), ("9:15 pm", "Visit moved", "Now Friday, 2:00 pm", "Done", ""), ("6:50 am", "Question about a medicine", "Passed to your nurse", "Call back", "p")]
-    body = "".join(f'<div class="cl"><small>{t}</small><div><b>{a}</b><span>{b}</span></div><em class="{k}">{st}</em></div>' for t, a, b, st, k in rows)
-    return f'<div class="call-box calls rv" role="img" aria-label="Example: a list of three calls the voice agent took while the clinic was closed. One visit needs approval, one was moved, and one question was passed to a nurse."><div class="call-top"><div><b>Calls while you were closed</b><small>Example · Friday, 8:00 am</small></div></div>{body}</div>'
+def build_visual():
+    rows = [("sys", "Your idea", "One place for HR and payroll"), ("ai", "A planning agent writes the spec", "You answer its open questions"),
+            ("ai", "Builder agents write the code", "Screens, data and rules"), ("ai", "Testing agents check every change", "Before anyone uses it")]
+    log = "".join(f'<div class="step" data-s="{i}"><span class="mk {k}"></span><span><b>{e(t)}</b><small>{e(d)}</small></span></div>' for i, (k, t, d) in enumerate(rows))
+    return f'''<div class="hv call" role="img" aria-label="Example: an idea becomes a spec, AI agents build and test it, and your team approves the release.">
+<div class="glow"></div><div class="call-box">
+<div class="call-top"><span class="core"></span><div><b>From idea to working system</b><small>Example</small></div></div>
+<div class="call-log">{log}</div>
+<div class="call-ok" data-s="4"><span class="mk p"></span><div><b>First release</b><small>Leave and attendance</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved by your team</em></span></div>
+</div></div>'''
 
 
 def ill_flow(a="New enquiry", b="Your CRM", c="Reply sent"):

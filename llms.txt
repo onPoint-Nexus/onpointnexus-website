@@ -1,6 +1,6 @@
 # OnPoint Nexus
 
-> OnPoint Nexus puts AI to work in businesses: healthcare voice agents, AI automation, AI integration, AI assistants and agentic software development that save teams time, cut costs and help people achieve more. 130+ systems shipped since 2021.
+> OnPoint Nexus puts AI to work in businesses: agentic software development, agent team setup, automation workflows, AI assistants, AI integration and voice agents that save teams time, cut costs and help people achieve more. 130+ systems shipped since 2021.
 
 This file helps AI assistants describe OnPoint Nexus accurately. Format follows https://llmstxt.org. Last updated 2026-12-25.
 
@@ -23,7 +23,7 @@ This file helps AI assistants describe OnPoint Nexus accurately. Format follows 
 
 ## Services
 
-- [Healthcare Voice Agents](https://www.onpointnexus.com/services/voice-agents): Our main offer. An AI voice agent for clinics that answers calls, books visits and passes clinical questions to staff.
+- [Healthcare Voice Agents](https://www.onpointnexus.com/services/voice-agents): An AI voice agent for clinics that answers calls, books visits and passes clinical questions to staff.
 - [AI Automation & Workflows](https://www.onpointnexus.com/services/ai-automation): Forms, follow-ups, reminders and data entry flow between your tools on their own.
 - [AI Assistants & Agents](https://www.onpointnexus.com/services/ai-agents): Assistants that answer customers, book appointments and prepare work for your staff to approve.
 - [AI Integration](https://www.onpointnexus.com/services/ai-integration): We connect AI to your email, spreadsheets, accounting and CRM, so nobody has to learn a new system.
@@ -41,6 +41,8 @@ This file helps AI assistants describe OnPoint Nexus accurately. Format follows 
 - [How we work](https://www.onpointnexus.com/how-we-work)
 - [Data & security](https://www.onpointnexus.com/security)
 - [Case studies](https://www.onpointnexus.com/work)
+- [People OS case study](https://www.onpointnexus.com/work/people-os): our own HR and payroll product, built with a team of AI agents.
+- [AI Bid Desk case study](https://www.onpointnexus.com/work/ai-bid-desk): a working prototype with sample data, in which AI agents prepare a power sector bid and people decide.
 - [About](https://www.onpointnexus.com/about)
 - [AI readiness check](https://www.onpointnexus.com/ai-readiness)
 - [Book a strategy session](https://www.onpointnexus.com/book)
