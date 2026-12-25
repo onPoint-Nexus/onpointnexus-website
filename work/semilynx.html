@@ -1,304 +1,74 @@
-<!DOCTYPE html>
-<html class="dark" lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0a0a">
-  <title>Semilynx. Case Study | OnPoint Nexus</title>
-  <meta name="description" content="How OnPoint Nexus built a Google Glass AR platform that lets a remote expert guide a factory technician over live video.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.onpointnexus.com/work/semilynx">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="OnPoint Nexus">
-  <meta property="og:url" content="https://www.onpointnexus.com/work/semilynx">
-  <meta property="og:title" content="Semilynx. Case Study | OnPoint Nexus">
-  <meta property="og:description" content="A remote expert sees what the technician sees and guides the repair over live video. MVP built by OnPoint in 38 days.">
-  <meta property="og:image" content="https://www.onpointnexus.com/og-image.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: { extend: { colors: { primary: '#1ABADC', 'primary-dim': '#0e8aaa', surface: '#0c1324', 'surface-card': '#141c2e', 'surface-high': '#1a2440', 'surface-low': '#0a1020', 'on-surface': '#E8EDF5', 'on-surface-dim': '#9AAFC8', 'on-surface-muted': '#9FB1C7' }, fontFamily: { headline: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"Roboto Mono"', 'monospace'] } } }
-    }
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2WCZPCE46"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N2WCZPCE46');</script>
-  <style>
-    body{font-family:'Plus Jakarta Sans',sans-serif;background:#0c1324;color:#E8EDF5;}
-    .neural-grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(26,186,220,0.07) 1px,transparent 1px);background-size:32px 32px;}
-    .glow-blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:0.07;pointer-events:none;}
-    .grad-text{background:linear-gradient(135deg,#1ABADC 0%,#a78bfa 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
-    .reveal.in-view{opacity:1;transform:translateY(0);}
-    .stat-card{position:relative;overflow:hidden;}
-    .stat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(26,186,220,0.04) 50%,transparent 60%);transform:translateX(-100%);transition:transform 0.8s ease;}
-    .stat-card:hover::after{transform:translateX(100%);}
-  </style>
-  <link rel="stylesheet" href="/css/case-study-enhance.css">
-  <script src="/js/case-study-enhance.js" defer></script>
-  <!-- ═══ JSON-LD: Article ═══════════════════════════════════════ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Semilynx. Google Glass AR Platform for Factory Technicians",
-    "description": "How OnPoint Nexus built a Google Glass AR platform that lets a remote expert guide a factory technician over live video.",
-    "datePublished": "2024-04-10",
-    "author": { "@type": "Organization", "name": "OnPoint Nexus", "url": "https://www.onpointnexus.com" },
-    "publisher": {
-      "@type": "Organization",
-      "name": "OnPoint Nexus",
-      "logo": { "@type": "ImageObject", "url": "https://www.onpointnexus.com/logo-wordmark.png" }
-    },
-    "image": "https://onpointnexus-casestudy.vercel.app/assets/Semilynx%20Worker%20Image-B1TGWBwC.png",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.onpointnexus.com/work/semilynx" },
-    "keywords": "industrial AR, Google Glass, remote assistance, manufacturing"
-  }
-  </script>
-
-  <!-- ═══ JSON-LD: Organization ══════════════════════════════════ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "OnPoint Nexus",
-    "url": "https://www.onpointnexus.com",
-    "logo": "https://www.onpointnexus.com/logo-wordmark.png",
-    "sameAs": [
-      "https://www.linkedin.com/company/onpoint-nexus/",
-      "https://www.instagram.com/onpointnexus"
-    ]
-  }
-  </script>
-
-  <!-- ═══ JSON-LD: BreadcrumbList ════════════════════════════════ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.onpointnexus.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://www.onpointnexus.com/work" },
-      { "@type": "ListItem", "position": 3, "name": "Semilynx", "item": "https://www.onpointnexus.com/work/semilynx" }
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semilynx case study | Smart glasses for remote experts | OnPoint Nexus</title>
+<meta name="description" content="How OnPoint Nexus built a smart glasses platform that lets a remote expert see a factory problem and guide the technician live.">
+<link rel="canonical" href="https://www.onpointnexus.com/work/semilynx">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OnPoint Nexus">
+<meta property="og:url" content="https://www.onpointnexus.com/work/semilynx"><meta property="og:title" content="Semilynx case study | Smart glasses for remote experts | OnPoint Nexus"><meta property="og:description" content="How OnPoint Nexus built a smart glasses platform that lets a remote expert see a factory problem and guide the technician live.">
+<meta property="og:image" content="https://www.onpointnexus.com/images/og/onpoint-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/nx.css?v=15">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N2WCZPCE46"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N2WCZPCE46');</script>
 
 </head>
 <body>
-
-<nav class="sticky top-0 z-50 border-b border-white/[0.06]" style="background:rgba(12,19,36,0.95);backdrop-filter:blur(20px);">
-  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="/"><img src="/logo-wordmark.png" alt="OnPoint Nexus" class="h-5 w-auto" width="160" height="20"></a>
-    <div class="flex items-center gap-6">
-      <a href="/work" class="text-sm text-on-surface-dim hover:text-primary transition-colors flex items-center gap-1.5">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Back to Work
-      </a>
-      <a href="/book/" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-primary text-surface font-semibold text-sm hover:bg-primary-dim transition-colors">Book a Call</a>
-    </div>
-  </div>
-</nav>
-
-<section class="relative min-h-[70vh] flex items-center overflow-hidden" style="background:linear-gradient(180deg,#0e1628 0%,#0c1324 100%);">
-  <div class="neural-grid"></div>
-  <div class="glow-blob w-[700px] h-[700px] bg-primary" style="top:-200px;right:-200px;"></div>
-  <div class="relative z-10 max-w-7xl mx-auto px-6 py-24">
-    <div class="max-w-4xl">
-      <div class="flex items-center gap-2 mb-6">
-        <span class="text-[10px] font-mono text-on-surface-muted uppercase tracking-widest">Case Study</span>
-        <span class="text-on-surface-muted/40">·</span>
-        <span class="text-[10px] font-mono text-primary uppercase tracking-widest">Industrial AR · Manufacturing</span>
-      </div>
-      <h1 class="font-headline font-bold text-on-surface leading-[1.1] mb-6" style="font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-0.03em;">
-        <span class="grad-text">Semilynx</span>
-      </h1>
-      <p class="text-on-surface-dim text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">
-        When a machine breaks down, the right expert is often in another city. We built a Google Glass platform that lets them see the problem and guide the technician live.
-      </p>
-      <div class="flex flex-wrap gap-4 mb-12">
-        <div class="stat-card px-6 py-4 rounded-2xl bg-surface-card border border-white/[0.06]">
-          <div class="text-3xl font-headline font-black text-on-surface mb-0.5">38</div>
-          <div class="text-[10px] font-mono text-on-surface-muted uppercase tracking-wider">Days to MVP</div>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <span class="text-[10px] font-mono text-on-surface-muted uppercase tracking-widest mr-2 self-center">Stack:</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">WebRTC</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">Google Glass</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">Azure IoT</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">Python</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">React</span>
-      </div>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap">
+ <a class="logo" href="/" aria-label="OnPoint Nexus home"><img src="/images/brand/logo-horizontal.png" alt="OnPoint Nexus" width="150" height="38"></a>
+ <nav class="nav" aria-label="Main">
+  <button id="svc-btn" aria-expanded="false" aria-controls="mega">Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <a href="/scaleos">ScaleOS</a><a href="/work" aria-current="page">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a>
+  <a class="btn sm" href="/book" data-ev="cta_book" style="color:#fff">Book a call</a>
+ </nav>
+ <button class="mtoggle" id="m-btn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#071C24" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
+ <div class="mega" id="mega"><a class="feat" href="/work/people-os"><span class="label" style="color:#9FDDEB">See it in practice</span><b>How AI agents built People OS</b><span>Our own HR and payroll product, from requirement to working system.</span><span style="color:#fff;display:inline-flex;gap:8px;align-items:center">Read the case study <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><div><div class="grp">Build your software with AI</div><a href="/services/agentic-development"><b>Agentic Development</b><span>Software built faster with AI agents.</span></a><a href="/services/agent-bootcamp"><b>Agent Team Bootcamp</b><span>Set up your own AI agent team.</span></a><a href="/services/custom-software"><b>Custom Software & Mobile Apps</b><span>Web, mobile and SaaS products.</span></a><a href="/services/dedicated-engineers"><b>Dedicated Engineers</b><span>Senior engineers on your team.</span></a></div><div><div class="grp">Run your business on AI</div><a href="/services/ai-automation"><b>AI Automation & Workflows</b><span>Routine work that runs itself.</span></a><a href="/services/ai-agents"><b>AI Assistants & Agents</b><span>Helpers that answer, book and prepare.</span></a><a href="/services/ai-integration"><b>AI Integration</b><span>AI inside the tools you already use.</span></a><a href="/services/data-dashboards"><b>Data & Dashboards</b><span>Live numbers, every day.</span></a><a href="/services/voice-agents"><b>Healthcare Voice Agents</b><span>Patient calls answered, day and night.</span></a></div></div>
+ <div class="progress" aria-hidden="true"></div>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Mobile"><div class="grp">Build your software with AI</div><a href="/services/agentic-development">Agentic Development</a><a href="/services/agent-bootcamp">Agent Team Bootcamp</a><a href="/services/custom-software">Custom Software & Mobile Apps</a><a href="/services/dedicated-engineers">Dedicated Engineers</a><div class="grp">Run your business on AI</div><a href="/services/ai-automation">AI Automation & Workflows</a><a href="/services/ai-agents">AI Assistants & Agents</a><a href="/services/ai-integration">AI Integration</a><a href="/services/data-dashboards">Data & Dashboards</a><a href="/services/voice-agents">Healthcare Voice Agents</a><div class="grp">Company</div><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/ai-readiness">AI readiness check</a><a class="btn" href="/book" data-ev="cta_book">Book a strategy session <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+<main id="main">
+<section class="hero sub" data-rail="Start">
+<svg class="connector" aria-hidden="true"><path class="dash" d="" stroke="#8FD6E6" stroke-width="1.5" fill="none" stroke-dasharray="4 6"/><path class="lit" d="" fill="none"/></svg>
+<div class="wrap"><div class="copy"><span class="label rv"><a href="/work" style="text-decoration:none">Work</a> · Manufacturing · USA</span><h1 class="h1 rv" style="font-size:clamp(36px,4.2vw,58px)">Expert help on the factory floor, without the flight.</h1><p class="lead rv">A machine stops, and the person who can fix it is in another city. We built a platform for smart glasses that lets them see the problem and guide the repair live.</p><div class="row rv"><a class="btn" href="/book" data-ev="cta_book">Book a strategy session <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tlink" href="#see">See how it works <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div><div class="vis"><div class="hv call hp p43"><img src="/images/semilynx/worker-960.webp" alt="A technician in smart glasses works at a machine on a factory floor" width="960" height="540" fetchpriority="high"><span class="core"></span></div></div></div></section><section class="t dark" data-rail="How it works" id="see">
+<div class="t-line" aria-hidden="true"><i></i></div><div class="t-node" aria-hidden="true"></div><div class="t-branch" aria-hidden="true"><i></i></div><span class="t-num" aria-hidden="true">01</span>
+<div class="wrap"><div class="stack"><span class="label">How it works</span><div class="t-head rv" style="max-width:780px;margin-top:-28px"><h2 class="h2">One repair, two people, two places.</h2></div><div class="pl rv" data-play data-ms="2600"><ol class="pl-l"><li><button type="button" class="pl-s"><span class="mk sys"></span><span><b>A machine stops</b><small><span>The technician puts on the glasses.</span></small></span><i></i></button></li><li><button type="button" class="pl-s"><span class="mk ai"></span><span><b>The expert sees it live</b><small><span>Video streams to a browser.</span></small></span><i></i></button></li><li><button type="button" class="pl-s"><span class="mk p"></span><span><b>The expert draws on the view</b><small><span>“Check this part first.”</span></small></span><i></i></button></li><li><button type="button" class="pl-s"><span class="mk ai"></span><span><b>Machine data joins in</b><small><span>Temperature, pressure, error codes.</span></small></span><i></i></button></li><li><button type="button" class="pl-s"><span class="mk p"></span><span><b>They fix it together</b><small><span>With no trip for the expert.</span></small></span><i></i></button></li></ol><div class="pl-r pl-st"><span class="pl-ex">Example</span><button class="pl-b" type="button" hidden></button><div role="img" aria-label="Example: a technician&#x27;s view through smart glasses. The video is live to an expert, who circles a part and writes check this first, while machine data shows on screen." style="width:100%;display:flex;justify-content:center;position:relative"><div class="pf"><img src="/images/semilynx/worker-960.webp" alt="" width="960" height="540" loading="lazy"><span class="tag" style="left:4%;top:6%" data-at="1"><span class="mk ai"></span>Live to the expert</span><span class="rng" style="left:47%;top:52%;width:21%;aspect-ratio:1" data-at="2"></span><span class="tag" style="left:29%;top:82%" data-at="2"><span class="mk p"></span>Check this part first</span><span class="tag" style="right:4%;top:6%" data-at="3"><span class="mk ai"></span>82 °C · error E14</span></div></div></div></div></div></div>
+</section><section class="t" data-rail="What we built">
+<div class="t-line" aria-hidden="true"><i></i></div><div class="t-node" aria-hidden="true"></div><div class="t-branch" aria-hidden="true"><i></i></div><span class="t-num" aria-hidden="true">02</span>
+<div class="wrap"><div class="stack"><span class="label">What we built</span><div class="t-head rv" style="max-width:780px;margin-top:-28px"><h2 class="h2">What we built.</h2></div><div class="tl3 "><div class="rv"><b>Live video and drawing</b><span>The expert's marks appear in the technician's view.</span></div><div class="rv"><b>The expert's screen</b><span>Video, sound, drawing tools and a recording, in any browser.</span></div><div class="rv"><b>Machine data</b><span>Sensor readings shown on the glasses.</span></div></div><div class="hard rv"><b>The hard part</b><p>Factory WiFi is patchy, and metal gets in the way. We built the video so that it adapts to a weak signal and carries on after a short drop.</p></div><div class="meta rv"><span><b>Semilynx</b></span><span>Built with Google Glass, WebRTC, Azure IoT, Python, React</span></div></div></div>
+</section><section class="t alt" data-rail="More work">
+<div class="t-line" aria-hidden="true"><i></i></div><div class="t-node" aria-hidden="true"></div><div class="t-branch" aria-hidden="true"><i></i></div><span class="t-num" aria-hidden="true">03</span>
+<div class="wrap"><div class="stack"><span class="label">More work</span><div class="t-head rv" style="max-width:780px;margin-top:-28px"><h2 class="h2">Keep looking.</h2></div><div class="grid-cases cases light" style="display:grid;grid-auto-flow:row;overflow:visible"><a class="pc rv" href="/work/clinical-trac" data-cat="software"><div class="pic"><img src="/images/pages/clip.webp" alt="" loading="lazy"></div><div class="m"><b>52</b><span>schools</span></div><small>Clinical education · USA</small><span class="tt">The training platform used by 52 US respiratory therapy schools</span></a><a class="pc rv" href="/work/ontrack-agent" data-cat="ai software"><div class="pic"><img src="/images/pages/video.webp" alt="" loading="lazy"></div><div class="m"><b>2×</b><span>monthly revenue</span></div><small>Real estate · USA</small><span class="tt">From WordPress to an AI-powered SaaS, with monthly revenue doubled</span></a><a class="pc rv" href="/work/vidanta" data-cat="software"><div class="pic"><img src="/images/pages/resort.webp" alt="" loading="lazy"></div><div class="m"><b>1</b><span>member platform</span></div><small>Hospitality · USA and Mexico</small><span class="tt">One membership and booking platform for Vidanta's resort club</span></a></div><div class="rv"><a class="tlink" href="/work">All case studies <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+</section><section class="fin" data-rail="Ask us">
+<svg class="sweep" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 196" stroke="#8FD6E6" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<div class="wrap"><button class="bot" type="button" data-point data-ev="point_open" aria-label="Ask Point, the OnPoint assistant"><span class="bd"><img src="/images/home/point.webp" alt="" width="560" height="677" loading="lazy"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span><span class="hi">Tap me and ask</span></button>
+<h2 class="big rv">Have a problem like this?</h2><p class="lead rv" style="max-width:580px">Ask Point, our AI assistant, or book a call with our founder.</p><div class="ask rv" data-js hidden><form data-ask><label class="vh" for="ask-q">Ask Point a question</label><input id="ask-q" name="q" type="text" maxlength="200" autocomplete="off" placeholder="Ask Point a question"><button class="btn" type="submit">Ask</button></form><div class="qs"><button type="button" data-q="What can you automate?">What can you automate?</button><button type="button" data-q="What have you built?">What have you built?</button><button type="button" data-q="Is our data safe?">Is our data safe?</button><button type="button" data-q="What does it cost?">What does it cost?</button></div></div>
+<div class="row rv" style="justify-content:center"><a class="btn" href="/book" data-ev="cta_book">Book a strategy session <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/ai-readiness" data-ev="cta_readiness">Take the 2-minute AI readiness check</a></div></div>
 </section>
-
-<div class="relative -mt-1">
-  <img src="/images/semilynx/worker.png" alt="Semilynx Google Glass AR. factory worker with industrial AR overlay" loading="eager" width="1400" height="540" class="w-full h-[420px] md:h-[540px] object-cover object-center" data-zoom data-zoom-title="Semilynx AR. Factory Floor">
-  <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent"></div>
-</div>
-
-<section class="py-24 bg-surface">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-      <div class="reveal">
-        <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">The Challenge</span>
-        <h2 class="font-headline text-2xl md:text-3xl font-bold text-on-surface mb-5 leading-tight">The expert is far away. The breakdown is here.</h2>
-        <p class="text-on-surface-dim leading-relaxed mb-5">When a critical machine fails, the specialist who can fix it often has to fly in. The technician on the floor has the machine in front of them, but not the expert's knowledge.</p>
-        <p class="text-on-surface-dim leading-relaxed">Every hour of waiting adds to the cost of the breakdown. Semilynx wanted the expert to see the machine and help straight away, without the trip.</p>
-      </div>
-      <div class="reveal" style="transition-delay:0.15s">
-        <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">Why OnPoint Nexus</span>
-        <h2 class="font-headline text-2xl md:text-3xl font-bold text-on-surface mb-5 leading-tight">The only team that had shipped on Glass before.</h2>
-        <p class="text-on-surface-dim leading-relaxed mb-5">Google Glass Enterprise development requires deep specialisation. most agencies had never touched the platform. OnPoint's AR engineering team had existing production experience and proposed a working prototype architecture on day one.</p>
-      </div>
-    </div>
-  </div>
+</main>
+<div class="ftwrap"><footer class="ft"><div class="wrap">
+ <div class="cols">
+  <div><img class="mk2" src="/images/brand/wordmark-light.png" alt="OnPoint Nexus" width="168" height="43"><p>We build AI agents and automations that give your team its time back.</p><p style="margin-top:14px">Dallas · Pointe-Claire · Mumbai · Pune · Kolhapur</p><button class="ftbot" type="button" data-point data-js hidden data-ev="point_open"><span class="bot-h sm" aria-hidden="true"><img src="/images/home/point-head.webp" alt="" width="200" height="220" loading="lazy"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span><span><b>Ask Point</b>Quick answers about our work</span></button></div>
+  <div><b>Build your software</b><a href="/services/agentic-development">Agentic Development</a><a href="/services/agent-bootcamp">Agent Team Bootcamp</a><a href="/services/custom-software">Custom Software & Mobile Apps</a><a href="/services/dedicated-engineers">Dedicated Engineers</a><b style="margin-top:22px">Run your business</b><a href="/services/ai-automation">AI Automation & Workflows</a><a href="/services/ai-agents">AI Assistants & Agents</a><a href="/services/ai-integration">AI Integration</a><a href="/services/data-dashboards">Data & Dashboards</a><a href="/services/voice-agents">Healthcare Voice Agents</a></div>
+  <div><b>Company</b><a href="/work">Work</a><a href="/scaleos">ScaleOS</a><a href="/how-we-work">How we work</a><a href="/security">Data &amp; security</a><a href="/products">Products</a><a href="/about">About</a><a href="/careers">Careers</a></div>
+  <div><b>Talk to us</b><a href="/book" data-ev="cta_book">Book a call</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a><a href="/ai-readiness">AI readiness check</a><a href="https://www.linkedin.com/company/onpoint-nexus/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/onpointnexus" target="_blank" rel="noopener">Instagram</a></div>
+ </div>
+ <div class="base"><span>© <span data-year>2026</span> OnPoint Nexus Pvt. Ltd. · Let's grow together.</span><span><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div>
+</div></footer></div>
+<button class="pt-btn" id="pt-btn" type="button" aria-label="Ask Point" aria-haspopup="dialog" aria-expanded="false" aria-controls="pt" data-ev="point_open" hidden><span class="bot-h " aria-hidden="true"><img src="/images/home/point-head.webp" alt="" width="200" height="220" loading="lazy"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span><span>Ask Point</span></button>
+<section class="pt" id="pt" role="dialog" aria-labelledby="pt-t" hidden>
+<div class="pt-top"><span class="bot-h sm" aria-hidden="true"><img src="/images/home/point-head.webp" alt="" width="200" height="220" loading="lazy"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span><div><b id="pt-t">Point</b><small>AI assistant, not a person</small></div><button type="button" class="pt-x" aria-label="Close the chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="pt-log" role="log" aria-live="polite" aria-label="Chat with Point" tabindex="0"></div>
+<form class="pt-form"><label class="vh" for="pt-q">Your question</label><input id="pt-q" name="q" type="text" maxlength="200" autocomplete="off" placeholder="Type your question"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<p class="pt-note">These answers are prepared, and nothing you type leaves this page.</p>
 </section>
-
-<section class="py-24 bg-surface-card border-t border-white/[0.05]">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-      <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">What We Built</span>
-      <h2 class="font-headline text-3xl md:text-4xl font-bold text-on-surface leading-tight">Remote expert eyes, live on the factory floor.</h2>
-    </div>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-      <div class="reveal p-7 rounded-2xl bg-surface border border-white/[0.06] hover:border-primary/[0.12] transition-colors">
-        <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1ABADC" stroke-width="1.5" stroke-linecap="round"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.9L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
-        </div>
-        <h3 class="font-headline font-bold text-on-surface mb-2">Live Video + Annotation</h3>
-        <p class="text-on-surface-dim text-sm leading-relaxed">Sub-200ms WebRTC streaming from Google Glass to a remote expert console. Experts draw annotations directly onto the technician's field of view in real time.</p>
-      </div>
-      <div class="reveal p-7 rounded-2xl bg-surface border border-white/[0.06] hover:border-primary/[0.12] transition-colors" style="transition-delay:.1s">
-        <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1ABADC" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <h3 class="font-headline font-bold text-on-surface mb-2">Expert Remote Console</h3>
-        <p class="text-on-surface-dim text-sm leading-relaxed">Web-based dashboard for remote specialists. live video feed, two-way audio, annotation tools, session recording, and machine diagnostic data overlay.</p>
-      </div>
-      <div class="reveal p-7 rounded-2xl bg-surface border border-white/[0.06] hover:border-primary/[0.12] transition-colors" style="transition-delay:.2s">
-        <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1ABADC" stroke-width="1.5" stroke-linecap="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
-        </div>
-        <h3 class="font-headline font-bold text-on-surface mb-2">IoT Diagnostics Bridge</h3>
-        <p class="text-on-surface-dim text-sm leading-relaxed">Azure IoT integration pulls live machine sensor data into the session. temperature, pressure, error codes. displayed as an AR overlay on the Glass screen.</p>
-      </div>
-    </div>
-    <div class="reveal max-w-3xl mx-auto">
-      <div class="p-8 rounded-2xl bg-surface border border-white/[0.06]">
-        <h3 class="font-headline font-bold text-on-surface mb-4">The Hard Part</h3>
-        <p class="text-on-surface-dim leading-relaxed">Achieving sub-200ms WebRTC latency from Google Glass. operating on patchy industrial WiFi. to a remote expert console. Factory environments are RF-hostile: metal structures, competing machinery, and variable signal strength. We built a custom adaptive bitrate algorithm and connection resilience layer that maintains session continuity even through 2-second signal drops.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="py-24 bg-surface">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-      <div class="reveal">
-        <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">What It Does</span>
-        <h2 class="font-headline text-3xl md:text-4xl font-bold text-on-surface mb-8 leading-tight">Expert help, without the flight.</h2>
-        <ul class="space-y-4">
-          <li class="flex items-start gap-3"><span class="text-primary font-mono text-sm mt-0.5 shrink-0">·</span><span class="text-on-surface-dim leading-relaxed">Live video from Google Glass to a remote expert</span></li>
-          <li class="flex items-start gap-3"><span class="text-primary font-mono text-sm mt-0.5 shrink-0">·</span><span class="text-on-surface-dim leading-relaxed">Experts draw on the technician's view in real time</span></li>
-          <li class="flex items-start gap-3"><span class="text-primary font-mono text-sm mt-0.5 shrink-0">·</span><span class="text-on-surface-dim leading-relaxed">Machine sensor data shown on the Glass display</span></li>
-        </ul>
-      </div>
-      <div class="reveal grid grid-cols-2 gap-4" style="transition-delay:.15s">
-        <div class="stat-card col-span-2 p-7 rounded-2xl bg-surface-card border border-white/[0.06] text-center">
-          <div class="text-5xl font-headline font-black text-on-surface mb-2">38</div>
-          <div class="text-xs text-on-surface-muted font-mono uppercase tracking-wider">Days to MVP</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Product visual. AR Glass hardware -->
-<section class="py-24 bg-surface relative overflow-hidden border-t border-white/[0.05]">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-12 reveal">
-      <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">The Hardware</span>
-      <h2 class="font-headline text-3xl md:text-4xl font-bold text-on-surface mb-4 leading-tight">Google Glass, built for <span class="grad-text">the factory floor.</span></h2>
-      <p class="text-on-surface-dim max-w-2xl mx-auto leading-relaxed">Custom-tuned Glass headsets, paired with a remote expert console that runs in any modern browser. Click the image to inspect.</p>
-    </div>
-    <div class="relative rounded-2xl overflow-hidden border border-white/[0.08] bg-surface-card reveal" style="transition-delay:.1s">
-      <img src="/images/semilynx/ar-glass.webp" alt="Semilynx AR Glass hardware. Google Glass deployed in industrial environments" loading="lazy" class="w-full h-auto" data-zoom data-zoom-title="Semilynx. AR Glass Hardware">
-      <div class="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest px-3 py-1.5 rounded-md bg-surface/85 backdrop-blur-md border border-white/[0.08] text-on-surface z-10">AR Glass · Field Hardware</div>
-    </div>
-  </div>
-</section>
-
-<section class="py-28 bg-surface relative overflow-hidden">
-  <div class="glow-blob w-[600px] h-[600px] bg-primary" style="top:-200px;left:50%;transform:translateX(-50%);position:absolute;"></div>
-  <div class="relative z-10 max-w-7xl mx-auto px-6 text-center reveal">
-    <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">Start a Project</span>
-    <h2 class="font-headline font-bold text-on-surface leading-[1.1] mb-6" style="font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-0.03em;">Ready to build something like this?</h2>
-    <p class="text-on-surface-dim text-lg mb-10 max-w-xl mx-auto leading-relaxed">If the problem is hard and the stakes are high, we're the right team. Discovery call is 30 minutes. no pitch deck, just engineers.</p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a href="/book/" target="_blank" rel="noopener" class="px-8 py-4 rounded-xl font-bold text-surface text-sm transition-all hover:opacity-90 hover:-translate-y-0.5" style="background:#1ABADC;">Book a Discovery Call →</a>
-      <a href="/work" class="px-8 py-4 rounded-xl font-semibold text-on-surface-dim text-sm border border-white/[0.07] bg-surface-card hover:border-primary/[0.2] hover:text-on-surface transition-all">← Back to All Work</a>
-    </div>
-  </div>
-</section>
-
-<footer class="bg-surface-low border-t border-white/5 pt-16 pb-10">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-14">
-
-      <!-- Brand -->
-      <div class="space-y-5">
-        <img src="/logo-icon.png" alt="OnPoint Nexus" class="h-14 w-auto" width="56" height="56" style="mix-blend-mode:screen;">
-        <p class="text-on-surface-dim text-sm leading-relaxed">We ship. You grow.<br>130+ projects in production worldwide.</p>
-        <address class="text-sm text-on-surface-muted not-italic leading-relaxed">
-          OnPoint Nexus Pvt. Ltd.<br>
-          Pune &amp; Kolhapur, India &middot; Dallas, TX
-        </address>
-      </div>
-
-      <!-- Sitemap -->
-      <div>
-        <h4 class="text-[10px] font-mono uppercase tracking-widest text-primary mb-5">Sitemap</h4>
-        <ul class="space-y-3">
-          <li><a href="/services" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Services</a></li>
-          <li><a href="/scaleos"  class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">ScaleOS</a></li>
-          <li><a href="/work"     class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Work</a></li>
-          <li><a href="/products" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Products</a></li>
-          <li><a href="/about"    class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">About</a></li>
-          <li><a href="/careers" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Careers</a></li>
-        </ul>
-      </div>
-
-      <!-- Connect -->
-      <div>
-        <h4 class="text-[10px] font-mono uppercase tracking-widest text-primary mb-5">Connect</h4>
-        <ul class="space-y-3">
-          <li><a href="mailto:hello@onpointnexus.com" class="text-on-surface-muted text-sm hover:text-primary transition-colors">hello@onpointnexus.com</a></li>
-          <li><a href="https://www.linkedin.com/company/onpoint-nexus/" target="_blank" rel="noopener" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/onpointnexus" target="_blank" rel="noopener" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Instagram</a></li>
-          <li><a href="/book/" class="text-primary text-sm font-semibold hover:text-white transition-colors">Book a Call &rarr;</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p class="text-xs text-on-surface-muted font-mono">© 2026 OnPoint Nexus Pvt. Ltd. All rights reserved.</p>
-      <div class="flex flex-wrap gap-5 justify-center">
-        <a href="/privacy-policy" class="text-xs text-on-surface-muted hover:text-primary transition-colors font-mono">Privacy Policy</a>
-        <a href="/terms" class="text-xs text-on-surface-muted hover:text-primary transition-colors font-mono">Terms</a>
-      </div>
-    </div>
-  </div>
-</footer>
-<script>
-  if(window.IntersectionObserver){const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');o.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.reveal').forEach(e=>o.observe(e))}else{document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in-view'))}
-</script>
+<script src="/js/nx.js?v=15" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

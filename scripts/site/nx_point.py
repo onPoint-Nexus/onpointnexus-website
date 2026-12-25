@@ -82,6 +82,9 @@ KB = [
     dict(id="bid", k=[(6, r"\bbids?\b|\btenders?\b|\brfqs?\b|\brfps?\b")],
          a="It's a working prototype. Ten AI agents do the reading, research and paperwork for a bid, and three decisions stay with your people.",
          l=[("Read the case study", "/work/bid-process-automation")], n=["Tell me about People OS", "What does it cost?"]),
+    dict(id="products", k=[(5, r"\bproducts?\b"), (6, r"dine ?point|pulse ?work|\bpulse\b|ad ?point")],
+         a="Our own products are People OS for HR and payroll, DinePoint, an AI menu for restaurants, and PulseWork OS, one workspace for a team's day. AdPoint, for advertising, is on its way.",
+         l=[("See our products", "/products")], n=["Tell me about People OS", "What have you built?"]),
     dict(id="scale", k=[(6, r"scale ?os")],
          a="ScaleOS is how we put AI to work across a business: your tools connected, routine work automated, live numbers for leaders and assistants for every team. You start with the part that matters most.",
          l=[("ScaleOS", "/scaleos")], n=["What can you automate?", "What does it cost?"]),
@@ -132,7 +135,7 @@ def ask_block():
 
 def widget():
     """The floating button and the chat. Both stay hidden until the script runs."""
-    return f'''<button class="pt-btn" id="pt-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pt" data-ev="point_open" hidden>{head_img()}<span>Ask Point</span></button>
+    return f'''<button class="pt-btn" id="pt-btn" type="button" aria-label="Ask Point" aria-haspopup="dialog" aria-expanded="false" aria-controls="pt" data-ev="point_open" hidden>{head_img()}<span>Ask Point</span></button>
 <section class="pt" id="pt" role="dialog" aria-labelledby="pt-t" hidden>
 <div class="pt-top">{head_img("sm")}<div><b id="pt-t">Point</b><small>AI assistant, not a person</small></div><button type="button" class="pt-x" aria-label="Close the chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="pt-log" role="log" aria-live="polite" aria-label="Chat with Point" tabindex="0"></div>

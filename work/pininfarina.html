@@ -1,446 +1,74 @@
-<!DOCTYPE html>
-<html class="dark" lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0a0a">
-  <title>Battista by Pininfarina. Case Study | OnPoint Nexus</title>
-  <meta name="description" content="How OnPoint Nexus built the AR companion app for the world's most powerful road-legal electric vehicle. the Pininfarina Battista. Delivered in 45 days.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.onpointnexus.com/work/pininfarina">
-  <link rel="icon" type="image/png" href="favicon.png">
-
-  <!-- Open Graph -->
-  <meta property="og:type"        content="article">
-  <meta property="og:site_name"   content="OnPoint Nexus">
-  <meta property="og:url"         content="https://www.onpointnexus.com/work/pininfarina">
-  <meta property="og:title"       content="Battista by Pininfarina. Case Study | OnPoint Nexus">
-  <meta property="og:description" content="AR companion app for the world's most powerful road-legal EV. Delivered in 45 days.">
-  <meta property="og:image"       content="https://www.onpointnexus.com/og-image.png">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: '#1ABADC',
-            'primary-dim': '#0e8aaa',
-            surface: '#0c1324',
-            'surface-card': '#141c2e',
-            'surface-high': '#1a2440',
-            'surface-low': '#0a1020',
-            'on-surface': '#E8EDF5',
-            'on-surface-dim': '#9AAFC8',
-            'on-surface-muted': '#9FB1C7',
-          },
-          fontFamily: {
-            headline: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"Roboto Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- GA4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2WCZPCE46"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-N2WCZPCE46');
-  </script>
-
-  <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0c1324; color: #E8EDF5; }
-
-    /* Neural dot grid */
-    .neural-grid {
-      position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      background-image: radial-gradient(circle, rgba(26,186,220,0.07) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
-    /* Glow blob */
-    .glow-blob {
-      position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.07; pointer-events: none;
-    }
-
-    /* Grad text */
-    .grad-text {
-      background: linear-gradient(135deg, #1ABADC 0%, #a78bfa 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-
-    /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.in-view { opacity: 1; transform: translateY(0); }
-
-    /* Stat card shimmer */
-    .stat-card { position: relative; overflow: hidden; }
-    .stat-card::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(26,186,220,0.04) 50%, transparent 60%);
-      transform: translateX(-100%); transition: transform 0.8s ease;
-    }
-    .stat-card:hover::after { transform: translateX(100%); }
-  </style>
-  <link rel="stylesheet" href="/css/case-study-enhance.css">
-  <script src="/js/case-study-enhance.js" defer></script>
-  <!-- ═══ JSON-LD: Article ═══════════════════════════════════════ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Battista by Pininfarina. AR Companion App for a 1,900 hp Electric Vehicle",
-    "description": "How OnPoint Nexus built the AR companion app for the world's most powerful road-legal electric vehicle. the Pininfarina Battista. Featured at every major auto show.",
-    "datePublished": "2025-06-20",
-    "author": { "@type": "Organization", "name": "OnPoint Nexus", "url": "https://www.onpointnexus.com" },
-    "publisher": {
-      "@type": "Organization",
-      "name": "OnPoint Nexus",
-      "logo": { "@type": "ImageObject", "url": "https://www.onpointnexus.com/logo-wordmark.png" }
-    },
-    "image": "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=1200&q=85",
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.onpointnexus.com/work/pininfarina" },
-    "keywords": "automotive AR, electric vehicle, luxury AR, Pininfarina Battista, iOS ARKit"
-  }
-  </script>
-
-  <!-- ═══ JSON-LD: Organization ══════════════════════════════════ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "OnPoint Nexus",
-    "url": "https://www.onpointnexus.com",
-    "logo": "https://www.onpointnexus.com/logo-wordmark.png",
-    "sameAs": [
-      "https://www.linkedin.com/company/onpoint-nexus/",
-      "https://www.instagram.com/onpointnexus"
-    ]
-  }
-  </script>
-
-  <!-- ═══ JSON-LD: BreadcrumbList ════════════════════════════════ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.onpointnexus.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://www.onpointnexus.com/work" },
-      { "@type": "ListItem", "position": 3, "name": "Pininfarina Battista", "item": "https://www.onpointnexus.com/work/pininfarina" }
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pininfarina Battista case study | AR companion app | OnPoint Nexus</title>
+<meta name="description" content="How OnPoint Nexus built the AR companion app for the Pininfarina Battista, an electric hypercar.">
+<link rel="canonical" href="https://www.onpointnexus.com/work/pininfarina">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OnPoint Nexus">
+<meta property="og:url" content="https://www.onpointnexus.com/work/pininfarina"><meta property="og:title" content="Pininfarina Battista case study | AR companion app | OnPoint Nexus"><meta property="og:description" content="How OnPoint Nexus built the AR companion app for the Pininfarina Battista, an electric hypercar.">
+<meta property="og:image" content="https://www.onpointnexus.com/images/og/onpoint-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/nx.css?v=15">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N2WCZPCE46"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N2WCZPCE46');</script>
 
 </head>
 <body>
-
-<!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
-<nav class="sticky top-0 z-50 border-b border-white/[0.06]" style="background:rgba(12,19,36,0.95);backdrop-filter:blur(20px);">
-  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center">
-      <img src="/logo-wordmark.png" alt="OnPoint Nexus" class="h-5 w-auto" width="160" height="20">
-    </a>
-    <div class="flex items-center gap-6">
-      <a href="/work" class="text-sm text-on-surface-dim hover:text-primary transition-colors flex items-center gap-1.5">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Back to Work
-      </a>
-      <a href="/book/" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-primary text-surface font-semibold text-sm hover:bg-primary-dim transition-colors">
-        Book a Call
-      </a>
-    </div>
-  </div>
-</nav>
-
-<!-- ═══ HERO ══════════════════════════════════════════════════════ -->
-<section class="relative min-h-[70vh] flex items-center overflow-hidden" style="background: linear-gradient(180deg, #0e1628 0%, #0c1324 100%);">
-  <div class="neural-grid"></div>
-  <div class="glow-blob w-[700px] h-[700px] bg-primary" style="top:-200px;right:-200px;"></div>
-  <div class="glow-blob w-[400px] h-[400px]" style="background:#7c3aed;bottom:-100px;left:-100px;opacity:0.05;"></div>
-
-  <div class="relative z-10 max-w-7xl mx-auto px-6 py-24">
-    <div class="max-w-4xl">
-      <!-- Breadcrumb eyebrow -->
-      <div class="flex items-center gap-2 mb-6">
-        <span class="text-[10px] font-mono text-on-surface-muted uppercase tracking-widest">Case Study</span>
-        <span class="text-on-surface-muted/40">·</span>
-        <span class="text-[10px] font-mono text-primary uppercase tracking-widest">Automotive AR · Germany</span>
-      </div>
-
-      <!-- Title -->
-      <h1 class="font-headline font-bold text-on-surface leading-[1.1] mb-6" style="font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-0.03em;">
-        Battista by<br><span class="grad-text">Pininfarina</span>
-      </h1>
-
-      <!-- Sub -->
-      <p class="text-on-surface-dim text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">
-        The AR companion app for the world's most powerful road-legal electric vehicle. 1,900hp, zero-to-100 in under 2 seconds, built by OnPoint in 45 days.
-      </p>
-
-      <!-- Stat pills row -->
-      <div class="flex flex-wrap gap-4 mb-12">
-        <div class="stat-card px-6 py-4 rounded-2xl bg-surface-card border border-primary/10">
-          <div class="text-3xl font-headline font-black text-primary mb-0.5">#1</div>
-          <div class="text-[10px] font-mono text-on-surface-muted uppercase tracking-wider">AR Experience</div>
-        </div>
-        <div class="stat-card px-6 py-4 rounded-2xl bg-surface-card border border-white/[0.06]">
-          <div class="text-3xl font-headline font-black text-on-surface mb-0.5">45</div>
-          <div class="text-[10px] font-mono text-on-surface-muted uppercase tracking-wider">Days to Launch</div>
-        </div>
-        <div class="stat-card px-6 py-4 rounded-2xl bg-surface-card border border-white/[0.06]">
-          <div class="text-3xl font-headline font-black text-on-surface mb-0.5">1,900hp</div>
-          <div class="text-[10px] font-mono text-on-surface-muted uppercase tracking-wider">World's Most Powerful EV</div>
-        </div>
-      </div>
-
-      <!-- Stack badges -->
-      <div class="flex flex-wrap gap-2">
-        <span class="text-[10px] font-mono text-on-surface-muted uppercase tracking-widest mr-2 self-center">Stack:</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">Flutter</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">ARKit</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">Firebase</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">IoT</span>
-        <span class="px-3 py-1 rounded-lg bg-surface-high border border-white/[0.06] text-on-surface-muted text-xs font-mono">iOS · Android</span>
-      </div>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap">
+ <a class="logo" href="/" aria-label="OnPoint Nexus home"><img src="/images/brand/logo-horizontal.png" alt="OnPoint Nexus" width="150" height="38"></a>
+ <nav class="nav" aria-label="Main">
+  <button id="svc-btn" aria-expanded="false" aria-controls="mega">Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <a href="/scaleos">ScaleOS</a><a href="/work" aria-current="page">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a>
+  <a class="btn sm" href="/book" data-ev="cta_book" style="color:#fff">Book a call</a>
+ </nav>
+ <button class="mtoggle" id="m-btn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#071C24" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
+ <div class="mega" id="mega"><a class="feat" href="/work/people-os"><span class="label" style="color:#9FDDEB">See it in practice</span><b>How AI agents built People OS</b><span>Our own HR and payroll product, from requirement to working system.</span><span style="color:#fff;display:inline-flex;gap:8px;align-items:center">Read the case study <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><div><div class="grp">Build your software with AI</div><a href="/services/agentic-development"><b>Agentic Development</b><span>Software built faster with AI agents.</span></a><a href="/services/agent-bootcamp"><b>Agent Team Bootcamp</b><span>Set up your own AI agent team.</span></a><a href="/services/custom-software"><b>Custom Software & Mobile Apps</b><span>Web, mobile and SaaS products.</span></a><a href="/services/dedicated-engineers"><b>Dedicated Engineers</b><span>Senior engineers on your team.</span></a></div><div><div class="grp">Run your business on AI</div><a href="/services/ai-automation"><b>AI Automation & Workflows</b><span>Routine work that runs itself.</span></a><a href="/services/ai-agents"><b>AI Assistants & Agents</b><span>Helpers that answer, book and prepare.</span></a><a href="/services/ai-integration"><b>AI Integration</b><span>AI inside the tools you already use.</span></a><a href="/services/data-dashboards"><b>Data & Dashboards</b><span>Live numbers, every day.</span></a><a href="/services/voice-agents"><b>Healthcare Voice Agents</b><span>Patient calls answered, day and night.</span></a></div></div>
+ <div class="progress" aria-hidden="true"></div>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Mobile"><div class="grp">Build your software with AI</div><a href="/services/agentic-development">Agentic Development</a><a href="/services/agent-bootcamp">Agent Team Bootcamp</a><a href="/services/custom-software">Custom Software & Mobile Apps</a><a href="/services/dedicated-engineers">Dedicated Engineers</a><div class="grp">Run your business on AI</div><a href="/services/ai-automation">AI Automation & Workflows</a><a href="/services/ai-agents">AI Assistants & Agents</a><a href="/services/ai-integration">AI Integration</a><a href="/services/data-dashboards">Data & Dashboards</a><a href="/services/voice-agents">Healthcare Voice Agents</a><div class="grp">Company</div><a href="/scaleos">ScaleOS</a><a href="/work">Work</a><a href="/how-we-work">How we work</a><a href="/about">About</a><a href="/ai-readiness">AI readiness check</a><a class="btn" href="/book" data-ev="cta_book">Book a strategy session <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+<main id="main">
+<section class="hero sub" data-rail="Start">
+<svg class="connector" aria-hidden="true"><path class="dash" d="" stroke="#8FD6E6" stroke-width="1.5" fill="none" stroke-dasharray="4 6"/><path class="lit" d="" fill="none"/></svg>
+<div class="wrap"><div class="copy"><span class="label rv"><a href="/work" style="text-decoration:none">Work</a> · Automotive · Germany</span><h1 class="h1 rv" style="font-size:clamp(36px,4.2vw,58px)">A hypercar in your living room.</h1><p class="lead rv">The Battista is a 1,900 hp electric hypercar. We built its companion app, which places the car in front of you at full size, through your phone.</p><div class="row rv"><a class="btn" href="/book" data-ev="cta_book">Book a strategy session <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tlink" href="#see">See how it works <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div><div class="vis"><div class="hv call hp p43"><img src="/images/pages/battista.webp" alt="The blue Pininfarina Battista driving on an open road" width="1200" height="800" fetchpriority="high"><span class="core"></span></div></div></div></section><section class="t dark" data-rail="How it works" id="see">
+<div class="t-line" aria-hidden="true"><i></i></div><div class="t-node" aria-hidden="true"></div><div class="t-branch" aria-hidden="true"><i></i></div><span class="t-num" aria-hidden="true">01</span>
+<div class="wrap"><div class="stack"><span class="label">How it works</span><div class="t-head rv" style="max-width:780px;margin-top:-28px"><h2 class="h2">From a phone screen to the driveway.</h2></div><div class="pl rv" data-play data-ms="2600"><ol class="pl-l"><li><button type="button" class="pl-s"><span class="mk sys"></span><span><b>Open the app</b><small><span>And point your phone at the floor.</span></small></span><i></i></button></li><li><button type="button" class="pl-s"><span class="mk ai"></span><span><b>The car appears</b><small><span>At its real size.</span></small></span><i></i></button></li><li><button type="button" class="pl-s"><span class="mk ai"></span><span><b>Walk around it</b><small><span>Turn it, zoom in, look closer.</span></small></span><i></i></button></li><li><button type="button" class="pl-s"><span class="mk ai"></span><span><b>Tap to learn more</b><small><span>Power, battery, finishes.</span></small></span><i></i></button></li><li><button type="button" class="pl-s"><span class="mk p"></span><span><b>Make it yours</b><small><span>Choose the options you like.</span></small></span><i></i></button></li></ol><div class="pl-r pl-st"><span class="pl-ex">Example</span><button class="pl-b" type="button" hidden></button><div role="img" aria-label="Example: the Battista shown with labels for real size, turn and zoom, 1,900 horsepower electric, and choose your finish." style="width:100%;display:flex;justify-content:center;position:relative"><div class="pf"><img src="/images/pages/battista.webp" alt="" width="1200" height="800" loading="lazy"><span class="tag" style="left:4%;top:6%" data-at="1"><span class="mk ai"></span>Real size</span><span class="tag" style="right:4%;top:6%" data-at="2"><span class="mk ai"></span>Turn and zoom</span><span class="tag" style="left:36%;top:40%" data-at="3"><span class="mk ai"></span>1,900 hp, electric</span><span class="tag" style="right:4%;bottom:7%" data-at="4"><span class="mk p"></span>Choose your finish</span></div></div></div></div></div></div>
+</section><section class="t" data-rail="What we built">
+<div class="t-line" aria-hidden="true"><i></i></div><div class="t-node" aria-hidden="true"></div><div class="t-branch" aria-hidden="true"><i></i></div><span class="t-num" aria-hidden="true">02</span>
+<div class="wrap"><div class="stack"><span class="label">What we built</span><div class="t-head rv" style="max-width:780px;margin-top:-28px"><h2 class="h2">What we built.</h2></div><div class="tl3 "><div class="rv"><b>The car in AR</b><span>At full size, in any space.</span></div><div class="rv"><b>Specs you can explore</b><span>Performance, powertrain and options.</span></div><div class="rv"><b>For owners</b><span>Exclusive content and delivery tracking.</span></div></div><div class="hard rv"><b>The hard part</b><p>Curved bodywork and reflective carbon fibre are hard to draw on a phone in real time. Our engineers wrote custom shaders and a lighter 3D model to do it.</p></div><div class="meta rv"><span><b>Battista by Pininfarina</b></span><span>Built with Flutter, ARKit, Firebase, iOS and Android</span></div></div></div>
+</section><section class="t alt" data-rail="More work">
+<div class="t-line" aria-hidden="true"><i></i></div><div class="t-node" aria-hidden="true"></div><div class="t-branch" aria-hidden="true"><i></i></div><span class="t-num" aria-hidden="true">03</span>
+<div class="wrap"><div class="stack"><span class="label">More work</span><div class="t-head rv" style="max-width:780px;margin-top:-28px"><h2 class="h2">Keep looking.</h2></div><div class="grid-cases cases light" style="display:grid;grid-auto-flow:row;overflow:visible"><a class="pc rv" href="/work/quickheal" data-cat="software"><div class="pic"><img src="/images/pages/quickheal.webp" alt="" loading="lazy"></div><div class="m"><b>UX</b><span>full redesign</span></div><small>Cybersecurity · India</small><span class="tt">A complete redesign for QuickHeal, India's leading antivirus brand</span></a><a class="pc rv" href="/work/ifound-agent" data-cat="software"><div class="pic"><img src="/images/pages/ifound-new.webp" alt="" loading="lazy"></div><div class="m"><b>SaaS</b><span>modernised</span></div><small>Real estate · USA</small><span class="tt">Modernising iFound Agent's real estate platform</span></a><a class="pc rv" href="/work/open-houses-direct" data-cat="software"><div class="pic"><img src="/images/pages/houses.webp" alt="" loading="lazy"></div><div class="m"><b>Map</b><span>first search</span></div><small>Real estate · USA</small><span class="tt">Open houses on one map, for buyers and agents</span></a></div><div class="rv"><a class="tlink" href="/work">All case studies <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+</section><section class="fin" data-rail="Ask us">
+<svg class="sweep" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M64 0 C 64 120, 720 40, 720 196" stroke="#8FD6E6" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<div class="wrap"><button class="bot" type="button" data-point data-ev="point_open" aria-label="Ask Point, the OnPoint assistant"><span class="bd"><img src="/images/home/point.webp" alt="" width="560" height="677" loading="lazy"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span><span class="hi">Tap me and ask</span></button>
+<h2 class="big rv">Have a problem like this?</h2><p class="lead rv" style="max-width:580px">Ask Point, our AI assistant, or book a call with our founder.</p><div class="ask rv" data-js hidden><form data-ask><label class="vh" for="ask-q">Ask Point a question</label><input id="ask-q" name="q" type="text" maxlength="200" autocomplete="off" placeholder="Ask Point a question"><button class="btn" type="submit">Ask</button></form><div class="qs"><button type="button" data-q="What can you automate?">What can you automate?</button><button type="button" data-q="What have you built?">What have you built?</button><button type="button" data-q="Is our data safe?">Is our data safe?</button><button type="button" data-q="What does it cost?">What does it cost?</button></div></div>
+<div class="row rv" style="justify-content:center"><a class="btn" href="/book" data-ev="cta_book">Book a strategy session <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/ai-readiness" data-ev="cta_readiness">Take the 2-minute AI readiness check</a></div></div>
 </section>
-
-<!-- ═══ HERO IMAGE ══════════════════════════════════════════════ -->
-<div class="relative -mt-1">
-  <img
-    src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=1400&q=85"
-    alt="Battista by Pininfarina AR experience"
-    loading="eager" width="1400" height="540"
-    class="w-full h-[420px] md:h-[540px] object-cover"
-  >
-  <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent"></div>
-</div>
-
-<!-- ═══ OVERVIEW ═══════════════════════════════════════════════════ -->
-<section class="py-24 bg-surface">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-
-      <!-- Challenge -->
-      <div class="reveal">
-        <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">The Challenge</span>
-        <h2 class="font-headline text-2xl md:text-3xl font-bold text-on-surface mb-5 leading-tight">
-          A 1,900hp hypercar needed a digital experience to match.
-        </h2>
-        <p class="text-on-surface-dim leading-relaxed mb-5">
-          Pininfarina evaluated agencies across Europe before selecting OnPoint Nexus. The Battista. the world's most powerful road-legal electric vehicle. was their most prestigious launch in decades. The AR companion app had to live up to that legacy at every auto show worldwide.
-        </p>
-        <p class="text-on-surface-dim leading-relaxed">
-          The stakes were high: the app would be the first digital touchpoint for potential buyers spending over $2M on a car. A generic app experience would undermine the entire brand. Pininfarina needed something they genuinely didn't think was buildable in the timeline they had.
-        </p>
-      </div>
-
-      <!-- Why OnPoint -->
-      <div class="reveal" style="transition-delay:0.15s">
-        <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">Why OnPoint Nexus</span>
-        <h2 class="font-headline text-2xl md:text-3xl font-bold text-on-surface mb-5 leading-tight">
-          Chosen over agencies in Munich, Milan, and London.
-        </h2>
-        <p class="text-on-surface-dim leading-relaxed mb-5">
-          OnPoint's Flutter and AR engineering team demonstrated a working prototype concept in the first discovery call. before the contract was signed. That engineering-first approach, combined with a clear 45-day delivery commitment, differentiated us from every other agency in the room.
-        </p>
-      </div>
-
-    </div>
-  </div>
+</main>
+<div class="ftwrap"><footer class="ft"><div class="wrap">
+ <div class="cols">
+  <div><img class="mk2" src="/images/brand/wordmark-light.png" alt="OnPoint Nexus" width="168" height="43"><p>We build AI agents and automations that give your team its time back.</p><p style="margin-top:14px">Dallas · Pointe-Claire · Mumbai · Pune · Kolhapur</p><button class="ftbot" type="button" data-point data-js hidden data-ev="point_open"><span class="bot-h sm" aria-hidden="true"><img src="/images/home/point-head.webp" alt="" width="200" height="220" loading="lazy"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span><span><b>Ask Point</b>Quick answers about our work</span></button></div>
+  <div><b>Build your software</b><a href="/services/agentic-development">Agentic Development</a><a href="/services/agent-bootcamp">Agent Team Bootcamp</a><a href="/services/custom-software">Custom Software & Mobile Apps</a><a href="/services/dedicated-engineers">Dedicated Engineers</a><b style="margin-top:22px">Run your business</b><a href="/services/ai-automation">AI Automation & Workflows</a><a href="/services/ai-agents">AI Assistants & Agents</a><a href="/services/ai-integration">AI Integration</a><a href="/services/data-dashboards">Data & Dashboards</a><a href="/services/voice-agents">Healthcare Voice Agents</a></div>
+  <div><b>Company</b><a href="/work">Work</a><a href="/scaleos">ScaleOS</a><a href="/how-we-work">How we work</a><a href="/security">Data &amp; security</a><a href="/products">Products</a><a href="/about">About</a><a href="/careers">Careers</a></div>
+  <div><b>Talk to us</b><a href="/book" data-ev="cta_book">Book a call</a><a href="mailto:hello@onpointnexus.com">hello@onpointnexus.com</a><a href="/ai-readiness">AI readiness check</a><a href="https://www.linkedin.com/company/onpoint-nexus/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/onpointnexus" target="_blank" rel="noopener">Instagram</a></div>
+ </div>
+ <div class="base"><span>© <span data-year>2026</span> OnPoint Nexus Pvt. Ltd. · Let's grow together.</span><span><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div>
+</div></footer></div>
+<button class="pt-btn" id="pt-btn" type="button" aria-label="Ask Point" aria-haspopup="dialog" aria-expanded="false" aria-controls="pt" data-ev="point_open" hidden><span class="bot-h " aria-hidden="true"><img src="/images/home/point-head.webp" alt="" width="200" height="220" loading="lazy"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span><span>Ask Point</span></button>
+<section class="pt" id="pt" role="dialog" aria-labelledby="pt-t" hidden>
+<div class="pt-top"><span class="bot-h sm" aria-hidden="true"><img src="/images/home/point-head.webp" alt="" width="200" height="220" loading="lazy"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span><div><b id="pt-t">Point</b><small>AI assistant, not a person</small></div><button type="button" class="pt-x" aria-label="Close the chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="pt-log" role="log" aria-live="polite" aria-label="Chat with Point" tabindex="0"></div>
+<form class="pt-form"><label class="vh" for="pt-q">Your question</label><input id="pt-q" name="q" type="text" maxlength="200" autocomplete="off" placeholder="Type your question"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<p class="pt-note">These answers are prepared, and nothing you type leaves this page.</p>
 </section>
-
-<!-- ═══ SOLUTION ════════════════════════════════════════════════════ -->
-<section class="py-24 bg-surface-card border-t border-white/[0.05]">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-      <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">What We Built</span>
-      <h2 class="font-headline text-3xl md:text-4xl font-bold text-on-surface leading-tight">
-        An AR ownership experience<br>as extraordinary as the car itself.
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-      <div class="reveal p-7 rounded-2xl bg-surface border border-white/[0.06] hover:border-primary/[0.12] transition-colors">
-        <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1ABADC" stroke-width="1.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        </div>
-        <h3 class="font-headline font-bold text-on-surface mb-2">3D AR Model Viewer</h3>
-        <p class="text-on-surface-dim text-sm leading-relaxed">Photo-realistic AR rendering of the Battista. place the car in any physical space, rotate, zoom, and explore every angle with millimeter-accurate scale.</p>
-      </div>
-      <div class="reveal p-7 rounded-2xl bg-surface border border-white/[0.06] hover:border-primary/[0.12] transition-colors" style="transition-delay:.1s">
-        <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1ABADC" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </div>
-        <h3 class="font-headline font-bold text-on-surface mb-2">Spec Explorer</h3>
-        <p class="text-on-surface-dim text-sm leading-relaxed">Interactive deep-dive into every performance metric, powertrain detail, and customisation option. designed to hold a buyer's attention for an entire auto show visit.</p>
-      </div>
-      <div class="reveal p-7 rounded-2xl bg-surface border border-white/[0.06] hover:border-primary/[0.12] transition-colors" style="transition-delay:.2s">
-        <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1ABADC" stroke-width="1.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        </div>
-        <h3 class="font-headline font-bold text-on-surface mb-2">Ownership Experience Layer</h3>
-        <p class="text-on-surface-dim text-sm leading-relaxed">Exclusive content, delivery tracking, and owner community features. designed to maintain brand engagement from purchase deposit through delivery day.</p>
-      </div>
-    </div>
-
-    <div class="reveal max-w-3xl mx-auto">
-      <div class="p-8 rounded-2xl bg-surface border border-white/[0.06]">
-        <h3 class="font-headline font-bold text-on-surface mb-4">The Hard Part</h3>
-        <p class="text-on-surface-dim leading-relaxed">
-          Achieving photorealistic AR rendering of a 1,900hp hypercar on a mobile device. in real-time. without specialist AR hardware. The Battista's bodywork has complex curved surfaces and deep reflective carbon fibre panels that had never been captured in AR at this fidelity. Our engineers solved it through custom shader work and an optimised 3D asset pipeline built specifically for the Flutter/ARKit bridge.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ RESULTS ══════════════════════════════════════════════════════ -->
-<section class="py-24 bg-surface">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-      <!-- Results list -->
-      <div class="reveal">
-        <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">The Results</span>
-        <h2 class="font-headline text-3xl md:text-4xl font-bold text-on-surface mb-8 leading-tight">
-          Shown at Paris, Geneva and Pebble Beach.
-        </h2>
-        <ul class="space-y-4">
-          <li class="flex items-start gap-3">
-            <span class="text-primary font-mono text-sm mt-0.5 shrink-0">·</span>
-            <span class="text-on-surface-dim leading-relaxed">Featured at Paris, Geneva, and Pebble Beach auto shows worldwide</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-primary font-mono text-sm mt-0.5 shrink-0">·</span>
-            <span class="text-on-surface-dim leading-relaxed">Delivered in the committed 45-day timeline. no scope reduction</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-primary font-mono text-sm mt-0.5 shrink-0">·</span>
-            <span class="text-on-surface-dim leading-relaxed">Live on App Store and Google Play across 12 markets</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-primary font-mono text-sm mt-0.5 shrink-0">·</span>
-            <span class="text-on-surface-dim leading-relaxed">Used by Pininfarina sales team in every one-on-one buyer consultation</span>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Stat cards -->
-      <div class="reveal grid grid-cols-2 gap-4" style="transition-delay:.15s">
-        <div class="stat-card p-7 rounded-2xl bg-surface-card border border-primary/10 text-center">
-          <div class="text-5xl font-headline font-black text-primary mb-2">#1</div>
-          <div class="text-xs text-on-surface-muted font-mono uppercase tracking-wider">Luxury AR App</div>
-        </div>
-        <div class="stat-card p-7 rounded-2xl bg-surface-card border border-white/[0.06] text-center">
-          <div class="text-5xl font-headline font-black text-on-surface mb-2">45</div>
-          <div class="text-xs text-on-surface-muted font-mono uppercase tracking-wider">Days Delivered</div>
-        </div>
-        <div class="stat-card col-span-2 p-7 rounded-2xl bg-surface-card border border-white/[0.06] text-center">
-          <div class="text-4xl font-headline font-black text-on-surface mb-2">1,900hp</div>
-          <div class="text-xs text-on-surface-muted font-mono uppercase tracking-wider">World's Most Powerful Road-Legal EV</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══ NEXT CTA ══════════════════════════════════════════════════════ -->
-<section class="py-28 bg-surface relative overflow-hidden">
-  <div class="glow-blob w-[600px] h-[600px] bg-primary" style="top:-200px;left:50%;transform:translateX(-50%);position:absolute;"></div>
-  <div class="relative z-10 max-w-7xl mx-auto px-6 text-center reveal">
-    <span class="text-[10px] font-mono text-primary uppercase tracking-widest block mb-4">Start a Project</span>
-    <h2 class="font-headline font-bold text-on-surface leading-[1.1] mb-6" style="font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-0.03em;">
-      Ready to build something<br>like this?
-    </h2>
-    <p class="text-on-surface-dim text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-      If the problem is hard and the stakes are high, we're the right team. Discovery call is 30 minutes. no pitch deck, just engineers.
-    </p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a href="/book/" target="_blank" rel="noopener" class="px-8 py-4 rounded-xl font-bold text-surface text-sm transition-all hover:opacity-90 hover:-translate-y-0.5" style="background:#1ABADC;">
-        Book a Discovery Call →
-      </a>
-      <a href="/work" class="px-8 py-4 rounded-xl font-semibold text-on-surface-dim text-sm border border-white/[0.07] bg-surface-card hover:border-primary/[0.2] hover:text-on-surface transition-all">
-        ← Back to All Work
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ══════════════════════════════════════════════════════ -->
-<footer class="bg-surface-low border-t border-white/5 pt-16 pb-10">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-14">
-
-      <!-- Brand -->
-      <div class="space-y-5">
-        <img src="/logo-icon.png" alt="OnPoint Nexus" class="h-14 w-auto" width="56" height="56" style="mix-blend-mode:screen;">
-        <p class="text-on-surface-dim text-sm leading-relaxed">We ship. You grow.<br>130+ projects in production worldwide.</p>
-        <address class="text-sm text-on-surface-muted not-italic leading-relaxed">
-          OnPoint Nexus Pvt. Ltd.<br>
-          Pune &amp; Kolhapur, India &middot; Dallas, TX
-        </address>
-      </div>
-
-      <!-- Sitemap -->
-      <div>
-        <h4 class="text-[10px] font-mono uppercase tracking-widest text-primary mb-5">Sitemap</h4>
-        <ul class="space-y-3">
-          <li><a href="/services" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Services</a></li>
-          <li><a href="/scaleos"  class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">ScaleOS</a></li>
-          <li><a href="/work"     class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Work</a></li>
-          <li><a href="/products" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Products</a></li>
-          <li><a href="/about"    class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">About</a></li>
-          <li><a href="/careers" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Careers</a></li>
-        </ul>
-      </div>
-
-      <!-- Connect -->
-      <div>
-        <h4 class="text-[10px] font-mono uppercase tracking-widest text-primary mb-5">Connect</h4>
-        <ul class="space-y-3">
-          <li><a href="mailto:hello@onpointnexus.com" class="text-on-surface-muted text-sm hover:text-primary transition-colors">hello@onpointnexus.com</a></li>
-          <li><a href="https://www.linkedin.com/company/onpoint-nexus/" target="_blank" rel="noopener" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/onpointnexus" target="_blank" rel="noopener" class="text-on-surface-muted text-sm hover:text-on-surface transition-colors">Instagram</a></li>
-          <li><a href="/book/" class="text-primary text-sm font-semibold hover:text-white transition-colors">Book a Call &rarr;</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p class="text-xs text-on-surface-muted font-mono">© 2026 OnPoint Nexus Pvt. Ltd. All rights reserved.</p>
-      <div class="flex flex-wrap gap-5 justify-center">
-        <a href="/privacy-policy" class="text-xs text-on-surface-muted hover:text-primary transition-colors font-mono">Privacy Policy</a>
-        <a href="/terms" class="text-xs text-on-surface-muted hover:text-primary transition-colors font-mono">Terms</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // Scroll reveal
-  if (window.IntersectionObserver) {
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-  } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
-  }
-</script>
+<script src="/js/nx.js?v=15" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
