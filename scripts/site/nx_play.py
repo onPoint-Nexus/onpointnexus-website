@@ -93,13 +93,14 @@ document.querySelectorAll('[data-play]').forEach(function(p){
  var st=[].slice.call(p.querySelectorAll('.pl-s')),at=[].slice.call(p.querySelectorAll('[data-at]')),b=p.querySelector('.pl-b'),n=st.length,k=0,vis=false,held=false,t=null,ms=+p.getAttribute('data-ms')||2600;
  var PA='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg>Pause',PL='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1l10 6-10 6z"/></svg>Play';
  function mark(i){st.forEach(function(s,j){s.classList.toggle('now',j===i);s.classList.toggle('done',j<i);if(j===i)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current')})}
- if(reduce){st.forEach(function(s,i){s.addEventListener('click',function(){mark(i)})});return}
  function show(i){k=i;mark(i);at.forEach(function(x){var a=+x.getAttribute('data-at'),z=x.getAttribute('data-to');x.classList.toggle('on',a<=i&&(z===null||i<=+z));x.classList.toggle('now',a===i)})}
  function arm(){clearTimeout(t);if(vis&&!held)t=setTimeout(function(){show((k+1)%n);arm()},k===n-1?ms*1.6:ms)}
  function hold(h){held=h;p.classList.toggle('hold',h||!vis);if(b)b.innerHTML=h?PL:PA;arm()}
- p.classList.add('run');p.style.setProperty('--ms',ms+'ms');show(0);if(b){b.hidden=false;b.addEventListener('click',function(){hold(!held)})}
- st.forEach(function(s,i){s.addEventListener('click',function(){show(i);hold(true)})});hold(false);
- new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;p.classList.toggle('hold',held||!vis);arm()},{threshold:.25}).observe(p.querySelector('.pl-r')||p)});
+ /* reduced motion: the finished picture, until someone presses Play */
+ var began=false;function start(){began=true;p.classList.add('run');show(0);hold(false)}
+ p.style.setProperty('--ms',ms+'ms');if(b){b.hidden=false;b.innerHTML=PL;b.addEventListener('click',function(){began?hold(!held):start()})}
+ st.forEach(function(s,i){s.addEventListener('click',function(){if(!began)return mark(i);show(i);hold(true)})});if(!reduce)start();
+ new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;if(!began)return;p.classList.toggle('hold',held||!vis);arm()},{threshold:.25}).observe(p.querySelector('.pl-r')||p)});
 document.querySelectorAll('.cmpr').forEach(function(r){r.addEventListener('input',function(){r.previousElementSibling.style.setProperty('--x',r.value+'%')})});
 """
 
