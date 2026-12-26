@@ -3,7 +3,7 @@ from nx_core import RUN, BUILD
 from nx_play import *
 
 SERVICES = [
-    dict(slug="voice-agents", group=RUN, name="Healthcare Voice Agents", img="voice", chips=("Answers after hours", "Books the visit"), gate=("Medicine question", "Passed to your staff"),
+    dict(slug="voice-agents", film="voice", group=RUN, name="Healthcare Voice Agents", img="voice", chips=("Answers after hours", "Books the visit"), gate=("Medicine question", "Passed to your staff"),
          promise="Every patient call answered.", short="An AI voice agent that picks up when your front desk can't, books visits and passes anything clinical to your staff.",
          h1="Every patient call, answered.", intro="A voice agent picks up when your front desk is busy or closed. It books visits, and passes every clinical question to your team.",
          see="Listen in on a call after hours.",
@@ -20,7 +20,7 @@ SERVICES = [
               ("Do callers know it's AI?", "Yes. It says so at the start, and callers can ask for a person."),
               ("Is it only for clinics?", "No. Healthcare is our focus, and we can train a voice agent for any business that takes calls."),
               ("What about HIPAA?", "Before any patient information is used, we agree with you in writing which rules apply, which tools may handle it and what is recorded.")]),
-    dict(slug="ai-automation", group=RUN, name="AI Automation & Workflows", img="flow", chips=("Reads the enquiry", "Fills in your CRM"), gate=("Reply to customer", "Approved by your team"),
+    dict(slug="ai-automation", film="auto", group=RUN, name="AI Automation & Workflows", img="flow", chips=("Reads the enquiry", "Fills in your CRM"), gate=("Reply to customer", "Approved by your team"),
          promise="Let routine work run itself.", short="Forms, follow-ups, reminders and data entry flow between your tools on their own.",
          h1="Let routine work run itself.", intro="We hand the tasks your team repeats every day to AI. Your people approve what matters.",
          see="Follow one enquiry from start to finish.",
@@ -68,7 +68,7 @@ SERVICES = [
          tools=["Google Sheets", "Excel", "Looker Studio", "Power BI", "Your CRM", "Accounting tools", "Databases"],
          faq=[("We already have spreadsheets. Why change?", "Keep them if they work. We connect them, so they update themselves."),
               ("Who can see what?", "Access follows your roles, so each person sees only what they need.")]),
-    dict(slug="agentic-development", group=BUILD, name="Agentic Development", img="build", chips=("Agents plan and build", "Agents test every change"), gate=("Version 1.4", "Approved by an engineer"),
+    dict(slug="agentic-development", film="build", group=BUILD, name="Agentic Development", img="build", chips=("Agents plan and build", "Agents test every change"), gate=("Version 1.4", "Approved by an engineer"),
          promise="Software built faster, with AI agents.", short="Our engineers lead a team of AI agents to build your apps and platforms, with every release checked by a person.",
          h1="Software built faster, with AI agents.", intro="Our engineers lead a team of AI agents that plan, write and test code. We build our own products this way, and can build yours.",
          see="One request, handed from agent to agent.",
@@ -105,7 +105,7 @@ SERVICES = [
          tools=["Your repositories", "Your project tools", "Slack", "Microsoft Teams", "Jira", "Linear"],
          faq=[("Which time zones do you cover?", "We have teams in India and North America, and engineers can overlap with your working day."),
               ("How quickly can someone start?", "Once you've chosen an engineer, we agree a start date together.")]),
-    dict(slug="agent-bootcamp", group=BUILD, name="Agent Team Bootcamp", img="team", chips=("Your own repository", "Rules and tests included"), gate=("Every change", "Reviewed by you"),
+    dict(slug="agent-bootcamp", film="setup", group=BUILD, name="Agent Team Bootcamp", img="team", chips=("Your own repository", "Rules and tests included"), gate=("Every change", "Reviewed by you"),
          promise="Set up your own AI agent team.", short="A hands-on programme for founders and tech leads to set up and run their own AI development team.",
          h1="Set up your own AI agent team.", intro="A hands-on programme for founders and tech leads. You leave with a working agent team in your own code.",
          see="What you build during the bootcamp.",

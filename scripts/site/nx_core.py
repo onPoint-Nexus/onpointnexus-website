@@ -1,5 +1,6 @@
 """Shared shell for the v6 onpointnexus.com site: styles, script, header, footer, helpers."""
-import html, json, math
+import html
+import re, json, math
 
 SITE = "https://www.onpointnexus.com"
 BOOK = "/book"
@@ -10,6 +11,7 @@ CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="curr
 e = html.escape
 
 from nx_play import CSS as PL_CSS, JS as PL_JS
+from nx_film import CSS as FM_CSS, JS as FM_JS, loop, loop_btn
 from nx_point import CSS as PT_CSS, js as pt_js, ask_block, body_img, head_img, widget
 
 CSS = r"""
@@ -526,10 +528,10 @@ if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.q
 })();
 """.replace("HSP", HS_PORTAL).replace("HSF", HS_FORM)
 
-CSS += PL_CSS + PT_CSS
+CSS += PL_CSS + FM_CSS + PT_CSS
 JS = JS.rstrip()
 assert JS.endswith("})();")
-JS = JS[:-5] + PL_JS + "})();\n" + pt_js()
+JS = JS[:-5] + PL_JS + FM_JS + "})();\n" + pt_js()
 
 # ------------------------------------------------------------------ data shared by menu, footer, pages
 RUN, BUILD = "Run your business on AI", "Build your software with AI"
@@ -583,6 +585,8 @@ def footer():
 
 
 def page(path, title, desc, body, cur=None, extra_head=""):
+    k = iter(range(1, 99))  # section numbers follow the order on the page, whatever order the sections were made in
+    body = re.sub(r'(<span class="t-num"[^>]*>)\d\d', lambda x: f"{x[1]}{next(k):02d}", body)
     url = SITE + (path if path != "/" else "/")
     return f'''<!doctype html>
 <html lang="en">
@@ -600,7 +604,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=17">
+<link rel="stylesheet" href="/css/nx.css?v=19">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -611,7 +615,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=17" defer></script>
+<script src="/js/nx.js?v=19" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -691,10 +695,9 @@ def call_visual():
 def build_visual():
     rows = [("sys", "Your idea"), ("ai", "Agents plan, build and test")]
     chips = "".join(f'<div class="hp-chip c{i}" data-s="{i}"><span class="mk {k}"></span><b>{e(t)}</b></div>' for i, (k, t) in enumerate(rows))
-    return f'''<div class="hv call hp" role="img" aria-label="Example: your idea goes in, AI agents plan, build and test it, and your team approves the release.">
-<img src="/images/home/hero.webp" alt="" width="1240" height="1040" fetchpriority="high"><span class="core"></span>{chips}
+    return f'''<div class="hv call hp lp"><div role="img" aria-label="Point, the OnPoint robot, waves beside two of its AI agents and a person holding a check mark. Example: your idea goes in, the agents plan, build and test it, and your team approves the release.">{loop("hero", 1240, 1040)}</div><span class="core"></span>{chips}
 <div class="call-ok" data-s="2"><span class="mk p"></span><div><b>First release</b><small>Example</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved by your team</em></span></div>
-</div>'''
+{loop_btn()}</div>'''
 
 
 def ill_flow(a="New enquiry", b="Your CRM", c="Reply sent"):
