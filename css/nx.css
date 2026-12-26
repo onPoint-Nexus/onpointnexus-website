@@ -485,7 +485,7 @@ details.q p{padding:0 0 24px;max-width:760px}
 /* nothing moves until this is pressed */
 .pl .pl-b.big,.lp .lp-b.big{white-space:nowrap;right:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:56px;padding:0 26px 0 22px;border-radius:999px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:12px;font:500 17px var(--b);box-shadow:0 14px 40px rgba(0,0,0,.3);z-index:4}.pl-b.big:hover,.lp-b.big:hover{background:#E8F6FA}.pl-b.big svg,.lp-b.big svg{width:16px;height:16px}.lp .lp-b.big.sm{height:48px;padding:0 20px 0 17px;font-size:15px}.svcw.lp .lp-b.big{top:0;margin-top:28.1%}.hv.lp .lp-b.big{top:66%}
 .svcw{position:relative;display:flex}.svcw>.card{flex:1 1 auto;min-width:0}.svcw .pic{background:#04202B!important}.svcw .pic .sq{width:100%;height:100%;--op:50% 38%}
-.hv.hp .sq{width:100%;border-radius:32px;aspect-ratio:1240/1040}.hv .lp-b{right:16px;top:16px;background:rgba(7,28,36,.45)}
+.hv.hp .sq{width:100%;border-radius:32px;aspect-ratio:1240/1040}.hv .lp-b{right:16px;top:16px;background:rgba(7,28,36,.45)}.hv .lp-b svg{position:static;width:14px;height:14px}.hv .lp-b.big svg{width:16px;height:16px}
 /* labels sit on the edge of the picture, clear of the characters */
 .hp .hp-chip.c0,.hp.p43 .hp-chip.c0{left:22px;top:-20px}.hp .hp-chip.c1,.hp.p43 .hp-chip.c1{right:-18px;top:8%}
 /* the crew: tap one to go closer */
