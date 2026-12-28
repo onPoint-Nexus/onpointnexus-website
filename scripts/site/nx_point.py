@@ -25,9 +25,9 @@ KB = [
     dict(id="voice", k=[(3, r"\bvoice\b|\bphone\b|\bcalls\b|receptionist|front desk"), (2, r"\b(clinic|patient|healthcare|doctor|dental|hospital)s?\b"), (1, r"answer.*\bcall")],
          a="A voice agent answers when your front desk is busy or closed, books and moves visits, and says that it's AI. Healthcare is our focus, where clinical questions always go to your staff, and we can train one for any business that takes calls.",
          l=[("Healthcare Voice Agents", "/services/voice-agents")], n=["Can I hear a voice agent?", "What about HIPAA?", "What does it cost?"]),
-    dict(id="hear", k=[(5, r"\b(hear|listen|demo|sample|try)\b.*\b(it|voice|agent|call|bot)\b"), (3, r"\bdemo\b")],
-         a="We're getting a live demo line ready. Book a call and we'll walk you through how a voice agent would handle your own front desk calls.",
-         l=[("Book a call", BOOK)], n=["How do voice agents work?", "What about HIPAA?"]),
+    dict(id="hear", k=[(5, r"\b(hear|listen|demo|sample|try)\b.*\b(it|voice|agent|call|bot)\b"), (4, r"\bdemo\b"), (6, r"talk to (it|a voice|the voice|your (voice|ai)|an ai)\b")],
+         a="Yes, you can talk to one now. Our live demo takes about two minutes. It asks for your name and phone number, and sends you a code first.",
+         l=[("Try the live demo", "https://ai.onpointnexus.com/"), ("Book a call", BOOK)], n=["How do voice agents work?", "What about HIPAA?"]),
     dict(id="assist", k=[(3, r"\bassistants?\b|chat ?bots?"), (2, r"\bwhatsapp\b|customer (support|service|questions)")],
          a="We build assistants that answer questions, book appointments, prepare documents and follow up. They use only your approved information and hand over to a person when unsure.",
          l=[("AI Assistants & Agents", "/services/ai-agents")], n=["Which tools do you work with?", "Is our data safe?"]),
@@ -228,7 +228,7 @@ function find(q){var best=null,top=0;KB.forEach(function(e){var s=0;e.k.forEach(
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
 function end(){log.scrollTop=log.scrollHeight}
 function chips(list){log.querySelectorAll('.qs').forEach(function(x){x.remove()});if(!list.length)return;var d=el('div','qs');list.forEach(function(q){var b=el('button','',q);b.type='button';b.setAttribute('data-q',q);d.appendChild(b)});log.appendChild(d)}
-function say(e){log.appendChild(el('p','a',e.a));if(e.l.length){var g=el('div','go');e.l.forEach(function(l){var a=el('a','',l[0]);a.href=l[1];g.appendChild(a)});log.appendChild(g)}chips(e.n);end()}
+function say(e){log.appendChild(el('p','a',e.a));if(e.l.length){var g=el('div','go');e.l.forEach(function(l){var a=el('a','',l[0]);a.href=l[1];if(/^http/.test(l[1])){a.target='_blank';a.rel='noopener'}g.appendChild(a)});log.appendChild(g)}chips(e.n);end()}
 function ask(q){q=(q||'').trim();if(!q)return;open();chips([]);log.appendChild(el('p','u',q));
  var w=el('p','a wait');w.setAttribute('aria-hidden','true');w.innerHTML='<i></i><i></i><i></i>';log.appendChild(w);end();busy++;box.classList.add('busy');
  setTimeout(function(){w.remove();if(!--busy)box.classList.remove('busy');say(find(q))},calm?0:650)}
