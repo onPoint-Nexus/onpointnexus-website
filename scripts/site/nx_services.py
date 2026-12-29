@@ -15,7 +15,7 @@ SERVICES = [
          gets=[("Fewer missed calls", "It answers at lunch, at busy times and after closing."), ("Your rules", "It follows your hours, your script and your booking rules."), ("Time for patients", "Your staff look after the people in front of them.")],
          uses=["After-hours calls", "Busy times", "Booking and changes", "Visit reminders", "Directions and hours", "New patients"],
          tools=["Your phone number", "Your calendar", "Your practice software", "Your CRM", "WhatsApp", "Email"],
-         faq=[("Can I hear it first?", "We're getting a live demo line ready. Book a call and we'll walk you through how it would handle your own calls."),
+         faq=[("Can I hear it first?", "Yes. Open the live demo and talk to it yourself. It takes about two minutes, and you'll need your phone, because it sends you a code first."),
               ("Will it give medical advice?", "No. Clinical questions go to your staff, and a caller who describes an emergency is told to call the emergency number."),
               ("Do callers know it's AI?", "Yes. It says so at the start, and callers can ask for a person."),
               ("Is it only for clinics?", "No. Healthcare is our focus, and we can train a voice agent for any business that takes calls."),

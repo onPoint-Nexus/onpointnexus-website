@@ -74,7 +74,7 @@ def home():
             ("ai-automation", "Automation workflows", "Enquiries, follow-ups and reports that move between your tools on their own."),
             ("voice-agents", "Voice agents", "Calls answered when your front desk can't, and passed to a person when they should be.")]
     services = tsec("What we do", head("Four ways we put AI to work.") + '<div class="g2">' +
-                    "".join(f'<div class="svcw lp rv"><a class="card svc pics" href="/services/{sl}"><div class="pic">{loop(pic)}</div><div class="tx"><h3 class="h3">{n}</h3><p>{d}</p><span class="tlink">Learn more {ARROW}</span></div></a>{loop_btn()}</div>' for (sl, n, d), pic in zip(four, ("s_build", "s_setup", "s_auto", "s_voice"))) +
+                    "".join(f'<div class="svcw lp rv"><a class="card svc pics" href="/services/{sl}"><div class="pic">{loop(pic)}</div><div class="tx"><h3 class="h3">{n}</h3><p>{d}</p><span class="tlink">Learn more {ARROW}</span></div></a>{demo_link("tlink try") if sl == "voice-agents" else ""}{loop_btn()}</div>' for (sl, n, d), pic in zip(four, ("s_build", "s_setup", "s_auto", "s_voice"))) +
                     f'</div><div class="rv"><a class="tlink" href="/services">All our services {ARROW}</a></div>', rail="What we do", sid="what-we-do")
     dev = SV["agentic-development"]
     one = tsec("One build, step by step", head(dev["see"], "Scroll, and the work moves along.") + film("build", dev["steps"], CARDS["build"], dev["label"], pin=True, size=(1280, 800)), rail="One build", sid="one-build", dark=True)
@@ -153,21 +153,32 @@ def svc_card(slug):
     return pcard(f"/services/{slug}", f"{PIC}p_{s['img']}.webp", s["name"], s["promise"])
 
 
+# The live voice agent demo runs on its own address.
+DEMO = "https://ai.onpointnexus.com/"
+
+
+def demo_link(cls):
+    return f'<a class="{cls}" href="{DEMO}" target="_blank" rel="noopener" data-ev="cta_voice_demo">Try the live demo {ARROW}</a>'
+
+
 SEE = f'<a class="tlink" href="#see">See how it works {ARROW}</a>'
 
 
 # ======================================================================= SERVICES
 def service_page(s):
     reset()
-    copy = hcopy(f'<a href="/services" style="text-decoration:none">Services</a> · {s["group"]}', s["h1"], s["intro"], SEE)
+    copy = hcopy(f'<a href="/services" style="text-decoration:none">Services</a> · {s["group"]}', s["h1"], s["intro"], demo_link("tlink") if s["slug"] == "voice-agents" else SEE)
     tools = '<div class="chips rv">' + "".join(f'<span class="chip dot">{t}</span>' for t in s["uses"]) + "</div>"
     works = '<div class="rv"><p class="small muted" style="margin-bottom:14px">Works with</p><div class="chips">' + "".join(f'<span class="chip out">{t}</span>' for t in s["tools"]) + "</div></div>"
     others = [x["slug"] for x in SERVICES if x["group"] == s["group"] and x["slug"] != s["slug"]][:3]
     proof = ""
     if s.get("proof"):
         proof = tsec("We do it too", head("We build our own software this way.") + f'<div class="g2" style="gap:48px;align-items:center"><div class="rv" style="display:flex;flex-direction:column;gap:20px;align-items:flex-start"><p class="lead">Our HR and payroll product, People OS, is built by a team of 13 AI agents, led by our engineers.</p><a class="tlink" href="/work/people-os">Read the case study {ARROW}</a></div><img class="shot rv" src="/images/home/people-os.webp" alt="Screens from People OS, with test data" width="1216" height="760" loading="lazy"></div>', rail="We do it too", alt=True)
+    see = tsec("See it work", head(s["see"]) + (film(s["film"], s["steps"], CARDS[s["film"]], s["label"]) if s.get("film") else play(s["steps"], s["stage"], s["label"])), rail="See it work", sid="see", dark=True)
+    if s["slug"] == "voice-agents":
+        see += tsec("Try it yourself", head("Now talk to one yourself.") + f'<div class="g2" style="gap:48px;align-items:start"><div class="rv" style="display:flex;flex-direction:column;gap:24px;align-items:flex-start"><p class="lead">Our live demo takes about two minutes. You talk, and the system does the rest while you watch.</p>{demo_link("btn")}<p class="small muted">It asks for your name and phone number, and sends you a code before it starts.</p></div><div class="rv">' + ticks(["You have a conversation with a voice agent", "Your enquiry is checked and saved in a CRM", "A WhatsApp message arrives on your phone"]) + "</div></div>", rail="Try it", sid="try", alt=True)
     body = (hero(copy, pic_hero(f"{PIC}p_{s['img']}.webp", s["chips"], s["gate"]), sub=True) +
-            tsec("See it work", head(s["see"]) + (film(s["film"], s["steps"], CARDS[s["film"]], s["label"]) if s.get("film") else play(s["steps"], s["stage"], s["label"])), rail="See it work", sid="see", dark=True) +
+            see +
             tsec("What you get", head("What changes for your team.") + tiles(s["gets"]), rail="What you get") +
             (tsec("The crew", head("Meet the crew.", "Tap anyone to go closer.") + crew(), rail="The crew", alt=True) + proof.replace('class="t alt"', 'class="t"') if s["slug"] == "agentic-development" else proof) +
             tsec("Where it helps", head("Good places to start.", "These are examples. Whatever your industry, we learn how your work is done and build for it.") + tools + works, rail="Where it helps", alt=True) +
