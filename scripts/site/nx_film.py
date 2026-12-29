@@ -57,8 +57,8 @@ var calm=reduce,waiting=[];function wake(){if(!calm)return;calm=false;document.d
 function nearby(el,f){new IntersectionObserver(function(es,o){if(es[es.length-1].isIntersecting){f();o.disconnect()}},{rootMargin:'700px 0px'}).observe(el)}
 /* a canvas that plays sheets of still pictures at 16 a second. t is the time in seconds; tick is called after every move */
 function seq(c){var d=c.dataset,n=+d.n,per=+d.p,cols=+d.c,w=c.width,h=c.height,x=c.getContext('2d'),S={},last=-1,raf=0,prev=0,o={t:0,on:false,len:n/16,tick:null};
- function sheet(i){if(i<0||i*per>=n)return null;if(S[i])return S[i];var s=S[i]={ok:false,no:0},m=s.m=new Image();m.onload=function(){var f=function(){s.ok=true;if(!o.on&&o.want)paint()};m.decode?m.decode().then(f,f):f()};m.onerror=function(){if(s.no++<3)setTimeout(function(){m.src=url(i)+'?r='+s.no},400*s.no)};m.src=url(i);return s}
- function url(i){return d.seq+'-'+(i<10?'0':'')+i+'.webp'}
+ function sheet(i){if(i<0||i*per>=n)return null;if(S[i])return S[i];var s=S[i]={ok:false,no:0},m=s.m=new Image();m.onload=function(){var f=function(){s.ok=true;if(!o.on&&o.want)paint()};m.decode?m.decode().then(f,f):f()};m.onerror=function(){if(s.no++<3)setTimeout(function(){m.src=url(i)+'&r='+s.no},400*s.no)};m.src=url(i);return s}
+ function url(i){return d.seq+'-'+(i<10?'0':'')+i+'.webp?v=22'}
  function paint(){var f=Math.max(0,Math.min(n-1,Math.floor(o.t*16+.001))),i=Math.floor(f/per),s=sheet(i);if(!s.ok)return false;if(f!==last){var j=f%per;x.drawImage(s.m,j%cols*w,Math.floor(j/cols)*h,w,h,0,0,w,h);last=f;c.classList.add('on')}
   if(o.on){sheet(i+1)||sheet(0);if(n>4*per)for(var q in S)if(q!=='0'&&Math.abs(q-i)>2)delete S[q]}return true}
  function step(now){if(!o.on)return;var dt=Math.min(.1,Math.max(0,(now-prev)/1000));prev=now;if(paint()){o.t+=dt;if(o.tick)o.tick()}raf=requestAnimationFrame(step)}

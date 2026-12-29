@@ -12,6 +12,7 @@ e = html.escape
 
 from nx_play import CSS as PL_CSS, JS as PL_JS
 from nx_film import CSS as FM_CSS, JS as FM_JS, loop, loop_btn
+from nx_story import CSS as STY_CSS, JS as STY_JS
 from nx_point import CSS as PT_CSS, js as pt_js, ask_block, body_img, head_img, widget
 
 CSS = r"""
@@ -528,10 +529,10 @@ if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.q
 })();
 """.replace("HSP", HS_PORTAL).replace("HSF", HS_FORM)
 
-CSS += PL_CSS + FM_CSS + PT_CSS
+CSS += PL_CSS + FM_CSS + PT_CSS + STY_CSS
 JS = JS.rstrip()
 assert JS.endswith("})();")
-JS = JS[:-5] + PL_JS + FM_JS + "})();\n" + pt_js()
+JS = JS[:-5] + PL_JS + FM_JS + STY_JS + "})();\n" + pt_js()
 
 # ------------------------------------------------------------------ data shared by menu, footer, pages
 RUN, BUILD = "Run your business on AI", "Build your software with AI"
@@ -604,7 +605,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=21">
+<link rel="stylesheet" href="/css/nx.css?v=22">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -615,7 +616,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=21" defer></script>
+<script src="/js/nx.js?v=22" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
