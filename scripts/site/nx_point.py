@@ -132,7 +132,7 @@ def head_img(cls=""):
 
 
 def body_img():
-    return f'<img src="/images/home/point.webp" alt="" width="560" height="677" loading="lazy">{EYES}'
+    return f'<img src="/images/home/point.webp" alt="" width="640" height="760" loading="lazy">{EYES}'
 
 
 def ask_block():
@@ -170,8 +170,8 @@ CSS = r"""
 .eyes i{width:27%;height:100%;border-radius:99px;background:#7FE6FA;box-shadow:0 0 10px rgba(127,230,250,.75);animation:blink 5s infinite}
 .bot.talk .eyes i,.pt.busy .eyes i{animation:blink 1.1s infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.bot .eyes{--ex:51.9%;--ey:41.6%;--ew:21%;--eh:8.6%}
-.bot-h{position:relative;display:block;width:56px;flex:none}.bot-h.sm{width:44px}.bot-h .eyes{--ex:50%;--ey:62%;--ew:32%;--eh:14%}
+.bot .eyes{--ex:54.7%;--ey:42.5%;--ew:25%;--eh:9.3%}
+.bot-h{position:relative;display:block;width:56px;flex:none}.bot-h.sm{width:44px}.bot-h .eyes{--ex:50%;--ey:65.9%;--ew:32.4%;--eh:12.9%}
 .ask{width:min(620px,100%)}
 .ask form{display:flex;gap:8px;background:#fff;border:1px solid #CFDDE2;border-radius:999px;padding:6px 6px 6px 24px;box-shadow:0 18px 44px -26px rgba(7,28,36,.45)}
 .ask form:focus-within,.pt-form:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(11,117,144,.18)}

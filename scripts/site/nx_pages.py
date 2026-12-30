@@ -1,10 +1,9 @@
 """All pages of the v6 site."""
 from nx_core import *
 from nx_play import play, sc, k, bb, chips, wire, hub, screen, bar, wave, sw, MK
-from nx_film import film, crew, loop, loop_btn, CARDS
+from nx_film import film, crew, CARDS
 from nx_services import SERVICES
-from nx_story import story, desk
-from nx_film import canvas
+from nx_story import story, desk, mini
 from nx_cases import CS, IMG
 
 import json, os, re
@@ -66,7 +65,8 @@ LOGOS = ("Reliance Jio", "Pininfarina", "Mahindra", "QuickHeal", "Vidanta", "Sem
 
 
 # ======================================================================= HOME
-CREW_CANVASES = "".join(canvas("crew_" + f, "crew", 42) for f in ("point", "spec", "build", "test", "person"))
+OPEN = mini("open", "Point, the OnPoint robot, waves, then passes a job to two AI agents. A person holds up a check mark: your team approves.", 1240, 1040)
+STEPS = mini("steps", "Point climbs three steps, Audit, Build and Evolve. At each step a person holds up a check mark to approve.", 1200, 900)
 
 
 def home():
@@ -76,26 +76,22 @@ def home():
 <p class="lead rv">It sorts messages, answers calls, prepares reports and even builds software. Your team approves what matters.</p>
 <div class="row rv"><a class="btn" href="{BOOK}" data-ev="cta_book">Book a strategy session {ARROW}</a><a class="tlink" href="#meet-point" data-ev="cta_story">See how it works {ARROW}</a></div>'''
     cta = f'<a class="btn light" href="{BOOK}" data-ev="cta_story_book">Book a strategy session {ARROW}</a>'
-    film_ = tsec("Meet Point", head("AI agents work. Your team decides.", "Watch Point explain it in one minute.") +
-                 story(["hello", "crew", "inbox", "talk", "hub", "ask"], "Point, the OnPoint robot, shows how AI agents do everyday work.", cta, canvases=CREW_CANVASES), rail="Meet Point", dark=True, sid="meet-point")
+    film_ = tsec("Meet Point", head("AI agents work. Your team decides.", "See it in 25 seconds.") +
+                 story(["hello", "sort", "team", "ask"], "Point, the OnPoint robot, shows how AI agents do everyday work.", cta), rail="Meet Point", dark=True, sid="meet-point")
     four = [("ai-automation", "AI automation", "Everyday office work that runs by itself."),
             ("voice-agents", "Voice agents", "Every call answered, day and night."),
             ("agentic-development", "Software and apps", "Your idea, built by AI agents and checked by our engineers."),
             ("agent-bootcamp", "AI agent teams", "A team of AI agents, set up for your own company.")]
     services = tsec("What we build", head("Four things we do.") + '<div class="g2">' +
-                    "".join(f'<div class="svcw lp rv"><a class="card svc pics" href="/services/{sl}"><div class="pic">{loop(pic)}</div><div class="tx"><h3 class="h3">{n}</h3><p>{d}</p><span class="tlink">Learn more {ARROW}</span></div></a>{demo_link("tlink try") if sl == "voice-agents" else ""}{loop_btn()}</div>' for (sl, n, d), pic in zip(four, ("s_auto", "s_voice", "s_build", "s_setup"))) +
+                    "".join(f'<div class="svcw rv"><a class="card svc pics" href="/services/{sl}"><div class="pic"><img src="/images/pup/{pic}.webp" alt="" width="1280" height="800" loading="lazy"></div><div class="tx"><h3 class="h3">{n}</h3><p>{d}</p><span class="tlink">Learn more {ARROW}</span></div></a>{demo_link("tlink try") if sl == "voice-agents" else ""}</div>' for (sl, n, d), pic in zip(four, ("s_auto", "s_voice", "s_build", "s_team"))) +
                     f'</div><div class="rv"><a class="tlink" href="/services">All our services {ARROW}</a></div>', rail="What we build", sid="what-we-do")
-    help_ = tsec("Where it helps", head("What takes too long?", "Pick a department. These are examples, and we learn how yours works first.") + desk(), rail="Where it helps", alt=True, sid="departments")
     counters = '<div class="counters three">' + "".join(f'<div class="counter rv"><b data-count="{n}" data-suffix="{x}">{n}{x}</b><span>{d}</span></div>' for n, x, d in ((130, "+", "systems shipped since 2021"), (35, "+", "people on the team"), (5, "", "offices in the USA, Canada and India"))) + "</div>"
     # Only projects whose card can be backed up today.
     byslug = {c[0]: c for c in CASES}
     mq = '<div class="marquee rv" aria-label="Selected clients"><div class="mq">' + "".join(f"<span>{l}</span>" for l in LOGOS * 2) + "</div></div>"
     proof = tsec("Our work", head("Things we have built.") + '<div class="grid-cases">' + "".join(case_card(byslug[k]) for k in ("people-os", "bid-process-automation", "semilynx")) + "</div>" +
                  f'<div class="rv"><a class="tlink" href="/work">All case studies {ARROW}</a></div>' + counters + mq, rail="Our work", dark=True, sid="our-work")
-    steps = [("Audit", "We find the first job to fix.", "You approve the plan"), ("Build", "We make AI do it, with your tools.", "You approve the result"), ("Evolve", "We add the next job.", "You sign off each step")]
-    how = tsec("How we work", head("Three steps, and you approve each one.") + '<div class="duo rv"><img src="/images/home/team-photo.webp" alt="OnPoint team members working together at a laptop" width="1200" height="800" loading="lazy"><div class="how">' + "".join(f'<div><b>{t}</b><p>{d}</p><span class="gate">{g}</span></div>' for t, d, g in steps) + "</div></div>", rail="How we work")
-    faq = tsec("Questions", head("Good questions, straight answers.") + faqs(HOME_FAQ), rail="Questions", alt=True)
-    body = hero(copy, build_visual()) + film_ + services + help_ + proof + how + faq + finale(who='<div class="who rv"><img src="/images/home/vikas.webp" alt="Vikas Sawant" width="160" height="160" loading="lazy"><span><b>Vikas Sawant</b>Founder, OnPoint Nexus</span></div>')
+    body = hero(copy, OPEN) + film_ + services + proof + finale(who='<div class="who rv"><img src="/images/home/vikas.webp" alt="Vikas Sawant" width="160" height="160" loading="lazy"><span><b>Vikas Sawant</b>Founder, OnPoint Nexus</span></div>')
     write("index.html", page("/", "OnPoint Nexus | We build AI that does the daily work", "We build AI that does the daily work: AI automation, voice agents, software and apps, and AI agent teams set up for your company. Agents do the work, your team decides.", body))
 
 
@@ -121,10 +117,6 @@ HOW_FAQ = [("Do I need technical staff to use this?", "No. We set everything up 
             ("Is my data safe?", "Before we build, we agree with you in writing what data the AI may use, where it runs, what is logged and which rules apply, such as HIPAA, GDPR or India's DPDP Act."),
             ("What does it cost?", "It depends on what we build. After a strategy session we send a written proposal with a fixed scope, so you know the cost before anything starts."),
             ("How do we start?", "Book a 30-minute strategy session. We'll find the one task where AI would help you most, and show you how.")]
-HOME_FAQ = [("Do you work in my industry?", "Yes, whatever it is. We learn how your work is done, then train AI agents on it. Our case studies are examples, not limits."),
-            ("Will AI replace my people?", "No. AI takes the repetitive work, and a person approves anything important."),
-            ("Is my data safe?", "Before we build, we agree with you in writing what data the AI may use, where it runs, what is logged and which rules apply, such as HIPAA, GDPR or India's DPDP Act."),
-            ("What does it cost?", "After a strategy session we send a written proposal with a fixed scope, so you know the cost before anything starts.")]
 
 
 # ======================================================================= SHARED PIECES FOR INNER PAGES
@@ -205,10 +197,11 @@ def services_hub():
     reset()
     copy = hcopy("Services", "Put AI to work, one service at a time.", "Pick the one that would help you most today. Add the rest when you're ready.", f'<a class="tlink" href="/ai-readiness">Not sure where to start? {ARROW}</a>')
     grp = lambda g: '<div class="pz">' + "".join(svc_card(m[0]) for m in SVC_MENU if m[3] == g) + "</div>"
-    body = (hero(copy, pic_hero(PIC + "hero.webp", ("Build your software", "Run your business"), ("What matters", "Decided by your team"), alt="Point with two AI agents and a person holding a check mark", dim=(1240, 1040))) +
+    body = (hero(copy, pic_hero("/images/pup/first-open.webp", ("Build your software", "Run your business"), ("What matters", "Decided by your team"), alt="Point with two AI agents and a person holding a check mark", dim=(1240, 1040))) +
             tsec("Build your software with AI", head("For founders and product teams.") + grp(BUILD).replace('"pz"', '"pz two"'), rail="Build your software") +
             tsec("The idea", head("One simple pattern behind every service.", "It works in any industry, because we learn yours first.") + story(["flow", "talk"], "Every service follows the same steps."), rail="The idea", sid="see", dark=True) +
             tsec("Run your business on AI", head("For owners and operations teams.") + grp(RUN) + f'<div class="rv"><a class="tlink" href="/scaleos">See how they connect in ScaleOS {ARROW}</a></div>', rail="Run your business") +
+            tsec("Where it helps", head("What takes too long?", "Pick a department. These are examples, and we learn how yours works first.") + desk(), rail="Where it helps", alt=True, sid="departments") +
             finale())
     write("services/index.html", page("/services", "Services | AI automation, AI integration & agentic development | OnPoint Nexus", "Agentic development, agent team setup, automation workflows, AI assistants, integration, dashboards, voice agents, custom software and dedicated engineers.", body, cur="/services"))
 
@@ -242,7 +235,7 @@ def how_we_work():
     stage = screen("Your project", k(0, "sys", "Where the hours go", "Typing enquiries, reminders, Friday report"), k(1, "p", "Plan and proposal", "", "Approved"), k(2, "ai", "First automation", "Enquiries land in your CRM", "Running", "ok"), k(3, "p", "Two weeks of real work", "", "Approved"), k(4, "ai", "Next: reminders", "Building on the first", "Started", "ok"), k(5, "p", "Next step", "", "Your call"))
     where = [("Your cloud", "AWS, Google Cloud or Azure, in your own account."), ("Your servers", "On your own hardware."), ("Fully private", "AI models that never leave your network, where needed.")]
     models = [("A project", "Fixed scope, fixed proposal. Good for a first automation or a new app."), ("Ongoing improvement", "A monthly plan to add and tune."), ("A dedicated team", "Engineers and agents, for as long as you need them.")]
-    body = (hero(copy, pic_hero(IMG + "steps3.webp", ("One step at a time", "Working at each stop"), ("Next step", "Approved by you")), sub=True) +
+    body = (hero(copy, STEPS, sub=True) +
             tsec("The steps", head("Audit. Build. Evolve.") + play(steps, stage, "Example project: we list where the hours go, you approve the plan, the first automation runs, you approve the result, the next one starts and you decide on each step."), rail="The steps", sid="see", dark=True) +
             tsec("Ways to work together", head("Start small or go big.", "You get a written proposal first, so you know the scope and cost before anything starts.") + tiles(models), rail="Working together") +
             tsec("Where it runs", head("Your data stays where you want it.") + tiles(where) + f'<div class="rv"><a class="tlink" href="/security">Data and security {ARROW}</a></div>', rail="Where it runs", alt=True) +

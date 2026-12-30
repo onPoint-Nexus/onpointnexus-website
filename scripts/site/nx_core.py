@@ -11,7 +11,7 @@ CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="curr
 e = html.escape
 
 from nx_play import CSS as PL_CSS, JS as PL_JS
-from nx_film import CSS as FM_CSS, JS as FM_JS, loop, loop_btn
+from nx_film import CSS as FM_CSS, JS as FM_JS
 from nx_story import CSS as STY_CSS, JS as STY_JS
 from nx_point import CSS as PT_CSS, js as pt_js, ask_block, body_img, head_img, widget
 
@@ -454,8 +454,8 @@ else if(hv){var go=function(){hv.classList.add('on');setTimeout(function(){hv.cl
  setTimeout(function(){cyc();setInterval(cyc,2600)},1900)};
  'IntersectionObserver' in window?new IntersectionObserver(function(es,o){if(es[0].isIntersecting){go();o.disconnect()}}).observe(hv):go()}
 /* connector: from the hero point to the thread */
-function connector(){var svg=document.querySelector('.connector'),core=document.querySelector('.hv .core'),first=document.querySelector('.t .t-line');if(!svg||!core||!first)return;
- var hb=svg.getBoundingClientRect(),c=core.getBoundingClientRect(),l=first.getBoundingClientRect(),v=document.querySelector('.hv').getBoundingClientRect();
+function connector(){var svg=document.querySelector('.connector'),core=document.querySelector('.vis .core'),first=document.querySelector('.t .t-line');if(!svg||!core||!first)return;
+ var hb=svg.getBoundingClientRect(),c=core.getBoundingClientRect(),l=first.getBoundingClientRect(),v=document.querySelector('.vis>*').getBoundingClientRect();
  var x1=c.left+c.width/2-hb.left,y1=v.bottom-hb.top-v.height*.06,x2=l.left-hb.left,y2=hb.height;
  svg.setAttribute('viewBox','0 0 '+hb.width+' '+hb.height);
  var d='M'+x1+' '+y1+' C '+x1+' '+(y1+(y2-y1)*.9)+', '+x2+' '+(y1+(y2-y1)*.1)+', '+x2+' '+y2;svg.querySelectorAll('path').forEach(function(p){p.setAttribute('d',d)})}
@@ -691,14 +691,6 @@ def call_visual():
 <div class="call-log">{log}</div>
 <div class="call-ok" data-s="4"><span class="mk p"></span><div><b>New patient visit</b><small>Thursday, 9:30 am</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved at 8:05 am</em></span></div>
 </div></div>'''
-
-
-def build_visual():
-    rows = [("sys", "Your idea"), ("ai", "Agents plan, build and test")]
-    chips = "".join(f'<div class="hp-chip c{i}" data-s="{i}"><span class="mk {k}"></span><b>{e(t)}</b></div>' for i, (k, t) in enumerate(rows))
-    return f'''<div class="hv call hp lp"><div role="img" aria-label="Point, the OnPoint robot, waves beside two of its AI agents and a person holding a check mark. Example: your idea goes in, the agents plan, build and test it, and your team approves the release.">{loop("hero", 1240, 1040)}</div><span class="core"></span>{chips}
-<div class="call-ok" data-s="2"><span class="mk p"></span><div><b>First release</b><small>Example</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved by your team</em></span></div>
-{loop_btn()}</div>'''
 
 
 def ill_flow(a="New enquiry", b="Your CRM", c="Reply sent"):
