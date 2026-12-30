@@ -11,7 +11,8 @@ CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="curr
 e = html.escape
 
 from nx_play import CSS as PL_CSS, JS as PL_JS
-from nx_film import CSS as FM_CSS, JS as FM_JS, loop, loop_btn
+from nx_film import CSS as FM_CSS, JS as FM_JS
+from nx_story import CSS as STY_CSS, JS as STY_JS
 from nx_point import CSS as PT_CSS, js as pt_js, ask_block, body_img, head_img, widget
 
 CSS = r"""
@@ -453,8 +454,8 @@ else if(hv){var go=function(){hv.classList.add('on');setTimeout(function(){hv.cl
  setTimeout(function(){cyc();setInterval(cyc,2600)},1900)};
  'IntersectionObserver' in window?new IntersectionObserver(function(es,o){if(es[0].isIntersecting){go();o.disconnect()}}).observe(hv):go()}
 /* connector: from the hero point to the thread */
-function connector(){var svg=document.querySelector('.connector'),core=document.querySelector('.hv .core'),first=document.querySelector('.t .t-line');if(!svg||!core||!first)return;
- var hb=svg.getBoundingClientRect(),c=core.getBoundingClientRect(),l=first.getBoundingClientRect(),v=document.querySelector('.hv').getBoundingClientRect();
+function connector(){var svg=document.querySelector('.connector'),core=document.querySelector('.vis .core'),first=document.querySelector('.t .t-line');if(!svg||!core||!first)return;
+ var hb=svg.getBoundingClientRect(),c=core.getBoundingClientRect(),l=first.getBoundingClientRect(),v=document.querySelector('.vis>*').getBoundingClientRect();
  var x1=c.left+c.width/2-hb.left,y1=v.bottom-hb.top-v.height*.06,x2=l.left-hb.left,y2=hb.height;
  svg.setAttribute('viewBox','0 0 '+hb.width+' '+hb.height);
  var d='M'+x1+' '+y1+' C '+x1+' '+(y1+(y2-y1)*.9)+', '+x2+' '+(y1+(y2-y1)*.1)+', '+x2+' '+y2;svg.querySelectorAll('path').forEach(function(p){p.setAttribute('d',d)})}
@@ -528,10 +529,10 @@ if(lf){lf.addEventListener('submit',function(ev){ev.preventDefault();var em=lf.q
 })();
 """.replace("HSP", HS_PORTAL).replace("HSF", HS_FORM)
 
-CSS += PL_CSS + FM_CSS + PT_CSS
+CSS += PL_CSS + FM_CSS + PT_CSS + STY_CSS
 JS = JS.rstrip()
 assert JS.endswith("})();")
-JS = JS[:-5] + PL_JS + FM_JS + "})();\n" + pt_js()
+JS = JS[:-5] + PL_JS + FM_JS + STY_JS + "})();\n" + pt_js()
 
 # ------------------------------------------------------------------ data shared by menu, footer, pages
 RUN, BUILD = "Run your business on AI", "Build your software with AI"
@@ -604,7 +605,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/nx.css?v=21">
+<link rel="stylesheet" href="/css/nx.css?v=22">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 {extra_head}
@@ -615,7 +616,7 @@ def page(path, title, desc, body, cur=None, extra_head=""):
 {body}
 </main>
 {footer()}
-<script src="/js/nx.js?v=21" defer></script>
+<script src="/js/nx.js?v=22" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -690,14 +691,6 @@ def call_visual():
 <div class="call-log">{log}</div>
 <div class="call-ok" data-s="4"><span class="mk p"></span><div><b>New patient visit</b><small>Thursday, 9:30 am</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved at 8:05 am</em></span></div>
 </div></div>'''
-
-
-def build_visual():
-    rows = [("sys", "Your idea"), ("ai", "Agents plan, build and test")]
-    chips = "".join(f'<div class="hp-chip c{i}" data-s="{i}"><span class="mk {k}"></span><b>{e(t)}</b></div>' for i, (k, t) in enumerate(rows))
-    return f'''<div class="hv call hp lp"><div role="img" aria-label="Point, the OnPoint robot, waves beside two of its AI agents and a person holding a check mark. Example: your idea goes in, the agents plan, build and test it, and your team approves the release.">{loop("hero", 1240, 1040)}</div><span class="core"></span>{chips}
-<div class="call-ok" data-s="2"><span class="mk p"></span><div><b>First release</b><small>Example</small></div><span class="state"><em class="wait">Waiting for your team</em><em class="done">Approved by your team</em></span></div>
-{loop_btn()}</div>'''
 
 
 def ill_flow(a="New enquiry", b="Your CRM", c="Reply sent"):

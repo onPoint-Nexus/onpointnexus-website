@@ -22,13 +22,9 @@ CSS = r"""
 .pin .pl-s{display:block;padding:14px 0 0;border-top-color:rgba(255,255,255,.18)}.pin .pl-s .mk{margin:0 0 10px}.pin .pl-s b{font-size:16px;line-height:1.35}.pin .pl-s small{margin-top:4px;font-size:14.5px}
 .pin.run:not(.flat){height:calc(100vh + 270vh)}.pin.run:not(.flat) .pin-s{position:sticky;top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center;padding:14px 0}
 .pin.run:not(.flat) .pl-st{aspect-ratio:auto;flex:0 1 640px;min-height:260px}.pin.run:not(.flat) .pl-s.now i{animation:none}
-/* a loop on its own */
-.lp{position:relative}
-.lp-b{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(7,28,36,.6);color:#fff;display:grid;place-items:center;cursor:pointer}.lp-b:hover{background:rgba(7,28,36,.85)}.lp-b svg{width:14px;height:14px;fill:currentColor}.lp-b[hidden]{display:none}
 /* nothing moves until this is pressed */
-.pl .pl-b.big,.lp .lp-b.big{white-space:nowrap;right:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:56px;padding:0 26px 0 22px;border-radius:999px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:12px;font:500 17px var(--b);box-shadow:0 14px 40px rgba(0,0,0,.3);z-index:4}.pl-b.big:hover,.lp-b.big:hover{background:#E8F6FA}.pl-b.big svg,.lp-b.big svg{width:16px;height:16px}.lp .lp-b.big.sm{height:48px;padding:0 20px 0 17px;font-size:15px}.svcw.lp .lp-b.big{top:0;margin-top:28.1%}.hv.lp .lp-b.big{top:66%}
-.svcw{position:relative;display:flex}.svcw>.try{position:absolute;right:30px;bottom:30px;z-index:2}.svcw .svc.pics .tx .tlink{margin-top:auto}.svcw>.card{flex:1 1 auto;min-width:0}.svcw .pic{background:#04202B!important}.svcw .pic .sq{width:100%;height:100%;--op:50% 38%}
-.hv.hp .sq{width:100%;border-radius:32px;aspect-ratio:1240/1040}.hv .lp-b{right:16px;top:16px;background:rgba(7,28,36,.45)}.hv .lp-b svg{position:static;width:14px;height:14px}.hv .lp-b.big svg{width:16px;height:16px}
+.pl .pl-b.big{white-space:nowrap;right:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:56px;padding:0 26px 0 22px;border-radius:999px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:12px;font:500 17px var(--b);box-shadow:0 14px 40px rgba(0,0,0,.3);z-index:4}.pl-b.big:hover{background:#E8F6FA}.pl-b.big svg{width:16px;height:16px}
+.svcw{position:relative;display:flex}.svcw>.try{position:absolute;right:30px;bottom:30px;z-index:2}.svcw .svc.pics .tx .tlink{margin-top:auto}.svcw>.card{flex:1 1 auto;min-width:0}.svcw .pic{background:#04202B!important}
 /* labels sit on the edge of the picture, clear of the characters */
 .hp .hp-chip.c0,.hp.p43 .hp-chip.c0{left:22px;top:-20px}.hp .hp-chip.c1,.hp.p43 .hp-chip.c1{right:-18px;top:8%}
 /* the crew: tap one to go closer */
@@ -40,11 +36,11 @@ CSS = r"""
 .cw-l .mk{margin:8px 0 0;justify-self:center}.cw-l b{display:block;font-weight:500;font-size:17px;color:var(--ink)}.cw-l small{display:block;font-size:15px;line-height:1.5}.cw-l button:hover b,.cw-l button[aria-pressed=true] b{color:var(--accent)}.cw-l button[aria-pressed=true]{border-top-color:var(--accent);box-shadow:inset 0 1px var(--accent)}
 @media (max-width:1100px){.fm .pl-r{order:-1}.pin.run:not(.flat) .pin-s .pl-l{order:2}.cw{grid-template-columns:minmax(0,1fr);gap:20px}.cw-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}}
 /* phones: labels sit under the picture, never over a character */
-@media (max-width:380px){.svcw:has(>.try) .svc.pics .tx{padding-bottom:70px}.svcw>.try{right:auto!important;left:22px}}@media (max-width:760px){.svcw>.try{right:22px;bottom:24px}.pl.fm .pl-b.big{top:36%}.hv.lp .lp-b.big{top:0;margin-top:51%}.hv.hp{display:flex;flex-direction:column;gap:10px}.hp .hp-chip,.hp .hp-chip.c0,.hp .hp-chip.c1,.hp.p43 .hp-chip.c0,.hp.p43 .hp-chip.c1{position:static;align-self:flex-start;box-shadow:none;background:var(--alt)}.hv.hp .call-ok{position:static;box-shadow:none}.hp.p43 img{aspect-ratio:3/2;object-position:50% 20%}
+@media (max-width:380px){.svcw:has(>.try) .svc.pics .tx{padding-bottom:70px}.svcw>.try{right:auto!important;left:22px}}@media (max-width:760px){.svcw>.try{right:22px;bottom:24px}.pl.fm .pl-b.big{top:36%}.hv.hp{display:flex;flex-direction:column;gap:10px}.hp .hp-chip,.hp .hp-chip.c0,.hp .hp-chip.c1,.hp.p43 .hp-chip.c0,.hp.p43 .hp-chip.c1{position:static;align-self:flex-start;box-shadow:none;background:var(--alt)}.hv.hp .call-ok{position:static;box-shadow:none}.hp.p43 img{aspect-ratio:3/2;object-position:50% 20%}
 .fm .pl-ex.wd{display:none}.fm .pl-st,.pin.run:not(.flat) .pl-st{aspect-ratio:1/1;min-height:0;padding:0}.fm .sq{height:72%;bottom:auto;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.fm-c{left:12px;bottom:12px;max-width:calc(100% - 24px)}
 .pin .pl-l{grid-template-columns:minmax(0,1fr)}.pin.run:not(.flat) .pl-l{margin-top:18px;min-height:96px}.pin.run:not(.flat) .pl-l li{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s}.pin.run:not(.flat) .pl-l li.now{opacity:1;visibility:visible}.pin.run:not(.flat) .pl-s{border:0;padding:0}.pin.run:not(.flat) .pl-s i{display:none}.pin.run:not(.flat) .pl-s b{font-size:20px}.pin.run:not(.flat) .pl-s small{font-size:16px}.pin.run:not(.flat) .pl-s .mk{display:none}
 .pin.run:not(.flat) .pl-st{flex:0 1 auto;aspect-ratio:1/1;max-height:58vh;min-height:0}.pin.run:not(.flat){height:calc(100vh + 240vh)}
-.pin-d{display:flex!important}.cw-st{aspect-ratio:4/3;border-radius:22px}.cw-l{grid-template-columns:minmax(0,1fr)}.hv.hp .sq{border-radius:24px;aspect-ratio:1240/780;--op:50% 30%}}
+.pin-d{display:flex!important}.cw-st{aspect-ratio:4/3;border-radius:22px}.cw-l{grid-template-columns:minmax(0,1fr)}}
 .pin-d{display:none;gap:6px;margin-top:14px}.pin-d u{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.18)}.pin-d u.on{background:var(--node)}.pin:not(.run) .pin-d,.pin.flat .pin-d{display:none!important}
 @media (max-height:620px) and (min-width:761px){.pin.run:not(.flat) .pl-s small{display:none}}
 """
@@ -57,8 +53,8 @@ var calm=reduce,waiting=[];function wake(){if(!calm)return;calm=false;document.d
 function nearby(el,f){new IntersectionObserver(function(es,o){if(es[es.length-1].isIntersecting){f();o.disconnect()}},{rootMargin:'700px 0px'}).observe(el)}
 /* a canvas that plays sheets of still pictures at 16 a second. t is the time in seconds; tick is called after every move */
 function seq(c){var d=c.dataset,n=+d.n,per=+d.p,cols=+d.c,w=c.width,h=c.height,x=c.getContext('2d'),S={},last=-1,raf=0,prev=0,o={t:0,on:false,len:n/16,tick:null};
- function sheet(i){if(i<0||i*per>=n)return null;if(S[i])return S[i];var s=S[i]={ok:false,no:0},m=s.m=new Image();m.onload=function(){var f=function(){s.ok=true;if(!o.on&&o.want)paint()};m.decode?m.decode().then(f,f):f()};m.onerror=function(){if(s.no++<3)setTimeout(function(){m.src=url(i)+'?r='+s.no},400*s.no)};m.src=url(i);return s}
- function url(i){return d.seq+'-'+(i<10?'0':'')+i+'.webp'}
+ function sheet(i){if(i<0||i*per>=n)return null;if(S[i])return S[i];var s=S[i]={ok:false,no:0},m=s.m=new Image();m.onload=function(){var f=function(){s.ok=true;if(!o.on&&o.want)paint()};m.decode?m.decode().then(f,f):f()};m.onerror=function(){if(s.no++<3)setTimeout(function(){m.src=url(i)+'&r='+s.no},400*s.no)};m.src=url(i);return s}
+ function url(i){return d.seq+'-'+(i<10?'0':'')+i+'.webp?v=22'}
  function paint(){var f=Math.max(0,Math.min(n-1,Math.floor(o.t*16+.001))),i=Math.floor(f/per),s=sheet(i);if(!s.ok)return false;if(f!==last){var j=f%per;x.drawImage(s.m,j%cols*w,Math.floor(j/cols)*h,w,h,0,0,w,h);last=f;c.classList.add('on')}
   if(o.on){sheet(i+1)||sheet(0);if(n>4*per)for(var q in S)if(q!=='0'&&Math.abs(q-i)>2)delete S[q]}return true}
  function step(now){if(!o.on)return;var dt=Math.min(.1,Math.max(0,(now-prev)/1000));prev=now;if(paint()){o.t+=dt;if(o.tick)o.tick()}raf=requestAnimationFrame(step)}
@@ -79,12 +75,6 @@ document.querySelectorAll('[data-film]').forEach(function(p){
  st.forEach(function(s,i){s.addEventListener('click',function(){if(calm){mark(i);still(i);return}if(pin){var r=p.getBoundingClientRect(),run_=r.height-(innerHeight-76);scrollTo({top:scrollY+r.top-76+run_*(i+.5)/n,behavior:'smooth'});return}man=true;held=false;look();go(i)})});
  if(pin){var pend=0,at=function(){pend=0;var r=p.getBoundingClientRect(),run_=r.height-(innerHeight-76),i=Math.max(0,Math.min(n-1,Math.floor((76-r.top)/run_*n)));if(i!==k){if(held){mark(i);still(i)}else go(i,i===k+1)}};addEventListener('scroll',function(){if(!pend)pend=requestAnimationFrame(at)},{passive:true})}
  new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;run()},{threshold:.2}).observe(p.querySelector('.pl-r'))});
-/* loops on their own */
-document.querySelectorAll('[data-loop]').forEach(function(c){var v=seq(c),b=c.closest('.lp').querySelector('.lp-b'),off=calm,vis=false;
- function look(){b.classList.toggle('big',calm);b.classList.toggle('sm',calm&&c.width<600);b.innerHTML=(off?PLA:PAU)+(calm?'Play':'');b.setAttribute('aria-label',off?'Play the animation':'Pause the animation')}
- function run(){vis&&!off?v.play():v.pause()}
- v.tick=function(){if(v.t>=v.len)v.t-=v.len};b.hidden=false;look();b.addEventListener('click',function(){if(calm)return wake();off=!off;look();run()});waiting.push(function(){off=false;look();run()});
- nearby(c,function(){v.load()});new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;run()},{threshold:.35}).observe(c)});
 /* the crew: tap one to go closer */
 document.querySelectorAll('[data-crew]').forEach(function(c){var stg=c.querySelector('.cw-st'),cv=[].slice.call(c.querySelectorAll('canvas')),vs=cv.map(seq),hs=[].slice.call(c.querySelectorAll('.cw-h')),bs=[].slice.call(c.querySelectorAll('.cw-l button')),x=c.querySelector('.cw-x'),cur=-1,seen=true;
  vs.forEach(function(v){v.tick=function(){if(v.t>=2.625)v.t=1.375}});
@@ -96,7 +86,7 @@ document.querySelectorAll('[data-crew]').forEach(function(c){var stg=c.querySele
 """
 
 
-SEQ = {"s": (480, 300, 28, 4), "film": (800, 500, 14, 2), "crew": (750, 500, 14, 2), "hero": (720, 604, 10, 2)}  # width, height, pictures a sheet, columns; see seq.py
+SEQ = {"film": (800, 500, 14, 2), "crew": (750, 500, 14, 2)}  # width, height, pictures a sheet, columns; see seq.py
 
 
 def canvas(name, kind, frames, more=""):
@@ -129,16 +119,6 @@ def film(name, steps, cards, label, ex="Example", pin=False, size=(960, 600)):
     if pin:
         return f'<div class="pl fm pin" data-film="{name}"><div class="pin-s">{stage}<div class="pin-d" aria-hidden="true">{"<u></u>" * len(steps)}</div>{ol}</div></div>'
     return f'<div class="pl fm rv" data-film="{name}">{ol}{stage}</div>'
-
-
-def loop(name, w=640, h=400, eager=False):
-    """A short loop. Wrap it in .lp, with loop_btn() beside it."""
-    kind = "hero" if name == "hero" else "s"
-    return f'<span class="sq">{poster(name, w, h, name == "hero")}{canvas(name, kind, 40 if name == "hero" else 336, " data-loop")}</span>'
-
-
-def loop_btn():
-    return '<button class="lp-b" type="button" aria-label="Pause the animation" hidden></button>'
 
 
 CREW = [  # file, name, line, spot x%, spot y%, kind
